@@ -2,6 +2,10 @@
 
 DataCenterDigitalTwin is intended to grow from a local telemetry simulator into a realistic, cloud-native AI data center digital twin.
 
+## Product roadmap
+
+- [Product and simulator roadmap](PRODUCT_ROADMAP.md): Go migration, operator workflow, Ignition alarm parity, and the first end-to-end cooling scenario.
+
 ## Phases
 
 - [Phase 1: Production-Quality Repository](phase-1-production.md)

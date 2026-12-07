@@ -1,7 +1,8 @@
 # Go telemetry workers
 
 The first implementation is `cmd/ingester`: source adapter → decoder → batching → sink adapter.
-See [adapter contracts](ADAPTERS.md), [benchmark results](bench/RESULTS.md), and
+See [best-effort scope and M1B identity decision](../../docs/adr/0002-best-effort-mvp-telemetry.md),
+[adapter contracts](ADAPTERS.md), [benchmark results](bench/RESULTS.md), and
 [the M1 checklist audit](../../docs/roadmap/M1_STATUS.md).
 See [operations, delivery policy, metrics and rollback](OPERATIONS.md) for the
 remaining-gate implementation and its supported guarantees.

@@ -10,7 +10,9 @@ There is no Go simulator implementation yet.
 Checklist reconciliation: **33/34 M1A deliverables complete; 1/31 M1B complete**.
 Unfinished items stay unchecked. M0 has 30/30 items complete, for **64/239** completed
 deliverables in the full roadmap. Completion of individual items is not acceptance
-of the whole M1A gate; the v2 identity/idempotent-storage contract remains open.
+of every original gate. [ADR 0002](../adr/0002-best-effort-mvp-telemetry.md) records
+accepted best-effort scope and the M1B identity design. Stronger idempotent storage
+is an approved deferral, not a blocker for starting M1B.
 [PR #11](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/11) includes
 the user-approved deployment default change and regression evidence. Existing
 running local containers are not implicitly restarted by a source-config change.
@@ -28,12 +30,12 @@ running local containers are not implicitly restarted by a source-config change.
 | 09 MQTT subscriber | Done | Existing topic root and payload contract, distinct client ID |
 | 10 reconnect/subscription | Done | Auto-reconnect and resubscribe; real broker restart smoke |
 | 11 bounded queue/backpressure | Done | Configured bounded channel, callback backpressure and unit test; SDK buffers remain outside this bound |
-| 12 batch/idle limits | Done | Configurable batch/flush limits; benchmark discusses 1,000 rows / 0.2 s; defaults remain 100 / 5 s |
+| 12 batch/idle limits | Done | Configurable batch/flush limits; benchmark discusses 1,000 rows / 0.2 s; deployment defaults are 1,000 / 0.2 s |
 | 13 independent timer | Done | Worker ticker flushes without another sample |
 | 14 sink interface | Done | Sink.Insert(context, rows); ClickHouse adapter outside core |
 | 15 retain failed batch | Done | Retry retains rows; no dequeue-on-failure loss; ack retries avoid reinsertion |
 | 16 bounded retry/backoff | Done | Capped exponential backoff, cancellation and optional total-attempt limit; exhaustion is explicit/nonzero and does not ack |
-| 17 identity/idempotent retries | Open | No stable sample identity or idempotent telemetry sink; ambiguous commits can duplicate |
+| 17 identity/idempotent retries | Approved deferral | ADR 0002 defines producer identity; legacy/idempotent-storage implementation remains deferred under accepted best-effort MVP scope, not a completion claim |
 | 18 duplicates/late arrivals | Done | Same-stream paired storage check preserves duplicates and older source timestamps after restored samples |
 | 19 database outage/recovery | Done | Real stop/start DB test retains queued batches while process remains alive; not crash durability |
 | 20 broker reconnect test | Done | Real broker restart/resubscribe smoke |
@@ -49,7 +51,7 @@ running local containers are not implicitly restarted by a source-config change.
 | 30 parity acceptance thresholds | Done | OPERATIONS.md defines M0 exact/numeric tolerances, bounded query deadline and baseline-derived local lag/completion review targets |
 | 31 selected durability policy test | Done | Selected M1 policy remains best-effort QoS 0, in-memory retention; real disconnected-packet gap test and database recovery distinguish limits |
 | 32 rollback/cutover runbook | Done | Explicit Go replacement/Python rollback override files, producer pause/drain runbook; actual isolated Go → Python → Go probe test |
-| 33 shadow PR/parity report | Done | Draft PR #11 includes paired parity, telemetry, failure/recovery and rollback evidence; review/gate acceptance remain pending |
+| 33 shadow PR/parity report | Done | PR #11 includes paired parity, telemetry, failure/recovery and rollback evidence; review/gate acceptance remain pending |
 | 34 switch and verify rollback | Done | User-approved Go base default; full-stack 80-row/idle/Prometheus check and base Go → Python → Go tests pass on isolated deployment resources |
 
 M1B is 1/31: the [Python simulator port inventory](../contracts/simulator-inventory.md)
@@ -60,17 +62,17 @@ contract decisions; do not mix a physical model rewrite into the shadow-ingest P
 
 ## Remaining-item evaluation
 
-- **M1A-17 stays open:** current legacy packets have no stable run/sample identity.
-  A hash/cache would risk merging legitimate observations and would not survive
-  crashes or ambiguous inserts reliably. Complete this with a reviewed additive
-  wire/storage identity contract and idempotent sink; no fake dedup guarantee.
-- **M1A-33 is complete:** draft PR #11 is open with the paired report. Review
+- **M1A-17 is an approved scope deferral:** ADR 0002 defines run/tag/sequence
+  identity and retry semantics for M1B, while explicitly deferring identity-aware
+  storage/durable delivery. Legacy packets have no stable sample ID. Keep the
+  original item unchecked until implementation exists; it no longer blocks M1B.
+- **M1A-33 is complete:** PR #11 is open with the paired report. Review
   and passing CI are distinct from cutover approval.
 - **M1A-34 is complete for the deployment default:** the user explicitly
   approved using Go for the existing legacy contract. The real base file,
   full-stack parity/idle/monitoring and rollback are tested on isolated resources.
   No existing deployment/data volume is silently restarted or migrated. This
-  authorization does not close the v2 identity/storage design in M1A-17.
+  authorization is separate from the approved delivery/storage deferral in ADR 0002.
 - **M1B-02–31:** sequencing/port design is in the inventory. Implementation is a
   separate milestone (fixed model clock/RNG, runs, adapters, replay and one producer),
   not evidence already supplied by collector adapters or file replay.

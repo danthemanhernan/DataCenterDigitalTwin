@@ -3,9 +3,10 @@
 Go is the default deployment collector, per explicit user approval and ADR 0001.
 The base Compose file needs no Go override. Python is available through the
 explicit rollback override; ingest-go.override.yml is retained for compatibility
-with older commands. Kafka/NATS are not implemented. The v2 sample identity and
-idempotent storage contract (M1A-17) remains open; this default change does not
-claim stronger delivery guarantees or silently alter the legacy wire contract.
+with older commands. Kafka/NATS are not implemented. [ADR 0002](../../docs/adr/0002-best-effort-mvp-telemetry.md)
+records the approved best-effort MVP scope and M1B identity design. Implementing
+identity-aware/idempotent storage is deferred and does not block M1B. The current
+legacy wire/storage path does not gain stronger delivery guarantees.
 
 ## Current delivery policy: best effort, process-lifetime recovery
 
@@ -27,8 +28,9 @@ writes, not globally unique stored samples.
 
 Do not infer idempotency from the SHA of a legacy payload: equal packets may be
 separate observations, and no producer-stable sequence/run identity exists.
-Choosing/persisting the additive envelope's stable identity and a corresponding
-idempotent sink is deferred to a reviewed contract/storage change. No in-memory
+The additive envelope's logical identity is now defined in ADR 0002. Producer
+implementation belongs to M1B; persisting those fields and an idempotent sink
+remain deferred to a reviewed contract/storage change. No in-memory
 dedup cache or exactly-once guarantee is introduced here.
 
 ## Retry and shutdown settings

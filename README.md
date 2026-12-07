@@ -39,6 +39,7 @@ The [Data Center Control Lab](apps/control-lab/README.md) is a standalone browse
 - [M0 execution status and evidence](docs/testing/m0/REPORT.md)
 - [Go collector and shadow migration](apps/telemetry/README.md)
 - [ADR 0001: Go collector decision](docs/adr/0001-go-telemetry-collector.md)
+- [ADR 0002: Best-effort MVP scope and sample identity](docs/adr/0002-best-effort-mvp-telemetry.md)
 - [Collector migration testing summary](docs/testing/collector-migration-2026-12-06.md)
 - [Phase 1 roadmap](docs/roadmap/phase-1-production.md)
 - [Architecture overview](docs/architecture.md)

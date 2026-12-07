@@ -1,0 +1,903 @@
+{
+  "trials": [
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.999606000999961,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.5202181679999853,
+      "stored_per_second": 793.582089596305,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        4
+      ],
+      "language": "python",
+      "trial": 1,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.81%",
+          "Container": "3a19dde6cad02847cbed0aa3a8b9e9a9793793e9ee7b5b32c4f0b44b3e4b2e8f",
+          "ID": "3a19dde6cad0",
+          "MemPerc": "0.32%",
+          "MemUsage": "25.29MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "107kB / 32.6kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "10.12%",
+          "Container": "3a19dde6cad02847cbed0aa3a8b9e9a9793793e9ee7b5b32c4f0b44b3e4b2e8f",
+          "ID": "3a19dde6cad0",
+          "MemPerc": "0.32%",
+          "MemUsage": "25.31MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "479kB / 213kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "3a19dde6cad02847cbed0aa3a8b9e9a9793793e9ee7b5b32c4f0b44b3e4b2e8f",
+          "ID": "3a19dde6cad0",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.57MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "482kB / 216kB",
+          "PIDs": "1"
+        }
+      ],
+      "sampled_cpu_percent_median": 6.965
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.99964195900003,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.5165270010000427,
+      "stored_per_second": 794.7460922156687,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        1
+      ],
+      "language": "go",
+      "trial": 1,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "15.93%",
+          "Container": "9af942137ba8392c33d1330aa1543d898398e5772af721a8853ffda4480d57c0",
+          "ID": "9af942137ba8",
+          "MemPerc": "0.10%",
+          "MemUsage": "8.074MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "219kB / 463kB",
+          "PIDs": "9"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.24%",
+          "Container": "9af942137ba8392c33d1330aa1543d898398e5772af721a8853ffda4480d57c0",
+          "ID": "9af942137ba8",
+          "MemPerc": "0.13%",
+          "MemUsage": "10.02MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "406kB / 894kB",
+          "PIDs": "11"
+        }
+      ],
+      "sampled_cpu_percent_median": 15.93
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.9998556250000092,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.506991583999991,
+      "stored_per_second": 797.7689325980631,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        2
+      ],
+      "language": "go-sync",
+      "trial": 1,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.50%",
+          "Container": "b3c19ac20c4ee2aa73e6add701d19d6a81c24f045bb4d7d6ce20516334966e39",
+          "ID": "b3c19ac20c4e",
+          "MemPerc": "0.08%",
+          "MemUsage": "6.516MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "63.9kB / 122kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "11.01%",
+          "Container": "b3c19ac20c4ee2aa73e6add701d19d6a81c24f045bb4d7d6ce20516334966e39",
+          "ID": "b3c19ac20c4e",
+          "MemPerc": "0.11%",
+          "MemUsage": "8.805MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "404kB / 893kB",
+          "PIDs": "9"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.13%",
+          "Container": "b3c19ac20c4ee2aa73e6add701d19d6a81c24f045bb4d7d6ce20516334966e39",
+          "ID": "b3c19ac20c4e",
+          "MemPerc": "0.10%",
+          "MemUsage": "7.875MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "405kB / 893kB",
+          "PIDs": "9"
+        }
+      ],
+      "sampled_cpu_percent_median": 7.755
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.7513452500000426,
+      "stored_before_tail_marker": 10000,
+      "completion_seconds": 1.2655079170000363,
+      "stored_per_second": 7901.965578931825,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        2,
+        2
+      ],
+      "language": "python",
+      "trial": 1,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "13.04%",
+          "Container": "b0079e9d8c0447ae722ebccf87d45e520b9a4fcd17ffc7dbbbc834f90c6be258",
+          "ID": "b0079e9d8c04",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.58MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "601kB / 236kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.21%",
+          "Container": "b0079e9d8c0447ae722ebccf87d45e520b9a4fcd17ffc7dbbbc834f90c6be258",
+          "ID": "b0079e9d8c04",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.57MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "1.99MB / 815kB",
+          "PIDs": "1"
+        }
+      ],
+      "sampled_cpu_percent_median": 13.04
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.6946589579999909,
+      "stored_before_tail_marker": 1704,
+      "completion_seconds": 6.95150067000003,
+      "stored_per_second": 1438.5383062906267,
+      "receive_lag_ms_p50_p95_p99": [
+        2319,
+        5107,
+        5306
+      ],
+      "language": "go",
+      "trial": 1,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.41%",
+          "Container": "3e3995c664b6f9ddaab485f41a2bafc5a57b1cfc5fe87b547ee4773307653f98",
+          "ID": "3e3995c664b6",
+          "MemPerc": "0.10%",
+          "MemUsage": "7.969MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "563kB / 313kB",
+          "PIDs": "9"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.36%",
+          "Container": "3e3995c664b6f9ddaab485f41a2bafc5a57b1cfc5fe87b547ee4773307653f98",
+          "ID": "3e3995c664b6",
+          "MemPerc": "0.15%",
+          "MemUsage": "11.83MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.38MB / 1.38MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.99%",
+          "Container": "3e3995c664b6f9ddaab485f41a2bafc5a57b1cfc5fe87b547ee4773307653f98",
+          "ID": "3e3995c664b6",
+          "MemPerc": "0.15%",
+          "MemUsage": "11.41MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.42MB / 2.47MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.52%",
+          "Container": "3e3995c664b6f9ddaab485f41a2bafc5a57b1cfc5fe87b547ee4773307653f98",
+          "ID": "3e3995c664b6",
+          "MemPerc": "0.14%",
+          "MemUsage": "10.89MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.45MB / 3.49MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.10%",
+          "Container": "3e3995c664b6f9ddaab485f41a2bafc5a57b1cfc5fe87b547ee4773307653f98",
+          "ID": "3e3995c664b6",
+          "MemPerc": "0.14%",
+          "MemUsage": "11.02MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.46MB / 3.76MB",
+          "PIDs": "11"
+        }
+      ],
+      "sampled_cpu_percent_median": 3.175
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.783110875000034,
+      "stored_before_tail_marker": 10000,
+      "completion_seconds": 1.2928440010000486,
+      "stored_per_second": 7734.885254728907,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        1
+      ],
+      "language": "go-sync",
+      "trial": 1,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "16.39%",
+          "Container": "bc6e6b268364b6260a4a340c52eb99a8dd8d48985dcd739097f01eb7faccf5b6",
+          "ID": "bc6e6b268364",
+          "MemPerc": "0.12%",
+          "MemUsage": "9.348MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "725kB / 1.59MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.14%",
+          "Container": "bc6e6b268364b6260a4a340c52eb99a8dd8d48985dcd739097f01eb7faccf5b6",
+          "ID": "bc6e6b268364",
+          "MemPerc": "0.12%",
+          "MemUsage": "9.406MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "1.95MB / 4.3MB",
+          "PIDs": "12"
+        }
+      ],
+      "sampled_cpu_percent_median": 16.39
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.9996520010000154,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.514503626000021,
+      "stored_per_second": 795.385609835658,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        1
+      ],
+      "language": "go",
+      "trial": 2,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.70%",
+          "Container": "e8573523536ee9ec3cab81a7ae502d1c006edf2585b1c2d4e0418036a7005878",
+          "ID": "e8573523536e",
+          "MemPerc": "0.07%",
+          "MemUsage": "5.582MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "61.8kB / 119kB",
+          "PIDs": "9"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "11.58%",
+          "Container": "e8573523536ee9ec3cab81a7ae502d1c006edf2585b1c2d4e0418036a7005878",
+          "ID": "e8573523536e",
+          "MemPerc": "0.11%",
+          "MemUsage": "8.535MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "403kB / 892kB",
+          "PIDs": "10"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.11%",
+          "Container": "e8573523536ee9ec3cab81a7ae502d1c006edf2585b1c2d4e0418036a7005878",
+          "ID": "e8573523536e",
+          "MemPerc": "0.10%",
+          "MemUsage": "8.031MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "404kB / 893kB",
+          "PIDs": "10"
+        }
+      ],
+      "sampled_cpu_percent_median": 8.14
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.999672376000035,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.519525376000047,
+      "stored_per_second": 793.8003002673321,
+      "receive_lag_ms_p50_p95_p99": [
+        1,
+        1,
+        1
+      ],
+      "language": "go-sync",
+      "trial": 2,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.60%",
+          "Container": "f8b97fa7753e8af0395d7da16bc6abc11482615f08efcabe6d24c72c8fa440b0",
+          "ID": "f8b97fa7753e",
+          "MemPerc": "0.09%",
+          "MemUsage": "6.91MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "65.3kB / 126kB",
+          "PIDs": "9"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "8.37%",
+          "Container": "f8b97fa7753e8af0395d7da16bc6abc11482615f08efcabe6d24c72c8fa440b0",
+          "ID": "f8b97fa7753e",
+          "MemPerc": "0.10%",
+          "MemUsage": "7.867MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "404kB / 893kB",
+          "PIDs": "10"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.13%",
+          "Container": "f8b97fa7753e8af0395d7da16bc6abc11482615f08efcabe6d24c72c8fa440b0",
+          "ID": "f8b97fa7753e",
+          "MemPerc": "0.10%",
+          "MemUsage": "7.859MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "405kB / 894kB",
+          "PIDs": "10"
+        }
+      ],
+      "sampled_cpu_percent_median": 5.484999999999999
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.999890459000028,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.514034792000018,
+      "stored_per_second": 795.5339386567987,
+      "receive_lag_ms_p50_p95_p99": [
+        1,
+        2,
+        6
+      ],
+      "language": "python",
+      "trial": 2,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.45%",
+          "Container": "2ddee64064f04194e2562c07bb3515b2ffccffd99474dc91c8e1c68658a38bf2",
+          "ID": "2ddee64064f0",
+          "MemPerc": "0.32%",
+          "MemUsage": "24.81MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "109kB / 33.4kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "9.18%",
+          "Container": "2ddee64064f04194e2562c07bb3515b2ffccffd99474dc91c8e1c68658a38bf2",
+          "ID": "2ddee64064f0",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.58MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "477kB / 213kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.01%",
+          "Container": "2ddee64064f04194e2562c07bb3515b2ffccffd99474dc91c8e1c68658a38bf2",
+          "ID": "2ddee64064f0",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.58MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "480kB / 215kB",
+          "PIDs": "1"
+        }
+      ],
+      "sampled_cpu_percent_median": 6.3149999999999995
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.6553842080000436,
+      "stored_before_tail_marker": 1900,
+      "completion_seconds": 6.338170544000036,
+      "stored_per_second": 1577.7423359910056,
+      "receive_lag_ms_p50_p95_p99": [
+        2011,
+        4676,
+        4871
+      ],
+      "language": "go",
+      "trial": 2,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "5.56%",
+          "Container": "fe6aef092f7b92521ece943814fc2275d0876b572b460473306d0745bb929d71",
+          "ID": "fe6aef092f7b",
+          "MemPerc": "0.11%",
+          "MemUsage": "8.23MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "582kB / 310kB",
+          "PIDs": "9"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.25%",
+          "Container": "fe6aef092f7b92521ece943814fc2275d0876b572b460473306d0745bb929d71",
+          "ID": "fe6aef092f7b",
+          "MemPerc": "0.12%",
+          "MemUsage": "9.352MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.38MB / 1.55MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.64%",
+          "Container": "fe6aef092f7b92521ece943814fc2275d0876b572b460473306d0745bb929d71",
+          "ID": "fe6aef092f7b",
+          "MemPerc": "0.14%",
+          "MemUsage": "10.96MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.41MB / 2.6MB",
+          "PIDs": "12"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "1.48%",
+          "Container": "fe6aef092f7b92521ece943814fc2275d0876b572b460473306d0745bb929d71",
+          "ID": "fe6aef092f7b",
+          "MemPerc": "0.13%",
+          "MemUsage": "10.48MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.45MB / 3.75MB",
+          "PIDs": "12"
+        }
+      ],
+      "sampled_cpu_percent_median": 2.9450000000000003
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.9174674170000117,
+      "stored_before_tail_marker": 10000,
+      "completion_seconds": 1.4286645010000143,
+      "stored_per_second": 6999.54397481029,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        5
+      ],
+      "language": "go-sync",
+      "trial": 2,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "52.75%",
+          "Container": "6566a3cef0faa20eb40c4330ece802bb9b801c169c529d16c9d9123cc5bf9dfb",
+          "ID": "6566a3cef0fa",
+          "MemPerc": "0.15%",
+          "MemUsage": "11.94MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "1.94MB / 4.27MB",
+          "PIDs": "12"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.15%",
+          "Container": "6566a3cef0faa20eb40c4330ece802bb9b801c169c529d16c9d9123cc5bf9dfb",
+          "ID": "6566a3cef0fa",
+          "MemPerc": "0.15%",
+          "MemUsage": "11.41MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "1.95MB / 4.3MB",
+          "PIDs": "12"
+        }
+      ],
+      "sampled_cpu_percent_median": 52.75
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.7506338329999949,
+      "stored_before_tail_marker": 10000,
+      "completion_seconds": 1.2586008330000027,
+      "stored_per_second": 7945.330829127124,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        2,
+        3
+      ],
+      "language": "python",
+      "trial": 2,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "12.31%",
+          "Container": "7186dfc9b456e71800f5a138c3d8e6ea971fad87247a30e28a17cfd0750a55b6",
+          "ID": "7186dfc9b456",
+          "MemPerc": "0.32%",
+          "MemUsage": "24.83MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "547kB / 205kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.16%",
+          "Container": "7186dfc9b456e71800f5a138c3d8e6ea971fad87247a30e28a17cfd0750a55b6",
+          "ID": "7186dfc9b456",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.58MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "1.97MB / 790kB",
+          "PIDs": "1"
+        }
+      ],
+      "sampled_cpu_percent_median": 12.31
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.9996661260000224,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.5137326669999993,
+      "stored_per_second": 795.6295537133983,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        1
+      ],
+      "language": "go-sync",
+      "trial": 3,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "14.05%",
+          "Container": "f9e584be1f29cbebe6d3fee3e6cebed727dabc7b09ee05785726d1786bc798b2",
+          "ID": "f9e584be1f29",
+          "MemPerc": "0.10%",
+          "MemUsage": "8.102MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "218kB / 461kB",
+          "PIDs": "9"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.30%",
+          "Container": "f9e584be1f29cbebe6d3fee3e6cebed727dabc7b09ee05785726d1786bc798b2",
+          "ID": "f9e584be1f29",
+          "MemPerc": "0.10%",
+          "MemUsage": "8.059MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "407kB / 895kB",
+          "PIDs": "10"
+        }
+      ],
+      "sampled_cpu_percent_median": 14.05
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 2.0007512089999864,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.512317668000037,
+      "stored_per_second": 796.0776718145385,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        3,
+        8
+      ],
+      "language": "python",
+      "trial": 3,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.19%",
+          "Container": "3ad7a98146b36d462d46306c0e4c4d09eb54dea5a28e6e1380472f083710b8b9",
+          "ID": "3ad7a98146b3",
+          "MemPerc": "0.32%",
+          "MemUsage": "25.3MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "106kB / 32.5kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "11.46%",
+          "Container": "3ad7a98146b36d462d46306c0e4c4d09eb54dea5a28e6e1380472f083710b8b9",
+          "ID": "3ad7a98146b3",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.58MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "475kB / 211kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "3ad7a98146b36d462d46306c0e4c4d09eb54dea5a28e6e1380472f083710b8b9",
+          "ID": "3ad7a98146b3",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.58MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "477kB / 213kB",
+          "PIDs": "1"
+        }
+      ],
+      "sampled_cpu_percent_median": 7.825000000000001
+    },
+    {
+      "rate": 1000,
+      "sent": 2000,
+      "stored": 2000,
+      "unique": 2000,
+      "publish_seconds": 1.999428125999998,
+      "stored_before_tail_marker": 2000,
+      "completion_seconds": 2.5064584589999868,
+      "stored_per_second": 797.93861845927,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        2
+      ],
+      "language": "go",
+      "trial": 3,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.51%",
+          "Container": "a6e6ed48a5a8d0a9fd4fc01beb7f0169511a25a8b291153d42c61501ceb11044",
+          "ID": "a6e6ed48a5a8",
+          "MemPerc": "0.07%",
+          "MemUsage": "5.562MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "61.3kB / 114kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "10.58%",
+          "Container": "a6e6ed48a5a8d0a9fd4fc01beb7f0169511a25a8b291153d42c61501ceb11044",
+          "ID": "a6e6ed48a5a8",
+          "MemPerc": "0.10%",
+          "MemUsage": "7.723MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "402kB / 891kB",
+          "PIDs": "10"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.14%",
+          "Container": "a6e6ed48a5a8d0a9fd4fc01beb7f0169511a25a8b291153d42c61501ceb11044",
+          "ID": "a6e6ed48a5a8",
+          "MemPerc": "0.09%",
+          "MemUsage": "7.223MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "403kB / 892kB",
+          "PIDs": "10"
+        }
+      ],
+      "sampled_cpu_percent_median": 7.545
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.7575592919999963,
+      "stored_before_tail_marker": 10000,
+      "completion_seconds": 1.2739347919999773,
+      "stored_per_second": 7849.695339822526,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        1,
+        1
+      ],
+      "language": "go-sync",
+      "trial": 3,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "34.50%",
+          "Container": "99317180dfc19d0b65f5f8988fd894215807012738f800af02ba5a763a8c3948",
+          "ID": "99317180dfc1",
+          "MemPerc": "0.14%",
+          "MemUsage": "11.05MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "1.96MB / 4.3MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.08%",
+          "Container": "99317180dfc19d0b65f5f8988fd894215807012738f800af02ba5a763a8c3948",
+          "ID": "99317180dfc1",
+          "MemPerc": "0.14%",
+          "MemUsage": "10.73MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-sync-1",
+          "NetIO": "1.96MB / 4.31MB",
+          "PIDs": "11"
+        }
+      ],
+      "sampled_cpu_percent_median": 34.5
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.773891625000033,
+      "stored_before_tail_marker": 10000,
+      "completion_seconds": 1.2885847510000303,
+      "stored_per_second": 7760.451916134591,
+      "receive_lag_ms_p50_p95_p99": [
+        0,
+        2,
+        3
+      ],
+      "language": "python",
+      "trial": 3,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "9.76%",
+          "Container": "d2508f81b27fac367bd8253db326a7232b716ecbdcca09c48bb1bd668f87342c",
+          "ID": "d2508f81b27f",
+          "MemPerc": "0.32%",
+          "MemUsage": "24.83MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "409kB / 153kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.25%",
+          "Container": "d2508f81b27fac367bd8253db326a7232b716ecbdcca09c48bb1bd668f87342c",
+          "ID": "d2508f81b27f",
+          "MemPerc": "0.31%",
+          "MemUsage": "24.57MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-python-1",
+          "NetIO": "1.98MB / 811kB",
+          "PIDs": "1"
+        }
+      ],
+      "sampled_cpu_percent_median": 9.76
+    },
+    {
+      "rate": 0,
+      "sent": 10000,
+      "stored": 10000,
+      "unique": 10000,
+      "publish_seconds": 0.6455186669999193,
+      "stored_before_tail_marker": 1813,
+      "completion_seconds": 6.638282127999901,
+      "stored_per_second": 1506.413829237622,
+      "receive_lag_ms_p50_p95_p99": [
+        2276,
+        4940,
+        5199
+      ],
+      "language": "go",
+      "trial": 3,
+      "resources": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.87%",
+          "Container": "81f42459d04b5fb601f7193e1a416037e3accd9f322ba018aa1518f70a63e5fd",
+          "ID": "81f42459d04b",
+          "MemPerc": "0.12%",
+          "MemUsage": "9.105MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.36MB / 798kB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.77%",
+          "Container": "81f42459d04b5fb601f7193e1a416037e3accd9f322ba018aa1518f70a63e5fd",
+          "ID": "81f42459d04b",
+          "MemPerc": "0.15%",
+          "MemUsage": "11.38MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.4MB / 1.89MB",
+          "PIDs": "11"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "1.79%",
+          "Container": "81f42459d04b5fb601f7193e1a416037e3accd9f322ba018aa1518f70a63e5fd",
+          "ID": "81f42459d04b",
+          "MemPerc": "0.14%",
+          "MemUsage": "10.99MiB / 7.653GiB",
+          "Name": "dc-bench-90a09f95-go-1",
+          "NetIO": "1.43MB / 2.94MB",
+          "PIDs": "11"
+        }
+      ],
+      "sampled_cpu_percent_median": 2.77
+    }
+  ]
+}

@@ -4,6 +4,8 @@ DataCenterDigitalTwin models a small 2N data center supervisory-control environm
 
 For a visual version of this map with platform icons, open `docs/architecture-map.html` in a browser.
 
+The collector target and staged migration rationale are recorded in [ADR 0001](adr/0001-go-telemetry-collector.md), with a [testing summary](testing/collector-migration-2026-12-06.md). Python remains the default collector pending cutover.
+
 ## Current System Context
 
 ```mermaid

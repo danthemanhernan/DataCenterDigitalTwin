@@ -57,6 +57,25 @@ jobs:
       - name: Build Python package
         run: uv build --package dc-digital-twin
 
+  go:
+    name: Go telemetry
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/telemetry
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: apps/telemetry/go.mod
+          cache-dependency-path: apps/telemetry/go.sum
+      - run: test -z "$(gofmt -l cmd internal)"
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go build -o /tmp/ingester ./cmd/ingester
+      - name: MQTT and ClickHouse recovery smoke
+        run: python3 smoke/check.py
+
   frontend:
     name: Frontend
     runs-on: ubuntu-latest

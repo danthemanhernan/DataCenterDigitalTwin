@@ -1,0 +1,204 @@
+[
+  {
+    "topic": "dc/telemetry/rack/rack-a01",
+    "payload": {
+      "ts": "2026-12-05T12:00:00Z",
+      "metric": "rack_temp_c",
+      "value": 24
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "white-space-1",
+      "asset_type": "rack",
+      "asset_id": "rack-a01",
+      "metric": "rack_temp_c",
+      "value": 24.0,
+      "unit": "",
+      "status": "normal",
+      "alarm_text": "",
+      "severity_score": 0,
+      "quality": "good",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/rack/rack-a01"
+    }
+  },
+  {
+    "topic": "dc/telemetry/rack/rack-a01",
+    "payload": {
+      "ts": "2026-12-05T12:00:00Z",
+      "metric": "rack_temp_c",
+      "value": 32
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "white-space-1",
+      "asset_type": "rack",
+      "asset_id": "rack-a01",
+      "metric": "rack_temp_c",
+      "value": 32.0,
+      "unit": "",
+      "status": "warning",
+      "alarm_text": "Rack inlet temperature high",
+      "severity_score": 50,
+      "quality": "good",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/rack/rack-a01"
+    }
+  },
+  {
+    "topic": "dc/telemetry/rack/rack-a01",
+    "payload": {
+      "ts": "2026-12-05T12:00:00Z",
+      "metric": "rack_temp_c",
+      "value": 38
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "white-space-1",
+      "asset_type": "rack",
+      "asset_id": "rack-a01",
+      "metric": "rack_temp_c",
+      "value": 38.0,
+      "unit": "",
+      "status": "critical",
+      "alarm_text": "Rack inlet temperature high",
+      "severity_score": 100,
+      "quality": "good",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/rack/rack-a01"
+    }
+  },
+  {
+    "topic": "dc/telemetry/rack/rack-a01",
+    "payload": {
+      "ts": "2026-12-05T12:00:00Z",
+      "metric": "rack_temp_c",
+      "value": 24
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "white-space-1",
+      "asset_type": "rack",
+      "asset_id": "rack-a01",
+      "metric": "rack_temp_c",
+      "value": 24.0,
+      "unit": "",
+      "status": "normal",
+      "alarm_text": "",
+      "severity_score": 0,
+      "quality": "good",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/rack/rack-a01"
+    }
+  },
+  {
+    "topic": "dc/telemetry/ups/ups-1",
+    "payload": {
+      "ts": "2026-12-05T12:00:00Z",
+      "metric": "ups_battery_pct",
+      "value": 30
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "electrical-room",
+      "asset_type": "ups",
+      "asset_id": "ups-1",
+      "metric": "ups_battery_pct",
+      "value": 30.0,
+      "unit": "",
+      "status": "warning",
+      "alarm_text": "UPS battery low",
+      "severity_score": 50,
+      "quality": "good",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/ups/ups-1"
+    }
+  },
+  {
+    "topic": "dc/telemetry/ups/ups-1",
+    "payload": {
+      "ts": "2026-12-05T12:00:00Z",
+      "metric": "ups_battery_pct",
+      "value": 20
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "electrical-room",
+      "asset_type": "ups",
+      "asset_id": "ups-1",
+      "metric": "ups_battery_pct",
+      "value": 20.0,
+      "unit": "",
+      "status": "critical",
+      "alarm_text": "UPS battery low",
+      "severity_score": 100,
+      "quality": "good",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/ups/ups-1"
+    }
+  },
+  {
+    "topic": "dc/telemetry/custom/unmapped",
+    "payload": {
+      "ts": "2026-12-05T12:00:00Z",
+      "metric": "unknown_metric",
+      "value": "1.25",
+      "quality": "stale"
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "unknown",
+      "asset_type": "custom",
+      "asset_id": "unmapped",
+      "metric": "unknown_metric",
+      "value": 1.25,
+      "unit": "",
+      "status": "normal",
+      "alarm_text": "",
+      "severity_score": 0,
+      "quality": "stale",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/custom/unmapped"
+    }
+  },
+  {
+    "topic": "dc/telemetry/hvac/hvac-1",
+    "payload": {
+      "ts": "2026-12-05T04:00:00-08:00",
+      "metric": "hvac_supply_temp_c",
+      "value": 28,
+      "unit": "C"
+    },
+    "expected": {
+      "ts": "2026-12-05 12:00:00.000",
+      "ingested_at": "2026-12-05 12:00:01.000",
+      "site": "DC-SJC-LAB",
+      "zone": "cooling-plant",
+      "asset_type": "hvac",
+      "asset_id": "hvac-1",
+      "metric": "hvac_supply_temp_c",
+      "value": 28.0,
+      "unit": "C",
+      "status": "critical",
+      "alarm_text": "HVAC supply air too warm",
+      "severity_score": 100,
+      "quality": "good",
+      "source": "mqtt-ingest",
+      "source_topic": "dc/telemetry/hvac/hvac-1"
+    }
+  }
+]

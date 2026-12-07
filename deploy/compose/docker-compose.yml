@@ -133,6 +133,24 @@ services:
       mqtt:
         condition: service_started
 
+  ingest-go-shadow:
+    profiles: [go-shadow]
+    build:
+      context: ../..
+      dockerfile: apps/telemetry/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      <<: *app_environment
+      CLICKHOUSE_TABLE: telemetry_go_shadow
+      MQTT_CLIENT_ID: dc-ingest-go-shadow
+      INGEST_QUEUE_SIZE: 1000
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+
   simulator:
     image: mini-dc-app:latest
     container_name: mini-dc-simulator

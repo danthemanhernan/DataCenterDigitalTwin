@@ -1,0 +1,108 @@
+{
+  "environment": {
+    "platform": "macOS-15.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "go_binary_architecture": "arm64",
+    "python": "3.11.14 (main, Feb 12 2026, 00:41:29) [Clang 21.1.4 ]",
+    "go": "go version go1.24.2 darwin/amd64"
+  },
+  "summary": {
+    "python": {
+      "median_samples_per_second": 630866.2760624337,
+      "min_samples_per_second": 612542.684216568,
+      "max_samples_per_second": 636255.694702513
+    },
+    "go": {
+      "median_samples_per_second": 1067274.324853,
+      "min_samples_per_second": 1024036.614437,
+      "max_samples_per_second": 1087328.00085
+    }
+  },
+  "trials": [
+    {
+      "language": "python",
+      "count": 2000000,
+      "seconds": 3.265078583965078,
+      "samples_per_second": 612542.684216568,
+      "checksum": 149312500.0,
+      "trial": 1
+    },
+    {
+      "language": "go",
+      "count": 2000000,
+      "seconds": 1.873932,
+      "samples_per_second": 1067274.324853,
+      "checksum": 149312500.0,
+      "allocated_bytes_per_sample": 646.012504,
+      "trial": 1
+    },
+    {
+      "language": "go",
+      "count": 2000000,
+      "seconds": 1.912902,
+      "samples_per_second": 1045531.821923,
+      "checksum": 149312500.0,
+      "allocated_bytes_per_sample": 646.013992,
+      "trial": 2
+    },
+    {
+      "language": "python",
+      "count": 2000000,
+      "seconds": 3.1702439580112696,
+      "samples_per_second": 630866.2760624337,
+      "checksum": 149312500.0,
+      "trial": 2
+    },
+    {
+      "language": "python",
+      "count": 2000000,
+      "seconds": 3.1980063329683617,
+      "samples_per_second": 625389.6308402921,
+      "checksum": 149312500.0,
+      "trial": 3
+    },
+    {
+      "language": "go",
+      "count": 2000000,
+      "seconds": 1.839371,
+      "samples_per_second": 1087328.00085,
+      "checksum": 149312500.0,
+      "allocated_bytes_per_sample": 646.008128,
+      "trial": 3
+    },
+    {
+      "language": "go",
+      "count": 2000000,
+      "seconds": 1.865734,
+      "samples_per_second": 1071963.907524,
+      "checksum": 149312500.0,
+      "allocated_bytes_per_sample": 646.013128,
+      "trial": 4
+    },
+    {
+      "language": "python",
+      "count": 2000000,
+      "seconds": 3.1433903329307213,
+      "samples_per_second": 636255.694702513,
+      "checksum": 149312500.0,
+      "trial": 4
+    },
+    {
+      "language": "python",
+      "count": 2000000,
+      "seconds": 3.1440168749541044,
+      "samples_per_second": 636128.9011940164,
+      "checksum": 149312500.0,
+      "trial": 5
+    },
+    {
+      "language": "go",
+      "count": 2000000,
+      "seconds": 1.953055,
+      "samples_per_second": 1024036.614437,
+      "checksum": 149312500.0,
+      "allocated_bytes_per_sample": 646.013864,
+      "trial": 5
+    }
+  ]
+}

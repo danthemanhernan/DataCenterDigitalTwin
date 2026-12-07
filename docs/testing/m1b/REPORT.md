@@ -1,6 +1,7 @@
 # M1B simulator migration validation
 
 December 6, 2026 · branch `feat/m1b-go-simulator`, based on merged PR #11.
+[Simulator PR #12](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/12) contains the implementation; review/merge remain pending.
 
 ## Outcome and scope
 

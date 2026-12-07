@@ -10,7 +10,7 @@ It simulates rack, HVAC, UPS, and PDU telemetry; publishes points through MQTT; 
 
 ```bash
 cp deploy/compose/.env.example deploy/compose/.env
-docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env build api ingest frontend
+docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env build api ingest simulator frontend
 docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env up -d --no-build
 ```
 
@@ -24,7 +24,7 @@ Open:
 
 The deployment collector is Go (`apps/telemetry/cmd/ingester`), writing the existing
 telemetry contract to ClickHouse. Python remains available through the explicit
-[rollback override](deploy/compose/ingest-python.rollback.yml). The API, simulator,
+[rollback override](deploy/compose/ingest-python.rollback.yml). The simulator is also Go, with a separate [Python simulator rollback](deploy/compose/simulator-python.rollback.yml). The API,
 alarm worker and maintenance model remain Python. Existing `.env` files retain
 their configured batch/flush values; new examples use 1,000 rows / 0.2 seconds.
 
@@ -58,8 +58,8 @@ The [Data Center Control Lab](apps/control-lab/README.md) is a standalone browse
 
 The repo is organized as a deployable monorepo:
 
-- `apps/api/`: Python FastAPI services, simulator, ingest worker, alerting worker, and maintenance model.
-- `apps/telemetry/`: Go ingest worker, shared contract fixtures, and isolated recovery smoke tests.
+- `apps/api/`: Python FastAPI, alerting and maintenance services, legacy simulator/collector rollback, and shared configs.
+- `apps/telemetry/`: Go collector and deterministic simulator, protocol adapters, recordings, fixtures and isolated acceptance tests.
 - `apps/operator-console/`: React/Vite operator console served by nginx in Docker.
 - `deploy/compose/`: Docker Compose entrypoint and environment example.
 - `deploy/clickhouse/`, `deploy/grafana/`, `deploy/prometheus/`, `deploy/mosquitto/`: service configuration mounted by Compose.
@@ -80,6 +80,6 @@ The repo is organized as a deployable monorepo:
 
 GitHub Actions validates pull requests and pushes to `main` with the same gates used locally: uv lock/sync, pytest, Ruff formatting and linting, Python package build, frontend install/build, Docker Compose configuration rendering, and Go race tests, vet, build, and an MQTT/ClickHouse recovery smoke test.
 
-Docker Compose currently builds local images named `mini-dc-app:latest` and `mini-dc-frontend:latest` from this checkout. Those images live in the local Docker image store on the machine that ran the build. The next deployment step is publishing versioned images to an artifact registry such as GitHub Container Registry, then updating Compose or a deployment manifest to pull those immutable tags.
+Docker Compose currently builds local images named `mini-dc-app:latest`, `mini-dc-go-ingest:latest`, `mini-dc-go-simulator:latest` and `mini-dc-frontend:latest` from this checkout. Those images live in the local Docker image store on the machine that ran the build. The next deployment step is publishing versioned images to an artifact registry such as GitHub Container Registry, then updating Compose or a deployment manifest to pull those immutable tags.
 
 The Go simulator now shares the telemetry module: [run controls, recordings, compatibility and Python rollback](apps/telemetry/SIMULATOR.md).

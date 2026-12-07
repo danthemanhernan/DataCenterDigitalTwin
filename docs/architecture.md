@@ -71,7 +71,7 @@ The same real-world occurrence can be represented in both stores at different le
 
 | Service | Role | Source |
 | --- | --- | --- |
-| `simulator` | Emits normal and scenario-driven telemetry for racks, HVAC, UPS, and PDU assets. | `apps/api/app/simulator.py` |
+| `simulator` | Emits normal and scenario-driven telemetry for racks, HVAC, UPS, and PDU assets. | `apps/telemetry/cmd/simulator/main.go` |
 | `mqtt` | Carries simulator telemetry on `dc/telemetry/#`. | `deploy/mosquitto/mosquitto.conf` |
 | `ingest` | Go MQTT collector: normalization, bounded batching/retry, ClickHouse writes and metrics. | `apps/telemetry/cmd/ingester/main.go` |
 | `clickhouse` | Stores raw telemetry, analytical rollups, derived features, and maintenance scoring inputs. | `deploy/clickhouse/sql/` |
@@ -214,3 +214,5 @@ The demand-response scenario now emits the first API-side event sequence into Po
 - Authentication and multi-user authorization are intentionally out of scope.
 - CI validates build and configuration, but it does not deploy images or run the full Compose stack.
 - ClickHouse currently stores operational records that will be separated into telemetry and event-specific persistence during Phase 2.
+
+The [M1B simulator contract](../apps/telemetry/SIMULATOR.md) defines fixed process ticks, seeded inputs, additive identities, recordings and single-producer rollback. MQTT/collector delivery remains best effort; recorded runs do not imply durable telemetry acceptance.

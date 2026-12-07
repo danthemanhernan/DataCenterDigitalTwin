@@ -1,6 +1,7 @@
 # M1B deterministic Go simulator status
 
 Built on merged collector PR #11 (`48d7676`), branch `feat/m1b-go-simulator`.
+[Simulator PR #12](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/12) is open, not merged; local acceptance passed and remote CI is tracked there.
 The collector remains Go. Simulator alone changes from Python to Go, with an
 explicit same-service Python rollback. Existing local containers/volumes are
 not implicitly redeployed; deployment defaults are tested on fresh resources.

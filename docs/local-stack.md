@@ -23,7 +23,7 @@ The simulated topology assumes a simple 2N redundant layout with two representat
 
 ## Project Flow
 
-1. `apps/api/app/simulator.py` publishes sample telemetry to MQTT topics like `dc/telemetry/rack/rack-a01`.
+1. `apps/telemetry/cmd/simulator` publishes sample telemetry to MQTT topics like `dc/telemetry/rack/rack-a01`.
 2. `apps/telemetry/cmd/ingester` subscribes to those topics, normalizes the payload, derives health signals and alarm state, and inserts records into ClickHouse.
 3. `apps/api/app/api.py` reads recent telemetry and active alarms from ClickHouse through FastAPI.
 4. Grafana queries ClickHouse to show trends, alarm counts, and recent events.
@@ -44,10 +44,10 @@ cp .env.example .env
 ```
 
 3. Adjust `FRONTEND_PORT`, `VITE_API_BASE_URL`, or `VITE_GRAFANA_BASE_URL` in `.env` if you want different browser-facing URLs for the React console.
-4. Start the containerized stack. Docker Compose will build one Python app image for the API, simulator, alerting worker and maintenance-model worker, a separate Go collector image, plus a frontend image that builds the React app and serves it from nginx. MQTT, ClickHouse, Prometheus, and Grafana run alongside them:
+4. Start the containerized stack. Docker Compose will build one Python app image for the API, alerting worker and maintenance-model worker, separate Go collector/simulator images, plus a frontend image that builds the React app and serves it from nginx. MQTT, ClickHouse, Prometheus, and Grafana run alongside them:
 
 ```bash
-docker compose build api ingest frontend
+docker compose build api ingest simulator frontend
 docker compose up -d --no-build
 ```
 
@@ -55,7 +55,7 @@ The app services map to the scripts that used to run in separate terminals:
 
 - `api`: `uvicorn app.api:app --host 0.0.0.0 --port 8000`
 - `ingest`: Go `ingester` (Python is available via `ingest-python.rollback.yml`)
-- `simulator`: `python -m app.simulator`
+- `simulator`: Go `simulator` (Python is available via `simulator-python.rollback.yml`)
 - `alerting`: `python -m app.alerting --interval-seconds ${ALERT_INTERVAL_SECONDS:-30}`
 - `maintenance-model`: `python -m app.maintenance_model --interval-seconds ${MAINTENANCE_MODEL_INTERVAL_SECONDS:-300}`
 - `frontend`: Vite production build served by nginx on `${FRONTEND_PORT:-5173}`
@@ -252,3 +252,5 @@ Operational notes:
 - Generate telemetry first with the simulator, then run the worker from the workspace root with `uv run --package dc-digital-twin python -m app.maintenance_model --once`.
 - Triggering `cooling-degradation` or `power-outage` before the run should push HVAC or UPS metrics higher in the ranked report.
 - The `maintenance_risk_scores` table is the durable output for operators and dashboards.
+
+See [Go simulator controls, recordings and rollback](../apps/telemetry/SIMULATOR.md).

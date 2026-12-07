@@ -7,7 +7,7 @@ DataCenterDigitalTwin is organized as a deployable monorepo. Keep runtime code, 
 | Path | Purpose |
 | --- | --- |
 | `apps/api/` | Python backend package. Contains the FastAPI app, simulator, MQTT ingest worker, alerting worker, predictive-maintenance worker, shared telemetry logic, and JSON configs loaded by those services. |
-| `apps/telemetry/` | Go deployment collector, interchangeable adapters, parity/recovery tests, metrics and benchmark evidence. |
+| `apps/telemetry/` | Go deployment collector and deterministic simulator, pure domain packages, adapters, recordings, parity/recovery tests and benchmarks. |
 | `apps/operator-console/` | React/Vite operator console. Built into a static nginx image for Compose and runnable through Vite for local frontend development. |
 | `deploy/compose/` | Local Docker Compose entrypoint and environment template. This is the primary local stack launcher. |
 | `deploy/clickhouse/` | ClickHouse schema and view initialization SQL mounted by Compose. |
@@ -34,7 +34,7 @@ The Python package lives under `apps/api/app/`. It intentionally keeps one packa
 
 ## Deployment Boundaries
 
-Compose builds a Python app image from `apps/api/`, a Go collector image from `apps/telemetry/`, and a frontend image from `apps/operator-console/`. The services mount configuration from `deploy/*`; runtime state stays in Docker volumes or ignored local `.env` files.
+Compose builds a Python app image from `apps/api/`, Go collector/simulator images from `apps/telemetry/`, and a frontend image from `apps/operator-console/`. The services mount configuration from `deploy/*`; runtime state stays in Docker volumes or ignored local `.env` files.
 
 Do not place generated runtime data, local Docker volumes, cache directories, frontend build output, or model artifacts in source directories. Add source-controlled examples under `examples/` and keep environment-specific files as ignored copies next to their `.env.example` templates.
 
@@ -45,3 +45,5 @@ Do not place generated runtime data, local Docker volumes, cache directories, fr
 - Add reusable docs under `docs/`, not inside app packages, unless the docs are package-specific API notes.
 - Add sample payloads, env variants, or operator walkthrough inputs under `examples/`.
 - Avoid reviving the retired `mini-dc-digital-twin/` layout; that path is intentionally ignored for stale local artifacts from the pre-monorepo structure.
+
+Python simulator/ingest entrypoints are legacy rollback implementations. New process-time model logic lives in `apps/telemetry/internal/simulation`; run/transport adapters live in `internal/adapters/simruntime`.

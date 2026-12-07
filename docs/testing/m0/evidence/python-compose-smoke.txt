@@ -1,0 +1,2 @@
+PASS: existing Python MQTT -> ClickHouse: 78 cooling rows + 2 duplicate/late rows, full column parity, runtime receive-time bounds
+NOTE: final partial batch flushed with a post-threshold marker; no Python idle-flush fix or runtime cutover

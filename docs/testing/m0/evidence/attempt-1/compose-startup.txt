@@ -1,0 +1,359 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.64kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 578B done
+#2 DONE 0.0s
+
+#3 [maintenance-model internal] load build definition from Dockerfile
+#3 transferring dockerfile: 301B done
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.6s
+
+#5 [frontend internal] load metadata for docker.io/library/nginx:1.27-alpine
+#5 DONE 0.6s
+
+#6 [maintenance-model internal] load .dockerignore
+#6 transferring context: 93B done
+#6 DONE 0.0s
+
+#7 [maintenance-model 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#7 DONE 0.0s
+
+#8 [maintenance-model internal] load build context
+#8 transferring context: 224.41kB 0.0s done
+#8 DONE 0.0s
+
+#9 [api 2/5] WORKDIR /app
+#9 CACHED
+
+#10 [api 3/5] COPY pyproject.toml README.md ./
+#10 CACHED
+
+#11 [maintenance-model 4/5] COPY app ./app
+#11 DONE 0.1s
+
+#12 [maintenance-model 5/5] RUN pip install --no-cache-dir --upgrade pip     && pip install --no-cache-dir .
+#12 ...
+
+#13 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#13 DONE 1.1s
+
+#14 [frontend internal] load .dockerignore
+#14 transferring context: 112B done
+#14 DONE 0.0s
+
+#15 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#15 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 done
+#15 DONE 0.0s
+
+#16 [frontend internal] load build context
+#16 transferring context: 166.38kB done
+#16 DONE 0.0s
+
+#17 [frontend build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#17 resolve docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 done
+#17 sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545 444B / 444B 0.1s done
+#17 sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43 1.26MB / 1.26MB 0.3s done
+#17 sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f 0B / 55.70MB 0.2s
+#17 sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 0B / 4.21MB 0.2s
+#17 sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f 12.58MB / 55.70MB 0.5s
+#17 sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f 25.17MB / 55.70MB 0.6s
+#17 sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 4.21MB / 4.21MB 0.6s done
+#17 extracting sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 0.0s done
+#17 sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f 38.80MB / 55.70MB 0.8s
+#17 sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f 55.70MB / 55.70MB 0.9s done
+#17 extracting sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f
+#17 extracting sha256:68807e007c3c047307004e0758c5def4b865ae474256c21f499f4bc475e3f90f 0.5s done
+#17 DONE 1.5s
+
+#12 [maintenance-model 5/5] RUN pip install --no-cache-dir --upgrade pip     && pip install --no-cache-dir .
+#12 0.862 Requirement already satisfied: pip in /usr/local/lib/python3.11/site-packages (24.0)
+#12 1.040 Collecting pip
+#12 1.175   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#12 1.203 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#12 1.347    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 14.4 MB/s eta 0:00:00
+#12 1.369 Installing collected packages: pip
+#12 1.369   Attempting uninstall: pip
+#12 1.369     Found existing installation: pip 24.0
+#12 1.386     Uninstalling pip-24.0:
+#12 1.466       Successfully uninstalled pip-24.0
+#12 ...
+
+#17 [frontend build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#17 extracting sha256:73bb124897c3a64a6dc906c904720ce91d76effbc3d5b1bdbd727e07b626fe43 0.0s done
+#17 extracting sha256:e69d60a5791cf8fec3accae1224b6439a048158c9aba128d18555478a52ec545 done
+#17 DONE 1.5s
+
+#18 [frontend build 2/6] WORKDIR /app
+#18 DONE 0.1s
+
+#19 [frontend build 3/6] COPY package*.json ./
+#19 DONE 0.0s
+
+#12 [maintenance-model 5/5] RUN pip install --no-cache-dir --upgrade pip     && pip install --no-cache-dir .
+#12 1.885 Successfully installed pip-26.3
+#12 1.885 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#12 2.449 Processing ./.
+#12 2.451   Installing build dependencies: started
+#12 ...
+
+#20 [frontend build 4/6] RUN npm ci
+#20 1.216 
+#20 1.216 added 62 packages, and audited 63 packages in 1s
+#20 1.216 
+#20 1.216 7 packages are looking for funding
+#20 1.216   run `npm fund` for details
+#20 1.230 
+#20 1.230 8 vulnerabilities (1 low, 2 moderate, 5 high)
+#20 1.230 
+#20 1.230 To address issues that do not require attention, run:
+#20 1.230   npm audit fix
+#20 1.230 
+#20 1.230 To address all issues, run:
+#20 1.230   npm audit fix --force
+#20 1.230 
+#20 1.230 Run `npm audit` for details.
+#20 1.231 npm notice
+#20 1.231 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#20 1.231 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#20 1.231 npm notice To update run: npm install -g npm@12.2.3
+#20 1.231 npm notice
+#20 DONE 1.3s
+
+#21 [frontend build 5/6] COPY . .
+#21 DONE 0.0s
+
+#22 [frontend build 6/6] RUN npm run build
+#22 0.154 
+#22 0.154 > dc-digital-twin-frontend@0.1.0 build
+#22 0.154 > vite build
+#22 0.154 
+#22 0.255 vite v5.4.8 building for production...
+#22 0.277 transforming...
+#22 0.620 ✓ 31 modules transformed.
+#22 0.673 rendering chunks...
+#22 0.675 computing gzip size...
+#22 0.679 dist/index.html                   0.42 kB │ gzip:  0.28 kB
+#22 0.679 dist/assets/index-CXFfc0zM.css   24.05 kB │ gzip:  5.58 kB
+#22 0.679 dist/assets/index-B53NT8ZB.js   190.02 kB │ gzip: 57.60 kB
+#22 0.679 ✓ built in 413ms
+#22 DONE 0.7s
+
+#23 [frontend stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#23 CACHED
+
+#24 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#24 CACHED
+
+#25 [frontend] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:481d7d705529a98610b8285505ca1405e2fe1b51abfa9a158807f48aafb93d43 done
+#25 exporting config sha256:c671ad37049ce6ea193b819e9727ca83befdf5f7278243e8547d41927f6286d2 done
+#25 exporting attestation manifest sha256:312988ba9f22617c1977ae3302e3fc90d5e1667efebb03a14c46a54a7047f260
+#25 exporting attestation manifest sha256:312988ba9f22617c1977ae3302e3fc90d5e1667efebb03a14c46a54a7047f260 done
+#25 exporting manifest list sha256:23a09283a5fbf039daf51a41ed5bc2c72454f4d68fcdf6e3875d9769ba8e651c done
+#25 naming to docker.io/library/dc-m0-a0c2f51e-frontend:latest done
+#25 unpacking to docker.io/library/dc-m0-a0c2f51e-frontend:latest done
+#25 DONE 0.0s
+
+#26 [frontend] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#12 [maintenance-model 5/5] RUN pip install --no-cache-dir --upgrade pip     && pip install --no-cache-dir .
+#12 3.474   Installing build dependencies: finished with status 'done'
+#12 3.475   Getting requirements to build wheel: started
+#12 3.621   Getting requirements to build wheel: finished with status 'done'
+#12 3.622   Preparing metadata (pyproject.toml): started
+#12 3.833   Preparing metadata (pyproject.toml): finished with status 'done'
+#12 4.168 Collecting clickhouse-connect==0.7.19 (from dc-digital-twin==0.1.0)
+#12 4.237   Downloading clickhouse_connect-0.7.19-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (3.1 kB)
+#12 4.269 Collecting fastapi==0.115.0 (from dc-digital-twin==0.1.0)
+#12 4.288   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#12 4.316 Collecting paho-mqtt==2.1.0 (from dc-digital-twin==0.1.0)
+#12 4.336   Downloading paho_mqtt-2.1.0-py3-none-any.whl.metadata (23 kB)
+#12 4.362 Collecting prometheus-client==0.21.0 (from dc-digital-twin==0.1.0)
+#12 4.380   Downloading prometheus_client-0.21.0-py3-none-any.whl.metadata (1.8 kB)
+#12 4.403 Collecting psycopg<4.0.0,>=3.2.0 (from psycopg[binary]<4.0.0,>=3.2.0->dc-digital-twin==0.1.0)
+#12 4.424   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#12 4.447 Collecting python-dotenv==1.0.1 (from dc-digital-twin==0.1.0)
+#12 4.466   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#12 4.493 Collecting uvicorn==0.30.6 (from dc-digital-twin==0.1.0)
+#12 4.514   Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
+#12 4.539 Collecting certifi (from clickhouse-connect==0.7.19->dc-digital-twin==0.1.0)
+#12 4.558   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#12 4.582 Collecting urllib3>=1.26 (from clickhouse-connect==0.7.19->dc-digital-twin==0.1.0)
+#12 4.601   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#12 4.629 Collecting pytz (from clickhouse-connect==0.7.19->dc-digital-twin==0.1.0)
+#12 4.648   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#12 4.691 Collecting zstandard (from clickhouse-connect==0.7.19->dc-digital-twin==0.1.0)
+#12 4.711   Downloading zstandard-0.26.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (3.1 kB)
+#12 4.748 Collecting lz4 (from clickhouse-connect==0.7.19->dc-digital-twin==0.1.0)
+#12 4.767   Downloading lz4-4.4.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (3.8 kB)
+#12 4.792 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 4.811   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#12 4.869 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 4.889   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#12 4.937 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 4.956   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#12 4.980 Collecting click>=7.0 (from uvicorn==0.30.6->dc-digital-twin==0.1.0)
+#12 4.998   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#12 5.019 Collecting h11>=0.8 (from uvicorn==0.30.6->dc-digital-twin==0.1.0)
+#12 5.038   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#12 5.136 Collecting psycopg-binary==3.3.9 (from psycopg[binary]<4.0.0,>=3.2.0->dc-digital-twin==0.1.0)
+#12 5.156   Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#12 5.175 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 5.194   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#12 5.479 Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 5.501   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#12 5.522 Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 5.539   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#12 5.563 Collecting anyio<5,>=3.4.0 (from starlette<0.39.0,>=0.37.2->fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 5.582   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#12 5.603 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.39.0,>=0.37.2->fastapi==0.115.0->dc-digital-twin==0.1.0)
+#12 5.622   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#12 5.642 Downloading clickhouse_connect-0.7.19-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.1 MB)
+#12 5.689    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 31.6 MB/s  0:00:00
+#12 5.708 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#12 5.726 Downloading paho_mqtt-2.1.0-py3-none-any.whl (67 kB)
+#12 5.745 Downloading prometheus_client-0.21.0-py3-none-any.whl (54 kB)
+#12 5.768 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#12 5.790 Downloading uvicorn-0.30.6-py3-none-any.whl (62 kB)
+#12 5.813 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#12 5.839 Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (4.2 MB)
+#12 5.888    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 85.5 MB/s  0:00:00
+#12 5.909 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#12 5.937 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#12 5.951    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 193.1 MB/s  0:00:00
+#12 5.970 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#12 5.993 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#12 6.018 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#12 6.040 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#12 6.063 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#12 6.088 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#12 6.111 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#12 6.135 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#12 6.158 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#12 6.181 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#12 6.206 Downloading lz4-4.4.5-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (1.3 MB)
+#12 6.215    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 224.6 MB/s  0:00:00
+#12 6.235 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#12 6.258 Downloading zstandard-0.26.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (5.1 MB)
+#12 6.317    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 85.6 MB/s  0:00:00
+#12 6.362 Building wheels for collected packages: dc-digital-twin
+#12 6.362   Building wheel for dc-digital-twin (pyproject.toml): started
+#12 6.412   Building wheel for dc-digital-twin (pyproject.toml): finished with status 'done'
+#12 6.413   Created wheel for dc-digital-twin: filename=dc_digital_twin-0.1.0-py3-none-any.whl size=29496 sha256=364c23b20a7af9d11c5d84b5baf2dea9ae33d14063946f2e00002a75c4911c51
+#12 6.413   Stored in directory: /tmp/pip-ephem-wheel-cache-ajk82iec/wheels/57/0f/98/bb57b2b57b95807699b822a35c022f139d38a02c27922f27ce
+#12 6.413 Successfully built dc-digital-twin
+#12 6.443 Installing collected packages: pytz, zstandard, urllib3, typing-extensions, python-dotenv, psycopg-binary, prometheus-client, paho-mqtt, lz4, idna, h11, click, certifi, annotated-types, uvicorn, typing-inspection, pydantic-core, psycopg, clickhouse-connect, anyio, starlette, pydantic, fastapi, dc-digital-twin
+#12 7.005 
+#12 7.006 Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 clickhouse-connect-0.7.19 dc-digital-twin-0.1.0 fastapi-0.115.0 h11-0.16.0 idna-3.21 lz4-4.4.5 paho-mqtt-2.1.0 prometheus-client-0.21.0 psycopg-3.3.9 psycopg-binary-3.3.9 pydantic-2.14.4 pydantic-core-2.50.5 python-dotenv-1.0.1 pytz-2026.6 starlette-0.38.6 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.30.6 zstandard-0.26.0
+#12 7.006 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 7.1s
+
+#27 [maintenance-model] exporting to image
+#27 exporting layers 1.3s done
+#27 exporting manifest sha256:dd7965046fb7f27bb9bac1e008ca7de4f40f9ead20fd31afde7db30f9d1f90ca
+#27 exporting manifest sha256:dd7965046fb7f27bb9bac1e008ca7de4f40f9ead20fd31afde7db30f9d1f90ca done
+#27 exporting config sha256:5fd3d6743cb4077cca107c5f7f793abafbdf222c66f3361ab9c57e9982867cfd done
+#27 exporting attestation manifest sha256:95ce691b4d94de38a762e50cd3944192934afabc0d2e713c052154533087df39 done
+#27 exporting manifest list sha256:42db34af25f0f38fe3dda3729621e4a9751e005364970b03fb177b5f8f869a64 done
+#27 naming to docker.io/library/dc-m0-a0c2f51e-app:latest done
+#27 unpacking to docker.io/library/dc-m0-a0c2f51e-app:latest 0.0s done
+#27 CANCELED
+
+#28 [api] exporting to image
+#28 exporting layers 1.3s done
+#28 exporting manifest sha256:808e362c370336d185a47e0eab5859016c6ee3f8f35a304be181cd6621946d6b done
+#28 exporting config sha256:b8014bf0839a0dc8fb6912712e67121213d74701109777266ca31f0e4de56a99 done
+#28 exporting attestation manifest sha256:a757fefe290045bdf50d9f5f63a13dbd1f8e887a90f9d23978b775b2ade17864 done
+#28 exporting manifest list sha256:8fdccb2df563e111fc2a8efe8e60617a97812489c82e41a5da2fd21504389c99 done
+#28 naming to docker.io/library/dc-m0-a0c2f51e-app:latest done
+#28 ERROR: image "docker.io/library/dc-m0-a0c2f51e-app:latest": already exists
+------
+ > [api] exporting to image:
+------
+ postgres Pulling 
+ mqtt Pulling 
+ ingest Pulling 
+ simulator Pulling 
+ alerting Pulling 
+ alerting Error pull access denied for dc-m0-a0c2f51e-app, repository does not exist or may require 'docker login'
+ simulator Error pull access denied for dc-m0-a0c2f51e-app, repository does not exist or may require 'docker login'
+ ingest Error pull access denied for dc-m0-a0c2f51e-app, repository does not exist or may require 'docker login'
+ 25a98294cfa3 Pulling fs layer 
+ b90627b8f429 Pulling fs layer 
+ 0e4b79315da2 Pulling fs layer 
+ 5a23bde80647 Pulling fs layer 
+ 2c4caf63822d Pulling fs layer 
+ d07e8323be0b Pulling fs layer 
+ b90627b8f429 Pulling fs layer 
+ a2890c6b1169 Pulling fs layer 
+ 9aaf72025461 Pulling fs layer 
+ a37be121ef1e Pulling fs layer 
+ 07c083e9bc2d Pulling fs layer 
+ 2a4ca402b55c Pulling fs layer 
+ 3293c7517e77 Pulling fs layer 
+ d07e8323be0b Download complete 
+ 5a23bde80647 Download complete 
+ 25a98294cfa3 Download complete 
+ 0e4b79315da2 Downloading [=================================>                 ]  6.291MB/9.265MB
+ 9aaf72025461 Download complete 
+ 3293c7517e77 Download complete 
+ 0e4b79315da2 Download complete 
+ 07c083e9bc2d Download complete 
+ 2c4caf63822d Download complete 
+ b90627b8f429 Downloading [=========================>                         ]  2.097MB/4.191MB
+ a37be121ef1e Download complete 
+ 2a4ca402b55c Download complete 
+ 9ed8a50de859 Download complete 
+ 54e64efdd8ea Download complete 
+ b90627b8f429 Download complete 
+ b90627b8f429 Extracting 1 s
+ b90627b8f429 Download complete 
+ 8a79422ac955 Download complete 
+ a2890c6b1169 Downloading [==>                                                ]  5.243MB/109MB
+ b90627b8f429 Extracting 1 s
+ 0e4b79315da2 Extracting 1 s
+ b90627b8f429 Pull complete 
+ 25a98294cfa3 Pull complete 
+ 0e4b79315da2 Pull complete 
+ a2890c6b1169 Downloading [======>                                            ]  14.68MB/109MB
+ mqtt Pulled 
+ 949f07bb049c Download complete 
+ 5a23bde80647 Pull complete 
+ 2c4caf63822d Pull complete 
+ a37be121ef1e Pull complete 
+ 2a4ca402b55c Pull complete 
+ a2890c6b1169 Downloading [===========>                                       ]  24.12MB/109MB
+ a2890c6b1169 Downloading [===============>                                   ]  33.55MB/109MB
+ a2890c6b1169 Downloading [====================>                              ]  44.04MB/109MB
+ a2890c6b1169 Downloading [=========================>                         ]  54.53MB/109MB
+ a2890c6b1169 Downloading [=============================>                     ]  65.01MB/109MB
+ a2890c6b1169 Downloading [=================================>                 ]   73.4MB/109MB
+ a2890c6b1169 Downloading [======================================>            ]  84.93MB/109MB
+ a2890c6b1169 Downloading [===========================================>       ]  95.42MB/109MB
+ a2890c6b1169 Downloading [================================================>  ]  104.9MB/109MB
+ a2890c6b1169 Download complete 
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ a2890c6b1169 Extracting 1 s
+ d07e8323be0b Pull complete 
+ 9aaf72025461 Pull complete 
+ 3293c7517e77 Pull complete 
+ 07c083e9bc2d Pull complete 
+ a2890c6b1169 Pull complete 
+ postgres Pulled 
+target api: failed to solve: image "docker.io/library/dc-m0-a0c2f51e-app:latest": already exists
+

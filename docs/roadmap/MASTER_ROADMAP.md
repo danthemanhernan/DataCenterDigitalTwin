@@ -5,6 +5,7 @@ DataCenterDigitalTwin is intended to grow from a local telemetry simulator into 
 ## Product roadmap
 
 - [Product and simulator roadmap](PRODUCT_ROADMAP.md): Go migration, operator workflow, Ignition alarm parity, and the first end-to-end cooling scenario.
+- [M0 execution status](M0_STATUS.md): current Python contracts, cooling fixtures and no-cutover validation.
 
 ## Phases
 

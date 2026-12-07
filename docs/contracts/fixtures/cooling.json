@@ -1,0 +1,2213 @@
+{
+  "fixture_version": 1,
+  "site": "DC-SJC-LAB",
+  "baseline_commit": "de19073cb56a9aab541216adb2e5c79a2642c1a7",
+  "provenance": "Generated from the Python model and normalizer with injected clock and seeded choice; not live or Ignition capture.",
+  "choice_seed": 20261206,
+  "source_sha256": {
+    "logic.py": "76e3759437483c03ab0f8d64a7bec37b7ee62ef039fd8e1eb5efd4326b44ce03",
+    "simulator.py": "f91d44a211b2b89b6149601271464b1adcf209d3e2bf7a881f7e551896d36536",
+    "ingest.py": "c28be803758b9cd7c6323349beb572fb319567954bf0693be669e0152a0c30a3",
+    "config/point_order.json": "8ae9f3c47ba094b2a73f5a6793fa9656c3ea267363e6980da1faac3ee73f8774",
+    "config/alarm_rules.json": "fd9954087bf6c64d93426fc1da953b676f649b6ec7f33d59a32fdddbd23dacce",
+    "config/metric_units.json": "714e6fe3d894eca7e1c7b82fffdb6a4352cac3e3361d74add8a85167665e8a95",
+    "config/zone_by_asset.json": "c47ffe575cc51849932b64b47a21a10317fa9e640edc1cd35ff8ba97f4e36d90",
+    "config/baseline_choices.json": "86202dcc8cec639d0be1d3848e9ce523504cdcb34d8f76a9a68fe20758ab5511",
+    "config/scenario_profiles.json": "5227b240a0eee1c585ac3dbdfe71f48f8183e9c32f6240408a733194945e9675"
+  },
+  "scenario_control": {
+    "scenario": "cooling_degradation",
+    "scenario_id": "cooling_degradation-00000000-0000-0000-0000-000000000001",
+    "correlation_id": "00000000-0000-0000-0000-000000000002",
+    "activated_at": "2026-01-01T12:00:00+00:00",
+    "expires_at": "2026-01-01T12:00:30+00:00",
+    "duration_seconds": 30,
+    "parameters": {}
+  },
+  "samples": [
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/rack/rack-a01",
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 27.1,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-1",
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 27.1,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-a01"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/rack/rack-a01",
+      "payload": {
+        "metric": "rack_kw",
+        "value": 4.2,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-1",
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 4.2,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-a01"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/rack/rack-b02",
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-2",
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-b02"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/rack/rack-b02",
+      "payload": {
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-2",
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-b02"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 20.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 20.4,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 66.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 66.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 17.8,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 17.8,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 26.8,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 26.8,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 64.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/power/ups-1",
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-1"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/power/ups-1",
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 100.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 100.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-1"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/power/ups-2",
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-2"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/power/ups-2",
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 97.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 97.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-2"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/power/pdu-1",
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/pdu-1"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/power/pdu-2",
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 38.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 38.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/pdu-2"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/utility/utility-grid",
+      "payload": {
+        "metric": "utility_price_usd_mwh",
+        "value": 128.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "utility-interconnect",
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 128.0,
+        "unit": "USD/MWh",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/utility/utility-grid"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/utility/utility-grid",
+      "payload": {
+        "metric": "utility_capacity_mw",
+        "value": 10.5,
+        "unit": "MW",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "utility-interconnect",
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.5,
+        "unit": "MW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/utility/utility-grid"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "gpu_power_kw",
+        "value": 1090.0,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1090.0,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.2,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.2,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "chilled_water_return_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "cooling_power_kw",
+        "value": 330.0,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 330.0,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/kpi/facility",
+      "payload": {
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "site-kpi",
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/kpi/facility"
+      }
+    },
+    {
+      "phase": "normal",
+      "topic": "dc/telemetry/kpi/facility",
+      "payload": {
+        "metric": "power_cost_usd_hr",
+        "value": 112.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T12:00:00+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:00.000+00:00",
+        "ingested_at": "2026-01-01T12:00:00.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "site-kpi",
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 112.0,
+        "unit": "USD/hr",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/kpi/facility"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/rack/rack-a01",
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 35.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-1",
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 35.4,
+        "unit": "C",
+        "status": "warning",
+        "alarm_text": "Rack inlet temperature high",
+        "severity_score": 50,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-a01"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/rack/rack-a01",
+      "payload": {
+        "metric": "rack_kw",
+        "value": 5.3,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-1",
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.3,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-a01"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/rack/rack-b02",
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 33.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-2",
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 33.4,
+        "unit": "C",
+        "status": "warning",
+        "alarm_text": "Rack inlet temperature high",
+        "severity_score": 50,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-b02"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/rack/rack-b02",
+      "payload": {
+        "metric": "rack_kw",
+        "value": 5.0,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-2",
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.0,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-b02"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 28.6,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 28.6,
+        "unit": "C",
+        "status": "critical",
+        "alarm_text": "HVAC supply air too warm",
+        "severity_score": 100,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 40.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 40.4,
+        "unit": "C",
+        "status": "critical",
+        "alarm_text": "HVAC return air high",
+        "severity_score": 100,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 99.0,
+        "unit": "%",
+        "status": "critical",
+        "alarm_text": "HVAC fan near maximum",
+        "severity_score": 100,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 22.1,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 22.1,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 34.1,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 34.1,
+        "unit": "C",
+        "status": "warning",
+        "alarm_text": "HVAC return air high",
+        "severity_score": 50,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 92.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 92.0,
+        "unit": "%",
+        "status": "warning",
+        "alarm_text": "HVAC fan near maximum",
+        "severity_score": 50,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/power/ups-1",
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 65.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 65.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-1"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/power/ups-1",
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 98.2,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.2,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-1"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/power/ups-2",
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 62.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 62.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-2"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/power/ups-2",
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 98.2,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.2,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-2"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/power/pdu-1",
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/pdu-1"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/power/pdu-2",
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 55.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 55.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/pdu-2"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/utility/utility-grid",
+      "payload": {
+        "metric": "utility_price_usd_mwh",
+        "value": 146.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "utility-interconnect",
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 146.0,
+        "unit": "USD/MWh",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/utility/utility-grid"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/utility/utility-grid",
+      "payload": {
+        "metric": "utility_capacity_mw",
+        "value": 9.5,
+        "unit": "MW",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "utility-interconnect",
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 9.5,
+        "unit": "MW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/utility/utility-grid"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "shed_load_pct",
+        "value": 8.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 8.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.6,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.6,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "cooling_power_kw",
+        "value": 365.0,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 365.0,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/kpi/facility",
+      "payload": {
+        "metric": "pue",
+        "value": 1.3,
+        "unit": "ratio",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "site-kpi",
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.3,
+        "unit": "ratio",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/kpi/facility"
+      }
+    },
+    {
+      "phase": "degraded",
+      "topic": "dc/telemetry/kpi/facility",
+      "payload": {
+        "metric": "power_cost_usd_hr",
+        "value": 148.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T12:00:24+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:24.000+00:00",
+        "ingested_at": "2026-01-01T12:00:24.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "site-kpi",
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 148.0,
+        "unit": "USD/hr",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/kpi/facility"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/rack/rack-a01",
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 27.1,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-1",
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 27.1,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-a01"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/rack/rack-a01",
+      "payload": {
+        "metric": "rack_kw",
+        "value": 4.2,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-1",
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 4.2,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-a01"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/rack/rack-b02",
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-2",
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-b02"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/rack/rack-b02",
+      "payload": {
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "white-space-2",
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/rack/rack-b02"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 20.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 20.4,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 66.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 66.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-1"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 17.8,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 17.8,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 26.8,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 26.8,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 64.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/hvac/hvac-2"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/power/ups-1",
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-1"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/power/ups-1",
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 100.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 100.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-1"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/power/ups-2",
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-2"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/power/ups-2",
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 97.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 97.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/ups-2"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/power/pdu-1",
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/pdu-1"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/power/pdu-2",
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 38.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "electrical-room",
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 38.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/power/pdu-2"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/utility/utility-grid",
+      "payload": {
+        "metric": "utility_price_usd_mwh",
+        "value": 128.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "utility-interconnect",
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 128.0,
+        "unit": "USD/MWh",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/utility/utility-grid"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/utility/utility-grid",
+      "payload": {
+        "metric": "utility_capacity_mw",
+        "value": 10.5,
+        "unit": "MW",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "utility-interconnect",
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.5,
+        "unit": "MW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/utility/utility-grid"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "gpu_power_kw",
+        "value": 1090.0,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1090.0,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "payload": {
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "ai-compute-hall",
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/compute/gpu-cluster-a"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.2,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.2,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "chilled_water_return_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "payload": {
+        "metric": "cooling_power_kw",
+        "value": 330.0,
+        "unit": "kW",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "cooling-plant",
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 330.0,
+        "unit": "kW",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/cooling/chilled-water-loop"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/kpi/facility",
+      "payload": {
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "site-kpi",
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/kpi/facility"
+      }
+    },
+    {
+      "phase": "restored",
+      "topic": "dc/telemetry/kpi/facility",
+      "payload": {
+        "metric": "power_cost_usd_hr",
+        "value": 112.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T12:00:31+00:00",
+        "quality": "good"
+      },
+      "expected": {
+        "ts": "2026-01-01T12:00:31.000+00:00",
+        "ingested_at": "2026-01-01T12:00:31.000+00:00",
+        "site": "DC-SJC-LAB",
+        "zone": "site-kpi",
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 112.0,
+        "unit": "USD/hr",
+        "status": "normal",
+        "alarm_text": "",
+        "severity_score": 0,
+        "quality": "good",
+        "source": "mqtt-ingest",
+        "source_topic": "dc/telemetry/kpi/facility"
+      }
+    }
+  ]
+}

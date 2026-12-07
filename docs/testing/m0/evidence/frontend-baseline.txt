@@ -1,0 +1,13 @@
+
+> dc-digital-twin-frontend@0.1.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.28 kB
+dist/assets/index-CXFfc0zM.css   24.05 kB │ gzip:  5.58 kB
+dist/assets/index-B53NT8ZB.js   190.02 kB │ gzip: 57.60 kB
+✓ built in 247ms

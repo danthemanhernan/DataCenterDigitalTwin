@@ -28,6 +28,8 @@ The [Data Center Control Lab](apps/control-lab/README.md) is a standalone browse
 ## Documentation
 
 - [Master roadmap](docs/roadmap/MASTER_ROADMAP.md)
+- [M0 contracts and cooling fixtures](docs/contracts/README.md)
+- [M0 execution status and evidence](docs/testing/m0/REPORT.md)
 - [Phase 1 roadmap](docs/roadmap/phase-1-production.md)
 - [Architecture overview](docs/architecture.md)
 - [Interactive architecture map](docs/architecture-map.html)

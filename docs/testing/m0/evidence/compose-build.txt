@@ -1,0 +1,112 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.15kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 578B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 301B done
+#3 DONE 0.0s
+
+#4 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#4 ...
+
+#5 [frontend internal] load metadata for docker.io/library/nginx:1.27-alpine
+#5 DONE 0.4s
+
+#4 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.4s
+
+#6 [api internal] load metadata for docker.io/library/python:3.11-slim
+#6 DONE 0.4s
+
+#7 [api internal] load .dockerignore
+#7 transferring context: 93B done
+#7 DONE 0.0s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 112B done
+#8 DONE 0.0s
+
+#9 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#9 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 done
+#9 DONE 0.0s
+
+#10 [frontend build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#10 resolve docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 0.0s done
+#10 DONE 0.0s
+
+#11 [api 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#11 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#11 DONE 0.0s
+
+#12 [frontend internal] load build context
+#12 transferring context: 319B done
+#12 DONE 0.0s
+
+#13 [api internal] load build context
+#13 transferring context: 1.47kB done
+#13 DONE 0.0s
+
+#14 [frontend stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#14 CACHED
+
+#15 [frontend build 3/6] COPY package*.json ./
+#15 CACHED
+
+#16 [frontend build 5/6] COPY . .
+#16 CACHED
+
+#17 [frontend build 4/6] RUN npm ci
+#17 CACHED
+
+#18 [frontend build 2/6] WORKDIR /app
+#18 CACHED
+
+#19 [frontend build 6/6] RUN npm run build
+#19 CACHED
+
+#20 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#20 CACHED
+
+#21 [api 3/5] COPY pyproject.toml README.md ./
+#21 CACHED
+
+#22 [api 2/5] WORKDIR /app
+#22 CACHED
+
+#23 [api 4/5] COPY app ./app
+#23 CACHED
+
+#24 [api 5/5] RUN pip install --no-cache-dir --upgrade pip     && pip install --no-cache-dir .
+#24 CACHED
+
+#25 [api] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:fdb6a8566520390f27c69b8704d995243c8c8dd3b0aca817e643a8e44e0302eb done
+#25 exporting config sha256:a7a54f5feff594d252de4dd4740dfd9a87ceb20946257e1938a82ecfbd5a2c6c done
+#25 exporting attestation manifest sha256:df711d63415e8f699fbc884479a42cb44e493bf2698f859523a75d0743e5e134 done
+#25 exporting manifest list sha256:db1395e00eb09e666089a267b1bb37ef87b5e3a05063e14548521c5d48d0b650 done
+#25 naming to docker.io/library/dc-m0-a867eaae-app:latest done
+#25 unpacking to docker.io/library/dc-m0-a867eaae-app:latest done
+#25 DONE 0.1s
+
+#26 [frontend] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:15ce3f6f9baad7a688b1225d3d2a28dacdc6ff1f3cc7efdfd8d8d40bc06b4875 done
+#26 exporting config sha256:e7de56fd336e51fcb058b5d58c4576768b2b00374f3f8fd8394aba4526625725 done
+#26 exporting attestation manifest sha256:230a22b85c7e9745eb92ae2aa23af676016dd7016e304d129d397059807f3706 done
+#26 exporting manifest list sha256:3b6802caf03a498e58989f4d8f43f7d030d11843c15e1d82f71c839a438272c2 done
+#26 naming to docker.io/library/dc-m0-a867eaae-frontend:latest done
+#26 unpacking to docker.io/library/dc-m0-a867eaae-frontend:latest done
+#26 DONE 0.1s
+
+#27 [api] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [frontend] resolving provenance for metadata file
+#28 DONE 0.0s
+ dc-m0-a867eaae-frontend  Built
+ dc-m0-a867eaae-app  Built

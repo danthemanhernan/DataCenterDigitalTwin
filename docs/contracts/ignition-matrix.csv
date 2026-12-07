@@ -1,0 +1,11 @@
+case_id,feature,expected,observed,result,reference_build,evidence
+IGN-01,ack while active,Active acknowledged remains active within same occurrence,Not recorded,NOT_RUN,UNPINNED,
+IGN-02,clear before ack,Cleared unacknowledged occurrence can be acknowledged later,Not recorded,NOT_RUN,UNPINNED,
+IGN-03,retrigger before ack,Reactivation gets new occurrence identity,Not recorded,NOT_RUN,UNPINNED,
+IGN-04,inclusive high and low thresholds,Boundary behavior matches pinned reference,Not recorded,NOT_RUN,UNPINNED,
+IGN-05,deadband and delays,Chatter and interrupted delays match process time semantics,Not recorded,NOT_RUN,UNPINNED,
+IGN-06,bad or stale quality,Startup enable and quality behavior match reference,Not recorded,NOT_RUN,UNPINNED,
+IGN-07,shelving,Evaluation continues while visibility and notification eligibility change,Not recorded,NOT_RUN,UNPINNED,
+IGN-08,ack modes and notes,Manual auto-on-clear unused and required notes behave as configured,Not recorded,NOT_RUN,UNPINNED,
+IGN-09,journal,Active clear and ack are distinct idempotent transitions,Not recorded,NOT_RUN,UNPINNED,
+IGN-10,restart and retry,Recovery does not duplicate transitions within supported matrix,Not recorded,NOT_RUN,UNPINNED,

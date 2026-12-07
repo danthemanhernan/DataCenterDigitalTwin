@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "default Go base deployment (no Go override), explicit Python rollback, isolated dependencies, single ingest service",
+  "transitions": [
+    {
+      "collector": "go",
+      "probe": {
+        "probe": "rollback-0",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-7dc75581-ingest-1"
+    },
+    {
+      "collector": "python",
+      "probe": {
+        "probe": "rollback-1",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-7dc75581-ingest-1"
+    },
+    {
+      "collector": "go",
+      "probe": {
+        "probe": "rollback-2",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-7dc75581-ingest-1"
+    }
+  ]
+}

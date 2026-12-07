@@ -1,10 +1,23 @@
 # ADR 0001: Use Go for the telemetry collector
 
-- **Status:** Accepted; staged migration, runtime cutover pending
+- **Status:** Accepted; Go is the default deployment collector, with explicit Python rollback
 - **Decision date:** December 6, 2026
 - **Scope:** Telemetry collection and ingestion, not the API, alarm engine or simulator migration
 - **Evidence:** [Testing summary](../testing/collector-migration-2026-12-06.md), [benchmark methods and results](../../apps/telemetry/bench/RESULTS.md)
 - **Roadmap:** [Product and simulator roadmap](../roadmap/PRODUCT_ROADMAP.md), introduced in PR #9
+
+## Deployment approval update
+
+The user explicitly approved making Go the deployment collector default after
+the completed parity/recovery/rollback work. The base Compose ingest service now
+uses the Go image and writes telemetry_raw; the Python API/simulator/other workers
+remain unchanged. Python collector rollback is explicit. The historical steps
+below describe the investigation before this default change.
+
+This approval does not add stronger delivery guarantees or approve the proposed
+v2 identity/storage contract. Legacy MQTT QoS 0 remains best-effort; M1A-17 is
+still open. Verification uses the real default Compose path on fresh isolated
+resources; no existing local data volume is migrated or replaced by those tests.
 
 ## Context
 
@@ -62,9 +75,9 @@ and tested the replacement's delivery behavior before accepting Go as the target
 
 Use **Go as the target implementation for the telemetry collector**. Keep its
 transport, payload decoding and storage adapters separate from the worker that
-owns batching, retry and shutdown behavior. Keep Python available during staged
-shadow evaluation and rollback; this decision does not itself switch Compose's
-default collector.
+owns batching, retry and shutdown behavior. Keep Python available for explicit rollback. The deployment approval update above
+makes Go the Compose default; the investigation and initial shadow stage preceded
+that approved switch.
 
 Use the measured **1,000-row batch limit, 0.2-second flush interval and async
 writes with persistence acknowledgement** as the next shadow-evaluation

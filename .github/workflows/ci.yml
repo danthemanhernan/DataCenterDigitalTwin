@@ -125,12 +125,12 @@ jobs:
         run: docker compose --env-file deploy/compose/.env.example -f deploy/compose/docker-compose.yml config
 
   contracts-smoke:
-    name: Python contract Compose smoke
+    name: Python rollback contract smoke
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Run existing full-stack contract check
+      - name: Run legacy Python rollback contract check
         run: python3 scripts/m0/compose_smoke.py --output /tmp/m0-evidence
       - name: Attach health and failure diagnostics
         if: always()
@@ -138,3 +138,18 @@ jobs:
         with:
           name: m0-compose-evidence
           path: /tmp/m0-evidence
+
+  default-collector-smoke:
+    name: Default Go deployment smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify base Go collector and Prometheus in full stack
+        run: python3 scripts/m0/compose_smoke.py --collector default --output /tmp/default-go-evidence
+      - name: Attach default deployment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: default-go-deployment
+          path: /tmp/default-go-evidence

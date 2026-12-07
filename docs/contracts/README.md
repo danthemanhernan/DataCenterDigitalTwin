@@ -14,6 +14,10 @@ new alarm engine, deterministic production simulator or Ignition parity claim.
 - [Fixed cooling samples and normalized rows](fixtures/cooling.json)
 - [M0 execution status and evidence](../testing/m0/REPORT.md)
 
+The deployment now defaults to Go. This M0 baseline remains a Python
+characterization and its smoke explicitly selects the Python rollback override.
+Use `--collector default` to validate the current Go deployment path instead.
+
 ## Fixture provenance and comparison
 
 The fixed fixture contains three phases of 26 points each (78 samples): normal

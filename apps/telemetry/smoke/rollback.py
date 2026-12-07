@@ -1,4 +1,4 @@
-"""Test the actual opt-in/rollback overrides against fresh namespaced resources.
+"""Test the actual default Go deployment and Python rollback override against fresh namespaced resources.
 
 Starts only ingest dependencies, not the normal stack or simulator. Checks a
 fresh probe through Go -> Python -> Go, waiting for the old container to stop.
@@ -38,9 +38,12 @@ def run(command, timeout=60):
 
 
 def resolved(override):
-    config = json.loads(
-        run(common + ["-f", str(base / override), "config", "--format", "json"])
-    )
+    files = common + (["-f", str(base / override)] if override else [])
+    config = json.loads(run(files + ["config", "--format", "json"]))
+    if override is None:
+        assert config["services"]["ingest"]["image"] == "mini-dc-go-ingest:latest"
+        assert config["services"]["ingest"]["entrypoint"] == ["ingester"]
+        assert config["services"]["ingest"].get("command") == []
     config["name"] = project
     for kind in ("volumes", "networks"):
         for key, resource in config.get(kind, {}).items():
@@ -52,7 +55,7 @@ def resolved(override):
         if service.get("image", "").startswith("mini-dc-"):
             suffix = (
                 "go"
-                if name == "ingest" and override == "ingest-go.override.yml"
+                if service.get("image", "").startswith("mini-dc-go-ingest")
                 else "frontend"
                 if name == "frontend"
                 else "python"
@@ -85,7 +88,7 @@ c.disconnect();c.loop_stop();print(json.dumps({"probe":"PROBE_ID","rows":count})
 with tempfile.TemporaryDirectory(prefix=project) as directory:
     paths = {}
     for kind, override in [
-        ("go", "ingest-go.override.yml"),
+        ("go", None),
         ("python", "ingest-python.rollback.yml"),
     ]:
         path = Path(directory) / (kind + ".json")
@@ -153,7 +156,7 @@ with tempfile.TemporaryDirectory(prefix=project) as directory:
             json.dumps(
                 {
                     "status": "PASS",
-                    "scope": "actual deployment override files, isolated dependencies, single ingest service",
+                    "scope": "default Go base deployment (no Go override), explicit Python rollback, isolated dependencies, single ingest service",
                     "transitions": evidence,
                 },
                 indent=2,

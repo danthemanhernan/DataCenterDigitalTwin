@@ -18,10 +18,16 @@ Frontend-only development can also use `apps/operator-console/.env`, starting fr
 
 | Variable | Default | Used by | Purpose |
 | --- | --- | --- | --- |
-| `INGEST_BATCH_SIZE` | `100` | ingest | Number of telemetry rows to buffer before writing to ClickHouse. |
-| `INGEST_FLUSH_SECONDS` | `5.0` | ingest | Maximum time to hold buffered telemetry before flushing. |
+| `INGEST_BATCH_SIZE` | `1000` | ingest | Number of telemetry rows to buffer before writing to ClickHouse. |
+| `INGEST_FLUSH_SECONDS` | `0.2` | ingest | Maximum time to hold buffered telemetry before flushing. |
 
-The ingest batching settings reduce tiny ClickHouse inserts while keeping local telemetry visible quickly.
+Go is the deployment default. Existing `.env` overrides still take precedence.
+The Python rollback uses PYTHON_INGEST_BATCH_SIZE (100) and
+PYTHON_INGEST_FLUSH_SECONDS (5.0), independently of the Go tuning.
+INGEST_QUEUE_SIZE (1000), INGEST_RETRY_INITIAL_SECONDS (1),
+INGEST_RETRY_MAX_SECONDS (30), INGEST_RETRY_MAX_ATTEMPTS (0 = until cancellation),
+and CLICKHOUSE_ASYNC_INSERT (true) are passed to Go. Its internal metrics listener
+is :8091 and Prometheus scrapes ingest:8091; no host port is published.
 
 ## ClickHouse
 

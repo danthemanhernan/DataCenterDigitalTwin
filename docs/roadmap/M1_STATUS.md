@@ -2,14 +2,18 @@
 
 This branch packages the existing Go collector, protocol-adapter refactor,
 benchmarks and decision record on top of merged [M0 PR #10](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/10)
-(base main `2b291d8`). Python remains the default collector. This is a shadow
-implementation, not a cutover or a Go simulator implementation.
+(base main `2b291d8`). The user explicitly approved Go as the default deployment
+collector after the completed validation/ADR. The base Compose file now selects
+Go; Python is an explicit rollback. The optional Go shadow remains available.
+There is no Go simulator implementation yet.
 
-Checklist reconciliation: **32/34 M1A deliverables complete; 1/31 M1B complete**.
-Partial items stay unchecked. M0 has 30/30 items complete, for **63/239** completed
+Checklist reconciliation: **33/34 M1A deliverables complete; 1/31 M1B complete**.
+Unfinished items stay unchecked. M0 has 30/30 items complete, for **64/239** completed
 deliverables in the full roadmap. Completion of individual items is not acceptance
-of the whole M1A gate; review, remaining parity/durability work and rollback gates
-still apply. [Shadow PR #11](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/11) is open as a draft; no normal-stack cutover is claimed.
+of the whole M1A gate; the v2 identity/idempotent-storage contract remains open.
+[PR #11](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/11) includes
+the user-approved deployment default change and regression evidence. Existing
+running local containers are not implicitly restarted by a source-config change.
 
 | M1A item | Status | Implementation / remaining evidence |
 |---|---|---|
@@ -38,7 +42,7 @@ still apply. [Shadow PR #11](https://github.com/danthemanhernan/DataCenterDigita
 | 23 structured logs/counters | Done | JSON slog runtime events and process-local ingest/reject/persist/retry counters; structured logs checked live |
 | 24 queue/failure/duration/lag metrics | Done | Internal Prometheus endpoint: actual queue depth, pending rows, failures, flush duration and receive lag; race-tested |
 | 25 shadow table/migration | Done | Embedded versioned migration 001_shadow.sql; repeated startup tested, production target rejected; no general history ledger |
-| 26 Docker/shadow profile | Done | Separate Go image and opt-in go-shadow service; Python default preserved |
+| 26 Docker/shadow profile | Done | Go image is the base deployment collector; opt-in shadow and explicit Python rollback remain |
 | 27 both collectors on controlled fixture stream | Done | Both real subscribers consume identical 78 M0 samples plus 3 duplicate/late deliveries and the same paced stream |
 | 28 full stored parity comparison | Done | 81-row M0 multisets and 2,000 current-time rows match all normalized columns except bounded receive time |
 | 29 workload/lag/resources | Done | 36 saved stack trials / 216,000 workload samples and native normalization results in bench/RESULTS.md |
@@ -46,7 +50,7 @@ still apply. [Shadow PR #11](https://github.com/danthemanhernan/DataCenterDigita
 | 31 selected durability policy test | Done | Selected M1 policy remains best-effort QoS 0, in-memory retention; real disconnected-packet gap test and database recovery distinguish limits |
 | 32 rollback/cutover runbook | Done | Explicit Go replacement/Python rollback override files, producer pause/drain runbook; actual isolated Go → Python → Go probe test |
 | 33 shadow PR/parity report | Done | Draft PR #11 includes paired parity, telemetry, failure/recovery and rollback evidence; review/gate acceptance remain pending |
-| 34 switch and verify rollback | Open | No collector switch; gated work remains |
+| 34 switch and verify rollback | Done | User-approved Go base default; full-stack 80-row/idle/Prometheus check and base Go → Python → Go tests pass on isolated deployment resources |
 
 M1B is 1/31: the [Python simulator port inventory](../contracts/simulator-inventory.md)
 records actual equations/profile interpolation, candidate initial values, equipment
@@ -62,9 +66,11 @@ contract decisions; do not mix a physical model rewrite into the shadow-ingest P
   wire/storage identity contract and idempotent sink; no fake dedup guarantee.
 - **M1A-33 is complete:** draft PR #11 is open with the paired report. Review
   and passing CI are distinct from cutover approval.
-- **M1A-34 stays open:** normal-stack cutover is gated by unresolved identity,
-  review and operator acceptance. The rollback test replaces only isolated test
-  collectors and is not a production switch.
+- **M1A-34 is complete for the deployment default:** the user explicitly
+  approved using Go for the existing legacy contract. The real base file,
+  full-stack parity/idle/monitoring and rollback are tested on isolated resources.
+  No existing deployment/data volume is silently restarted or migrated. This
+  authorization does not close the v2 identity/storage design in M1A-17.
 - **M1B-02–31:** sequencing/port design is in the inventory. Implementation is a
   separate milestone (fixed model clock/RNG, runs, adapters, replay and one producer),
   not evidence already supplied by collector adapters or file replay.
@@ -89,4 +95,4 @@ Neither a new remote CI result nor full M1A acceptance is implied by local check
 paired/rollback evidence and explains the selected QoS 0 limitations. The original
 36-trial benchmark remains historical; the new worker includes instrumentation
 and capped backoff. CI runs race tests, recovery, paired parity and the actual
-rollback override test. Normal defaults still select Python; no schema/wire cutover.
+rollback override test. Go is now the deployment default; the legacy wire/schema contract is preserved.

@@ -1,5 +1,5 @@
-# Opt-in replacement of the SAME ingest service; never a second production writer.
-# Keep separate from the default Compose file until the M1 acceptance gate passes.
+# Compatibility override for existing commands. The base file now defaults to Go.
+# Still replaces the SAME ingest service; never a second production writer.
 services:
   ingest:
     build:

@@ -10,7 +10,8 @@ It simulates rack, HVAC, UPS, and PDU telemetry; publishes points through MQTT; 
 
 ```bash
 cp deploy/compose/.env.example deploy/compose/.env
-docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env up -d --build
+docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env build api ingest frontend
+docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env up -d --no-build
 ```
 
 Open:
@@ -20,6 +21,12 @@ Open:
 - Grafana: `http://localhost:3000`
 - Prometheus: `http://localhost:9090`
 - MQTT broker: `localhost:1883`
+
+The deployment collector is Go (`apps/telemetry/cmd/ingester`), writing the existing
+telemetry contract to ClickHouse. Python remains available through the explicit
+[rollback override](deploy/compose/ingest-python.rollback.yml). The API, simulator,
+alarm worker and maintenance model remain Python. Existing `.env` files retain
+their configured batch/flush values; new examples use 1,000 rows / 0.2 seconds.
 
 ## Interactive control lab
 

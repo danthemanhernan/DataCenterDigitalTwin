@@ -5,6 +5,11 @@ This extends commit dafe2ab on feat/m1-go-ingest-shadow and is proposed in
 default. The normal deployment and its existing data volumes were not switched.
 Tests use fresh project names, no shared default volumes and bounded commands.
 
+**Deployment update:** Go is now the base deployment collector by explicit user
+approval. The observations below predate that default change. See the
+[default deployment verification](default-deployment/REPORT.md) for current
+base-file/rollback/monitoring checks; legacy delivery guarantees are unchanged.
+
 ## Work completed from the unchecked items
 
 - Capped exponential retries, optional attempt budget, cancellation and explicit

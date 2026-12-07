@@ -5,7 +5,8 @@ See [adapter contracts](ADAPTERS.md), [benchmark results](bench/RESULTS.md), and
 [the M1 checklist audit](../../docs/roadmap/M1_STATUS.md).
 See [operations, delivery policy, metrics and rollback](OPERATIONS.md) for the
 remaining-gate implementation and its supported guarantees.
-The Python simulator, API, alarm worker, and production ingester remain in place.
+Go is the default deployment ingester. The simulator, API, alarm worker and
+maintenance model remain Python; the Python ingester is an explicit rollback.
 A future `cmd/simulator` will share this Go module.
 
 From this directory:
@@ -22,7 +23,9 @@ It reuses `../api/app/config/{alarm_rules,zone_by_asset}.json`; set
 MQTT_HOST/PORT/TOPIC_ROOT, CLICKHOUSE_HOST/PORT/USER/PASSWORD/DATABASE,
 SITE_NAME, INGEST_BATCH_SIZE and INGEST_FLUSH_SECONDS match the Python settings.
 Defaults: localhost:1883, dc/telemetry, localhost:8123, default user, empty password,
-dc_twin, DC-SJC-LAB, 100 rows, 5 seconds.
+dc_twin, DC-SJC-LAB, 1,000 rows, 0.2 seconds.
+Direct CLI runs still default to telemetry_go_shadow to avoid accidental duplicate
+production writers; Compose explicitly selects telemetry_raw.
 
 ## Shadow comparison
 
@@ -37,8 +40,9 @@ The profile consumes the same packets with its own MQTT client ID and writes
 schema, without copying data or attaching production materialized views. The
 base table and database must already exist. Override `CLICKHOUSE_TABLE` only
 when deliberately testing another sink. `MQTT_CLIENT_ID` must be unique per
-collector; default `dc-ingest-go-shadow`. Stop the shadow service to roll back;
-the default Python path is unchanged.
+collector; default `dc-ingest-go-shadow`. The normal Go service writes telemetry_raw. Stop the optional shadow service
+when finished; switch the production-shaped collector using the Python rollback
+override described in OPERATIONS.md.
 
 ## Contract and intentional changes
 
@@ -99,8 +103,8 @@ race tests, vet and build. It cleans up only its own test project.
 
 The paired M0 fixture-stream comparison and current-time lag baseline now run
 in `smoke/paired.py`; explicit Go/Python replacement and rollback run in
-`smoke/rollback.py`. Stable identity/idempotent storage and normal-stack cutover
-remain open; see OPERATIONS.md for exact thresholds and limitations. QoS 0 shadow subscribers can miss different
+`smoke/rollback.py`. Stable identity/idempotent storage remains open; Go is now the base deployment
+default and its default path is integration-tested; see OPERATIONS.md for exact thresholds and limitations. QoS 0 shadow subscribers can miss different
 packets; compare controlled fixture publishes before interpreting live counts.
 The M0 cooling/API contract freeze is merged in PR #10. Go regression tests
 also compare all 78 M0 golden cooling samples. The Ignition reference matrix

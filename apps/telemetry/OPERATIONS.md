@@ -1,8 +1,11 @@
 # Collector operations, shadow gate and rollback
 
-Python remains the default. The opt-in files below are deployment tools, not an
-automatic cutover. Stable sample identity/idempotent storage (M1A-17) and the
-reviewed normal-stack switch (M1A-34) remain open. Kafka/NATS are not implemented.
+Go is the default deployment collector, per explicit user approval and ADR 0001.
+The base Compose file needs no Go override. Python is available through the
+explicit rollback override; ingest-go.override.yml is retained for compatibility
+with older commands. Kafka/NATS are not implemented. The v2 sample identity and
+idempotent storage contract (M1A-17) remains open; this default change does not
+claim stronger delivery guarantees or silently alter the legacy wire contract.
 
 ## Current delivery policy: best effort, process-lifetime recovery
 
@@ -121,11 +124,12 @@ projects and validate namespacing before touching resources. CI uploads evidence
 The older 36-trial benchmark predates this instrumentation; do not call it a
 fresh benchmark of the changed worker. The paired paced measurement is current.
 
-## Replacement and rollback runbook (after gate review)
+## Default deployment and rollback runbook
 
-Both override files replace the SAME ingest service. Never start another writer
-to telemetry_raw as a rollback technique. Keep the base file and use exactly one
-of these overrides; switching overrides does not migrate/delete either table.
+The base file selects Go. The Python rollback override replaces the SAME ingest
+service; never start another telemetry_raw writer as a rollback technique.
+Do not combine Python and Go overrides. Changing collector selection does not
+migrate/delete either table. The Go compatibility override is optional.
 
 Before a normal-stack change, record images/config, current service state,
 telemetry freshness and unresolved rows. Stop the simulator temporarily. For the
@@ -139,7 +143,7 @@ do not silently continue a rollout after losing accepted rows.
 With the normal `.env` configured, the replacement command is:
 
 ```sh
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml -f deploy/compose/ingest-go.override.yml up -d --build --no-deps ingest
+docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml up -d --build --no-deps ingest
 ```
 
 Confirm only one ingest service writes telemetry_raw, MQTT subscribes, metrics
@@ -150,12 +154,16 @@ limitations from M0 are not fixed by this collector.
 Rollback uses the original Python implementation explicitly:
 
 ```sh
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml -f deploy/compose/ingest-python.rollback.yml up -d --build --no-deps ingest
+docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml -f deploy/compose/ingest-python.rollback.yml up -d --build --no-deps ingest prometheus
 ```
 
 Apply the same producer pause/drain/probe checks, verify the Python command and
-only one ingest container, then resume. The example `.env` contains batch/flush
-values which override fallback defaults in the opt-in files; inspect the resolved
-config and deliberately set 1,000/0.2 for the tested Go tuning when desired.
-`rollback.py` exercises these exact files on fresh resources through Go → Python
-→ Go with real probes. It does not perform or authorize a normal-stack cutover.
+only one ingest container, then resume. New example/Compose defaults use 1,000 rows / 0.2 seconds for Go; existing `.env`
+values still override them. Python rollback tuning is separate:
+PYTHON_INGEST_BATCH_SIZE (100) and PYTHON_INGEST_FLUSH_SECONDS (5.0). The rollback
+override switches Prometheus to API-only scraping; recreate prometheus with the
+ingest service as shown. Go deployment restores the base Prometheus config and
+scrapes ingest:8091. `rollback.py` verifies the base Go file without a Go override,
+then Python rollback, then base Go, using fresh isolated resources and probes.
+The default full-stack test separately verifies Go idle flush and actual
+Prometheus scrape health. No existing local data volume is altered by those tests.

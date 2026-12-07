@@ -2,13 +2,14 @@
 
 A small portfolio project inspired by Niagara-style supervisory control for data centers.
 
-It simulates telemetry from racks, HVAC units, and power equipment, publishes those points to MQTT, normalizes and enriches them in Python, stores them in ClickHouse, and exposes a small FastAPI surface for health and alarm views. Grafana sits on top for trends and alarm dashboards.
+It simulates telemetry from racks, HVAC units, and power equipment, publishes those points to MQTT, normalizes and enriches them in Go, stores them in ClickHouse, and exposes a small FastAPI surface for health and alarm views. Grafana sits on top for trends and alarm dashboards.
 
 The simulated topology assumes a simple 2N redundant layout with two representative racks, two matching HVAC units, two UPS units, and two PDUs.
 
 ## Stack
 
-- Python
+- Go collector
+- Python services
 - FastAPI
 - paho-mqtt
 - clickhouse-connect
@@ -23,7 +24,7 @@ The simulated topology assumes a simple 2N redundant layout with two representat
 ## Project Flow
 
 1. `apps/api/app/simulator.py` publishes sample telemetry to MQTT topics like `dc/telemetry/rack/rack-a01`.
-2. `apps/api/app/ingest.py` subscribes to those topics, normalizes the payload, derives health signals and alarm state, and inserts records into ClickHouse.
+2. `apps/telemetry/cmd/ingester` subscribes to those topics, normalizes the payload, derives health signals and alarm state, and inserts records into ClickHouse.
 3. `apps/api/app/api.py` reads recent telemetry and active alarms from ClickHouse through FastAPI.
 4. Grafana queries ClickHouse to show trends, alarm counts, and recent events.
 5. The React operator console in `apps/operator-console/` is built with Vite and served from nginx.
@@ -43,16 +44,17 @@ cp .env.example .env
 ```
 
 3. Adjust `FRONTEND_PORT`, `VITE_API_BASE_URL`, or `VITE_GRAFANA_BASE_URL` in `.env` if you want different browser-facing URLs for the React console.
-4. Start the containerized stack. Docker Compose will build one Python app image for the API, ingest worker, simulator, alerting worker, and maintenance-model worker, plus a frontend image that builds the React app and serves it from nginx. MQTT, ClickHouse, Prometheus, and Grafana run alongside them:
+4. Start the containerized stack. Docker Compose will build one Python app image for the API, simulator, alerting worker and maintenance-model worker, a separate Go collector image, plus a frontend image that builds the React app and serves it from nginx. MQTT, ClickHouse, Prometheus, and Grafana run alongside them:
 
 ```bash
-docker compose up -d --build
+docker compose build api ingest frontend
+docker compose up -d --no-build
 ```
 
 The app services map to the scripts that used to run in separate terminals:
 
 - `api`: `uvicorn app.api:app --host 0.0.0.0 --port 8000`
-- `ingest`: `python -m app.ingest`
+- `ingest`: Go `ingester` (Python is available via `ingest-python.rollback.yml`)
 - `simulator`: `python -m app.simulator`
 - `alerting`: `python -m app.alerting --interval-seconds ${ALERT_INTERVAL_SECONDS:-30}`
 - `maintenance-model`: `python -m app.maintenance_model --interval-seconds ${MAINTENANCE_MODEL_INTERVAL_SECONDS:-300}`

@@ -100,7 +100,7 @@ func run() error {
 	default:
 		return fmt.Errorf("unsupported INGEST_PROTOCOL %q (supported: mqtt, replay)", protocol)
 	}
-	w := ingest.Worker{Sink: sink, BatchSize: count("INGEST_BATCH_SIZE", "100"), FlushInterval: time.Duration(positive("INGEST_FLUSH_SECONDS", "5") * float64(time.Second)), Stats: stats, RetryInterval: time.Duration(positive("INGEST_RETRY_INITIAL_SECONDS", "1") * float64(time.Second)), RetryMaxInterval: time.Duration(positive("INGEST_RETRY_MAX_SECONDS", "30") * float64(time.Second)), RetryMaxAttempts: nonnegative("INGEST_RETRY_MAX_ATTEMPTS", "0"), ShutdownTimeout: 20 * time.Second}
+	w := ingest.Worker{Sink: sink, BatchSize: count("INGEST_BATCH_SIZE", "1000"), FlushInterval: time.Duration(positive("INGEST_FLUSH_SECONDS", "0.2") * float64(time.Second)), Stats: stats, RetryInterval: time.Duration(positive("INGEST_RETRY_INITIAL_SECONDS", "1") * float64(time.Second)), RetryMaxInterval: time.Duration(positive("INGEST_RETRY_MAX_SECONDS", "30") * float64(time.Second)), RetryMaxAttempts: nonnegative("INGEST_RETRY_MAX_ATTEMPTS", "0"), ShutdownTimeout: 20 * time.Second}
 	err = (ingest.Pipeline{Source: source, Decoder: ingest.TelemetryJSONDecoder{Normalizer: n}, Worker: w, QueueSize: count("INGEST_QUEUE_SIZE", "1000")}).Run(ctx)
 	slog.Info("ingester settlement summary", "accepted", stats.Accepted.Load(), "persisted", stats.Persisted.Load(), "unpersisted", stats.Accepted.Load()-stats.Persisted.Load())
 	select {

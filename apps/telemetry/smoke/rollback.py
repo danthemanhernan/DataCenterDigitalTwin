@@ -85,6 +85,22 @@ while time.monotonic()<deadline:
 assert count==2,count
 c.disconnect();c.loop_stop();print(json.dumps({"probe":"PROBE_ID","rows":count}))
 """
+MONITOR = """
+import json,time,urllib.request,urllib.error
+end=time.monotonic()+20;targets=[];data=None;valid=False;api=[]
+while time.monotonic()<end:
+ try:
+  with urllib.request.urlopen('http://prometheus:9090/api/v1/targets',timeout=5) as response:data=json.load(response)
+ except urllib.error.URLError:
+  time.sleep(.2);continue
+ targets=[t for t in data['data']['activeTargets'] if t['labels'].get('job')=='mini-dc-ingest']
+ api=[t for t in data['data']['activeTargets'] if t['labels'].get('job')=='mini-dc-api']
+ valid=(bool(targets) and targets[0]['health']=='up') if GO_EXPECTED else not targets
+ if valid and api and api[0]['health']=='up':break
+ time.sleep(.2)
+assert valid and api and api[0]['health']=='up',data
+print(json.dumps({'go_scrape_configured':bool(targets),'go_scrape_health':targets[0]['health'] if targets else None,'api_scrape_health':api[0]['health']}))
+"""
 with tempfile.TemporaryDirectory(prefix=project) as directory:
     paths = {}
     for kind, override in [
@@ -114,11 +130,14 @@ with tempfile.TemporaryDirectory(prefix=project) as directory:
             "--wait-timeout",
             "90",
             "ingest",
+            "prometheus",
             timeout=180,
         )
         for index, kind in enumerate(["go", "python", "go"]):
             if index:
-                compose(kind, "up", "-d", "--no-build", "--no-deps", "ingest")
+                compose(
+                    kind, "up", "-d", "--no-build", "--no-deps", "ingest", "prometheus"
+                )
             deadline = time.monotonic() + 30
             marker = "MQTT subscribed" if kind == "go" else "Subscribed to"
             while marker not in compose(kind, "logs", "ingest"):
@@ -148,8 +167,25 @@ with tempfile.TemporaryDirectory(prefix=project) as directory:
             assert len(containers) == 1 and containers[0]["State"] == "running", (
                 containers
             )
+            monitoring = json.loads(
+                compose(
+                    kind,
+                    "exec",
+                    "-T",
+                    "api",
+                    "python",
+                    "-c",
+                    MONITOR.replace("GO_EXPECTED", "True" if kind == "go" else "False"),
+                    timeout=30,
+                )
+            )
             evidence.append(
-                {"collector": kind, "probe": probe, "container": containers[0]["Name"]}
+                {
+                    "collector": kind,
+                    "probe": probe,
+                    "container": containers[0]["Name"],
+                    "monitoring": monitoring,
+                }
             )
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(

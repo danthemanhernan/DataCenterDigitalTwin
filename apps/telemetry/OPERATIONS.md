@@ -143,7 +143,7 @@ do not silently continue a rollout after losing accepted rows.
 With the normal `.env` configured, the replacement command is:
 
 ```sh
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml up -d --build --no-deps ingest
+docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml up -d --build --no-deps ingest prometheus
 ```
 
 Confirm only one ingest service writes telemetry_raw, MQTT subscribes, metrics

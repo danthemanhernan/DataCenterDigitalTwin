@@ -19,6 +19,8 @@ overrides remain untouched. Direct CLI runs still use a shadow table by default.
 - Prometheus scraped ingest:8091 successfully: collector-metrics-target.json.
 - ../default-rollback.json records default Go → explicit Python rollback → default
   Go with real probes and one ingest container, without a Go override.
+  Monitoring was verified in every phase: collector/API targets up in Go,
+  collector target absent and API up in Python, then both up after restoring Go.
 - Python: 172 tests passed. Go race tests (23 named tests plus M0 subcases), vet,
   lint and formatting passed. CI adds a dedicated default full-stack job while
   retaining the explicit Python rollback contract job.

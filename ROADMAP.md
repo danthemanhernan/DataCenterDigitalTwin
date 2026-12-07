@@ -5,6 +5,7 @@ This roadmap tracks the long-term development of DataCenterDigitalTwin from a lo
 ## Roadmap Index
 
 - [Master Roadmap](docs/roadmap/MASTER_ROADMAP.md)
+- [OpenTelemetry across all services and containers](docs/roadmap/M1C_OBSERVABILITY.md)
 - [Phase 1: Production-Quality Repository](docs/roadmap/phase-1-production.md)
 - [Phase 2: Grid-Aware Data Center Simulation](docs/roadmap/phase-2-grid-aware-simulation.md)
 - [Phase 3: Kubernetes Learning and Deployment](docs/roadmap/phase-3-kubernetes.md)

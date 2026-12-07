@@ -8,7 +8,7 @@ Go; Python is an explicit rollback. The optional Go shadow remains available.
 The separate [M1B implementation](M1B_STATUS.md) now adds the deterministic Go simulator on top of merged PR #11.
 
 Checklist reconciliation: **33/34 M1A deliverables complete; M1B evidence tracked separately**.
-Unfinished items stay unchecked. M0 has 30/30 items complete, with the full-roadmap count updated in the M1B report and Notion checklist. Completion of individual items is not acceptance
+Unfinished items stay unchecked. M0 has 30/30 items complete, with the latest full-roadmap count in the Notion checklist and [M1C plan](M1C_OBSERVABILITY.md). Completion of individual items is not acceptance
 of every original gate. [ADR 0002](../adr/0002-best-effort-mvp-telemetry.md) records
 accepted best-effort scope and the M1B identity design. Stronger idempotent storage
 is an approved deferral, not a blocker for starting M1B.

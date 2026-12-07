@@ -8,6 +8,9 @@ DataCenterDigitalTwin is intended to grow from a local telemetry simulator into 
 - [M0 execution status](M0_STATUS.md): current Python contracts, cooling fixtures and no-cutover validation.
 - [M1 collector status](M1_STATUS.md): Go shadow implementation, measured results and remaining acceptance gates.
 
+- [M1B simulator status](M1B_STATUS.md): deterministic Go simulator, recordings and rollback evidence.
+- [M1C OpenTelemetry](M1C_OBSERVABILITY.md): metrics, traces and logs across all services/containers and browser/API flows; planned implementation and acceptance gate.
+
 ## Phases
 
 - [Phase 1: Production-Quality Repository](phase-1-production.md)

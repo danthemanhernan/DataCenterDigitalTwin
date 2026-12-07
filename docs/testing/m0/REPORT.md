@@ -1,9 +1,9 @@
 # M0 contracts and cooling fixture execution report
 
-**Date:** December 6, 2026 (America/Los_Angeles; UTC captures cross into December 7).  
-**Base:** latest fetched main `de19073cb56a9aab541216adb2e5c79a2642c1a7`, PR #9.  
-**Branch:** `feat/m0-contracts-cooling`.  
-**Implementation PR:** [#10](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/10) (open, not merged).  
+**Date:** December 6, 2026 (America/Los_Angeles; UTC captures cross into December 7).
+**Base:** latest fetched main `de19073cb56a9aab541216adb2e5c79a2642c1a7`, PR #9.
+**Branch:** `feat/m0-contracts-cooling`.
+**Implementation PR:** [#10](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/10) (open, not merged).
 **Gate:** PASS locally — current Python wire/storage behavior is reproducible,
 intentional future fixes are documented, and the existing full Compose services
 pass the new bounded Python contract smoke. No runtime cutover or schema migration.

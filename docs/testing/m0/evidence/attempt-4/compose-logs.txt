@@ -1,12 +1,12 @@
 postgres-1  | The files belonging to this database system will be owned by user "postgres".
 postgres-1  | This user must also own the server process.
-postgres-1  | 
+postgres-1  |
 postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
 postgres-1  | The default database encoding has accordingly been set to "UTF8".
 postgres-1  | The default text search configuration will be set to "english".
-postgres-1  | 
+postgres-1  |
 postgres-1  | Data page checksums are disabled.
-postgres-1  | 
+postgres-1  |
 postgres-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
 postgres-1  | creating subdirectories ... ok
 postgres-1  | selecting dynamic shared memory implementation ... posix
@@ -21,12 +21,12 @@ postgres-1  | performing post-bootstrap initialization ... ok
 postgres-1  | initdb: warning: enabling "trust" authentication for local connections
 postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
 postgres-1  | syncing data to disk ... ok
-postgres-1  | 
-postgres-1  | 
+postgres-1  |
+postgres-1  |
 postgres-1  | Success. You can now start the database server using:
-postgres-1  | 
+postgres-1  |
 postgres-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
-postgres-1  | 
+postgres-1  |
 postgres-1  | waiting for server to start....2026-12-07 00:35:03.620 UTC [41] LOG:  starting PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
 postgres-1  | 2026-12-07 00:35:03.621 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
 postgres-1  | 2026-12-07 00:35:03.622 UTC [44] LOG:  database system was shut down at 2026-12-07 00:35:03 UTC
@@ -34,8 +34,8 @@ postgres-1  | 2026-12-07 00:35:03.625 UTC [41] LOG:  database system is ready to
 postgres-1  |  done
 postgres-1  | server started
 postgres-1  | CREATE DATABASE
-postgres-1  | 
-postgres-1  | 
+postgres-1  |
+postgres-1  |
 postgres-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01-init.sql
 postgres-1  | CREATE SCHEMA
 postgres-1  | CREATE TABLE
@@ -51,8 +51,8 @@ postgres-1  | CREATE TRIGGER
 postgres-1  | psql:/docker-entrypoint-initdb.d/01-init.sql:55: NOTICE:  trigger "prevent_event_delete" for relation "event_store.events" does not exist, skipping
 postgres-1  | DROP TRIGGER
 postgres-1  | CREATE TRIGGER
-postgres-1  | 
-postgres-1  | 
+postgres-1  |
+postgres-1  |
 postgres-1  | waiting for server to shut down....2026-12-07 00:35:03.756 UTC [41] LOG:  received fast shutdown request
 postgres-1  | 2026-12-07 00:35:03.756 UTC [41] LOG:  aborting any active transactions
 postgres-1  | 2026-12-07 00:35:03.757 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
@@ -62,9 +62,9 @@ postgres-1  | 2026-12-07 00:35:03.778 UTC [42] LOG:  checkpoint complete: wrote 
 postgres-1  | 2026-12-07 00:35:03.780 UTC [41] LOG:  database system is shut down
 postgres-1  |  done
 postgres-1  | server stopped
-postgres-1  | 
+postgres-1  |
 postgres-1  | PostgreSQL init process complete; ready for start up.
-postgres-1  | 
+postgres-1  |
 postgres-1  | 2026-12-07 00:35:03.866 UTC [1] LOG:  starting PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
 postgres-1  | 2026-12-07 00:35:03.866 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
 postgres-1  | 2026-12-07 00:35:03.866 UTC [1] LOG:  listening on IPv6 address "::", port 5432
@@ -185,7 +185,7 @@ frontend-1    | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-wo
 frontend-1    | /docker-entrypoint.sh: Configuration complete; ready for start up
 frontend-1    | 2026/12/07 00:35:14 [notice] 1#1: using the "epoll" event method
 frontend-1    | 2026/12/07 00:35:14 [notice] 1#1: nginx/1.27.5
-frontend-1    | 2026/12/07 00:35:14 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) 
+frontend-1    | 2026/12/07 00:35:14 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0)
 frontend-1    | 2026/12/07 00:35:14 [notice] 1#1: OS: Linux 6.12.54-linuxkit
 frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
 maintenance-model-1  | Connecting to ClickHouse http://clickhouse:8123
@@ -225,17 +225,17 @@ mqtt-1               | 1796603714: New connection from 172.21.0.9:41771 on port 
 mqtt-1               | 1796603714: New client connected from 172.21.0.9:41771 as dc-ingest (p4, c1, k60).
 mqtt-1               | 1796603724: New connection from 172.21.0.6:49123 on port 1883.
 mqtt-1               | 1796603724: New client connected from 172.21.0.6:49123 as m0-wire-capture (p4, c1, k60).
-clickhouse-1         | 
+clickhouse-1         |
 mqtt-1               | 1796603725: Client m0-wire-capture [172.21.0.6:49123] disconnected.
 mqtt-1               | 1796603726: Client dc-simulator [172.21.0.7:44673] disconnected: connection closed by client.
 clickhouse-1         | /entrypoint.sh: create database 'dc_twin'
 mqtt-1               | 1796603727: New connection from 172.21.0.6:44259 on port 1883.
 clickhouse-1         | /entrypoint.sh: running /docker-entrypoint-initdb.d/01-init.sql
-clickhouse-1         | 
+clickhouse-1         |
 mqtt-1               | 1796603727: New client connected from 172.21.0.6:44259 as m0-fixture-publisher (p4, c1, k60).
 mqtt-1               | 1796603732: Client m0-fixture-publisher [172.21.0.6:44259] disconnected.
 frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: start worker process 32
-clickhouse-1         | 
+clickhouse-1         |
 frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: start worker process 33
 clickhouse-1         | /entrypoint.sh: running /docker-entrypoint-initdb.d/02-views.sql
 prometheus-1         | ts=2026-12-07T00:35:13.398Z caller=main.go:652 level=info fd_limits="(soft=1048576, hard=1048576)"
@@ -254,9 +254,9 @@ frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: start worker process 36
 frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: start worker process 37
 frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: start worker process 38
 frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: start worker process 39
-clickhouse-1         | 
+clickhouse-1         |
 frontend-1           | 2026/12/07 00:35:14 [notice] 1#1: start worker process 40
-clickhouse-1         | 
+clickhouse-1         |
 clickhouse-1         | Processing configuration file '/etc/clickhouse-server/config.xml'.
 clickhouse-1         | Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
 clickhouse-1         | Logging trace to /var/log/clickhouse-server/clickhouse-server.log

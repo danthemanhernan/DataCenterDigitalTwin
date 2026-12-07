@@ -4,6 +4,7 @@ Starts only ingest dependencies, not the normal stack or simulator. Checks a
 fresh probe through Go -> Python -> Go, waiting for the old container to stop.
 """
 
+import argparse
 import json
 import subprocess
 import tempfile
@@ -12,7 +13,11 @@ from pathlib import Path
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "docs/testing/m1/rollback.json"
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--output", type=Path, default=ROOT / "docs/testing/m1/rollback.json"
+)
+OUT = parser.parse_args().output
 project = "dc-m1-rollback-" + uuid4().hex[:8]
 base = ROOT / "deploy/compose"
 common = [

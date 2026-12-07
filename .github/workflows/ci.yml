@@ -78,7 +78,7 @@ jobs:
       - name: Paired Python and Go M0 parity
         run: python3 smoke/paired.py --output /tmp/m1-paired.json
       - name: Test Go to Python rollback with deployment overrides
-        run: python3 smoke/rollback.py
+        run: python3 smoke/rollback.py --output /tmp/m1-rollback.json
       - name: Attach M1 integration evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,7 +86,7 @@ jobs:
           name: m1-integration-evidence
           path: |
             /tmp/m1-paired.json
-            docs/testing/m1/rollback.json
+            /tmp/m1-rollback.json
 
   frontend:
     name: Frontend

@@ -1,6 +1,7 @@
 # M1 remaining-gap implementation report
 
-This extends commit dafe2ab on feat/m1-go-ingest-shadow. Python remains the normal
+This extends commit dafe2ab on feat/m1-go-ingest-shadow and is proposed in
+[draft PR #11](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/11). Python remains the normal
 default. The normal deployment and its existing data volumes were not switched.
 Tests use fresh project names, no shared default volumes and bounded commands.
 

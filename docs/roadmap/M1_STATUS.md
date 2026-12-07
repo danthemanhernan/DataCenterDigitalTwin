@@ -5,11 +5,11 @@ benchmarks and decision record on top of merged [M0 PR #10](https://github.com/d
 (base main `2b291d8`). Python remains the default collector. This is a shadow
 implementation, not a cutover or a Go simulator implementation.
 
-Checklist reconciliation: **31/34 M1A deliverables complete; 1/31 M1B complete**.
-Partial items stay unchecked. M0 has 30/30 items complete, for **62/239** completed
+Checklist reconciliation: **32/34 M1A deliverables complete; 1/31 M1B complete**.
+Partial items stay unchecked. M0 has 30/30 items complete, for **63/239** completed
 deliverables in the full roadmap. Completion of individual items is not acceptance
 of the whole M1A gate; review, remaining parity/durability work and rollback gates
-still apply. No shadow-ingest PR or cutover is claimed by this commit.
+still apply. [Shadow PR #11](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/11) is open as a draft; no normal-stack cutover is claimed.
 
 | M1A item | Status | Implementation / remaining evidence |
 |---|---|---|
@@ -45,7 +45,7 @@ still apply. No shadow-ingest PR or cutover is claimed by this commit.
 | 30 parity acceptance thresholds | Done | OPERATIONS.md defines M0 exact/numeric tolerances, bounded query deadline and baseline-derived local lag/completion review targets |
 | 31 selected durability policy test | Done | Selected M1 policy remains best-effort QoS 0, in-memory retention; real disconnected-packet gap test and database recovery distinguish limits |
 | 32 rollback/cutover runbook | Done | Explicit Go replacement/Python rollback override files, producer pause/drain runbook; actual isolated Go → Python → Go probe test |
-| 33 shadow PR/parity report | Open | This task commits a branch; does not open a PR or claim paired parity complete |
+| 33 shadow PR/parity report | Done | Draft PR #11 includes paired parity, telemetry, failure/recovery and rollback evidence; review/gate acceptance remain pending |
 | 34 switch and verify rollback | Open | No collector switch; gated work remains |
 
 M1B is 1/31: the [Python simulator port inventory](../contracts/simulator-inventory.md)
@@ -60,8 +60,8 @@ contract decisions; do not mix a physical model rewrite into the shadow-ingest P
   A hash/cache would risk merging legitimate observations and would not survive
   crashes or ambiguous inserts reliably. Complete this with a reviewed additive
   wire/storage identity contract and idempotent sink; no fake dedup guarantee.
-- **M1A-33 remains open until the branch's shadow PR is actually opened.** The
-  paired report below is now available; opening a reviewable PR adds value.
+- **M1A-33 is complete:** draft PR #11 is open with the paired report. Review
+  and passing CI are distinct from cutover approval.
 - **M1A-34 stays open:** normal-stack cutover is gated by unresolved identity,
   review and operator acceptance. The rollback test replaces only isolated test
   collectors and is not a production switch.

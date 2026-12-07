@@ -37,4 +37,4 @@ alarm/replay features or Ignition parity have been delivered.
 | M0-27 Existing-service MQTT → storage smoke | Done — 80 verified rows on final isolated run |
 | M0-28 Bounded waits/useful diagnostics | Done — command/readiness/query deadlines, logs/health evidence, isolation guards |
 | M0-29 Baseline/final outputs attached | Done — versioned evidence and CI artifact upload |
-| M0-30 First implementation PR | Prepared for publication; link recorded after creation |
+| M0-30 First implementation PR | Done — [PR #10](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/10) open against main; not merged |

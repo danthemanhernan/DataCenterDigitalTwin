@@ -5,8 +5,8 @@ benchmarks and decision record on top of merged [M0 PR #10](https://github.com/d
 (base main `2b291d8`). Python remains the default collector. This is a shadow
 implementation, not a cutover or a Go simulator implementation.
 
-Checklist reconciliation: **21/34 M1A deliverables complete; 0/31 M1B complete**.
-Partial items stay unchecked. M0 has 30/30 items complete, for **51/239** completed
+Checklist reconciliation: **31/34 M1A deliverables complete; 1/31 M1B complete**.
+Partial items stay unchecked. M0 has 30/30 items complete, for **62/239** completed
 deliverables in the full roadmap. Completion of individual items is not acceptance
 of the whole M1A gate; review, remaining parity/durability work and rollback gates
 still apply. No shadow-ingest PR or cutover is claimed by this commit.
@@ -28,30 +28,46 @@ still apply. No shadow-ingest PR or cutover is claimed by this commit.
 | 13 independent timer | Done | Worker ticker flushes without another sample |
 | 14 sink interface | Done | Sink.Insert(context, rows); ClickHouse adapter outside core |
 | 15 retain failed batch | Done | Retry retains rows; no dequeue-on-failure loss; ack retries avoid reinsertion |
-| 16 bounded retry/backoff | Partial | Cancellation and fixed one-second retry exist; no bounded-attempt/exponential-backoff policy |
+| 16 bounded retry/backoff | Done | Capped exponential backoff, cancellation and optional total-attempt limit; exhaustion is explicit/nonzero and does not ack |
 | 17 identity/idempotent retries | Open | No stable sample identity or idempotent telemetry sink; ambiguous commits can duplicate |
-| 18 duplicates/late arrivals | Partial | Duplicate preservation tested; explicit late/out-of-order live handling test still needed |
+| 18 duplicates/late arrivals | Done | Same-stream paired storage check preserves duplicates and older source timestamps after restored samples |
 | 19 database outage/recovery | Done | Real stop/start DB test retains queued batches while process remains alive; not crash durability |
 | 20 broker reconnect test | Done | Real broker restart/resubscribe smoke |
 | 21 idle flush test | Done | Unit and live smoke with no subsequent sample |
 | 22 shutdown/final flush | Done | Drain/timeout/ack-cancellation unit tests plus clean real process stop |
-| 23 structured logs/counters | Open | Standard text logs only; no structured ingest counters |
-| 24 queue/failure/duration/lag metrics | Open | Offline benchmark measurements are not runtime metrics |
-| 25 shadow table/migration | Partial | Idempotent CREATE TABLE AS at startup; no versioned shadow migration |
+| 23 structured logs/counters | Done | JSON slog runtime events and process-local ingest/reject/persist/retry counters; structured logs checked live |
+| 24 queue/failure/duration/lag metrics | Done | Internal Prometheus endpoint: actual queue depth, pending rows, failures, flush duration and receive lag; race-tested |
+| 25 shadow table/migration | Done | Embedded versioned migration 001_shadow.sql; repeated startup tested, production target rejected; no general history ledger |
 | 26 Docker/shadow profile | Done | Separate Go image and opt-in go-shadow service; Python default preserved |
-| 27 both collectors on controlled fixture stream | Partial | Each benchmark collector tested; Go live fixture smoke and shared offline rows exist; paired M0 fixture-stream storage comparison remains |
-| 28 full stored parity comparison | Partial | 78-row normalizer equality, eight-packet live Go multiset parity and workload counts; paired full M0 storage parity report remains |
+| 27 both collectors on controlled fixture stream | Done | Both real subscribers consume identical 78 M0 samples plus 3 duplicate/late deliveries and the same paced stream |
+| 28 full stored parity comparison | Done | 81-row M0 multisets and 2,000 current-time rows match all normalized columns except bounded receive time |
 | 29 workload/lag/resources | Done | 36 saved stack trials / 216,000 workload samples and native normalization results in bench/RESULTS.md |
-| 30 parity acceptance thresholds | Partial | M0 tolerances and exact row tests exist; accepted live lag/latency thresholds and paired parity gate not yet agreed |
-| 31 selected durability policy test | Partial | QoS 0 loss limitations and in-memory recovery are explicit; durable accepted-sample policy remains unresolved |
-| 32 rollback/cutover runbook | Partial | Stopping shadow leaves Python in place; no dedicated Python rollback profile or tested cutover runbook |
+| 30 parity acceptance thresholds | Done | OPERATIONS.md defines M0 exact/numeric tolerances, bounded query deadline and baseline-derived local lag/completion review targets |
+| 31 selected durability policy test | Done | Selected M1 policy remains best-effort QoS 0, in-memory retention; real disconnected-packet gap test and database recovery distinguish limits |
+| 32 rollback/cutover runbook | Done | Explicit Go replacement/Python rollback override files, producer pause/drain runbook; actual isolated Go → Python → Go probe test |
 | 33 shadow PR/parity report | Open | This task commits a branch; does not open a PR or claim paired parity complete |
 | 34 switch and verify rollback | Open | No collector switch; gated work remains |
 
-M1B remains 0/31: no Go simulator binary/model, fixed-step clock, seeded run
-lifecycle, control-file adapter, pause/step/replay or simulator cutover is delivered.
-Existing Python models and M0 documentation are inputs, not completed simulator
-migration tasks.
+M1B is 1/31: the [Python simulator port inventory](../contracts/simulator-inventory.md)
+records actual equations/profile interpolation, candidate initial values, equipment
+relationships and gaps. No Go simulator model/clock/run lifecycle is implemented.
+The rest of M1B should be developed as a separate simulator PR after the collector
+contract decisions; do not mix a physical model rewrite into the shadow-ingest PR.
+
+## Remaining-item evaluation
+
+- **M1A-17 stays open:** current legacy packets have no stable run/sample identity.
+  A hash/cache would risk merging legitimate observations and would not survive
+  crashes or ambiguous inserts reliably. Complete this with a reviewed additive
+  wire/storage identity contract and idempotent sink; no fake dedup guarantee.
+- **M1A-33 remains open until the branch's shadow PR is actually opened.** The
+  paired report below is now available; opening a reviewable PR adds value.
+- **M1A-34 stays open:** normal-stack cutover is gated by unresolved identity,
+  review and operator acceptance. The rollback test replaces only isolated test
+  collectors and is not a production switch.
+- **M1B-02–31:** sequencing/port design is in the inventory. Implementation is a
+  separate milestone (fixed model clock/RNG, runs, adapters, replay and one producer),
+  not evidence already supplied by collector adapters or file replay.
 
 ## Validation and provenance
 
@@ -66,3 +82,11 @@ After integration with M0: Python suite 171 passed; Go race tests (including all
 isolated MQTT/ClickHouse smoke verifies fixture parity, idle flushing, duplicates,
 reconnect, database recovery and shutdown. Commands are in apps/telemetry/README.md.
 Neither a new remote CI result nor full M1A acceptance is implied by local checks.
+
+## Remaining-gap implementation evidence
+
+[Paired parity and telemetry report](../testing/m1/REPORT.md) links current raw
+paired/rollback evidence and explains the selected QoS 0 limitations. The original
+36-trial benchmark remains historical; the new worker includes instrumentation
+and capped backoff. CI runs race tests, recovery, paired parity and the actual
+rollback override test. Normal defaults still select Python; no schema/wire cutover.

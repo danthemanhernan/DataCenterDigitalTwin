@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "actual deployment override files, isolated dependencies, single ingest service",
+  "transitions": [
+    {
+      "collector": "go",
+      "probe": {
+        "probe": "rollback-0",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-2572fbed-ingest-1"
+    },
+    {
+      "collector": "python",
+      "probe": {
+        "probe": "rollback-1",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-2572fbed-ingest-1"
+    },
+    {
+      "collector": "go",
+      "probe": {
+        "probe": "rollback-2",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-2572fbed-ingest-1"
+    }
+  ]
+}

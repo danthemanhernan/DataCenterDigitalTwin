@@ -3,6 +3,7 @@ package clickhouse
 import (
 	"bytes"
 	"context"
+	_ "embed"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -13,6 +14,9 @@ import (
 
 	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/ingest"
 )
+
+//go:embed migrations/001_shadow.sql
+var shadowMigration string
 
 var identifier = regexp.MustCompile(`^[a-zA-Z_][a-zA-Z0-9_]*$`)
 
@@ -54,7 +58,10 @@ func (s Sink) request(ctx context.Context, query string, body []byte) error {
 	return nil
 }
 func (s Sink) EnsureShadow(ctx context.Context) error {
-	return s.request(ctx, "CREATE TABLE IF NOT EXISTS "+s.Table+" AS telemetry_raw", nil)
+	if s.Table == "telemetry_raw" {
+		return fmt.Errorf("shadow migration cannot target production telemetry_raw")
+	}
+	return s.request(ctx, fmt.Sprintf(shadowMigration, s.Table), nil)
 }
 func (s Sink) Insert(ctx context.Context, rows []ingest.Row) error {
 	if len(rows) == 0 {

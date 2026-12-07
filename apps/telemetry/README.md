@@ -3,6 +3,8 @@
 The first implementation is `cmd/ingester`: source adapter → decoder → batching → sink adapter.
 See [adapter contracts](ADAPTERS.md), [benchmark results](bench/RESULTS.md), and
 [the M1 checklist audit](../../docs/roadmap/M1_STATUS.md).
+See [operations, delivery policy, metrics and rollback](OPERATIONS.md) for the
+remaining-gate implementation and its supported guarantees.
 The Python simulator, API, alarm worker, and production ingester remain in place.
 A future `cmd/simulator` will share this Go module.
 
@@ -62,7 +64,7 @@ normalization fixtures, not recorded Ignition lifecycle reference traces.
 ## Delivery and batching
 
 The timer flushes even when no more samples arrive. Failed batches remain in
-memory and retry every second; later rows cannot overtake them. The input queue
+memory and retry with capped exponential backoff; later rows cannot overtake them. The input queue
 is bounded by INGEST_QUEUE_SIZE (default 1000), plus in-flight batch/acknowledgement state and MQTT client
 buffers. A full queue blocks the callback. A database outage does not grow the
 application queue indefinitely, but QoS 0 publishers may lose packets under
@@ -77,8 +79,9 @@ retry duplicates; this worker makes no exactly-once guarantee.
 
 Per `insert-batch-size` and `insert-async-small-batches` from the ClickHouse
 best-practices skill, writes are batched and use `async_insert=1` with
-`wait_for_async_insert=1`. Small demo batches retain the latency target while
-allowing server-side batching and waiting for persistence acknowledgement.
+`wait_for_async_insert=1`. Server-side batching still waits for persistence acknowledgement; 100-row
+async batches can backlog bursts. The benchmark and operations guide explain
+the tested 1,000-row/0.2-second alternative.
 `CLICKHOUSE_ASYNC_INSERT=false` selects synchronous writes for controlled
 comparison; the default remains true. Read the benchmark tradeoffs before tuning.
 
@@ -94,9 +97,10 @@ time, preserves duplicate packets, restarts the broker, stops/starts ClickHouse
 to exercise retained retries, and checks clean shutdown. CI runs it as well as
 race tests, vet and build. It cleans up only its own test project.
 
-Before production cutover: run shadow comparison against the Python collector
-under a pinned workload, measure normalized output counts and ingest lag, and
-record throughput/latency baselines. QoS 0 shadow subscribers can miss different
+The paired M0 fixture-stream comparison and current-time lag baseline now run
+in `smoke/paired.py`; explicit Go/Python replacement and rollback run in
+`smoke/rollback.py`. Stable identity/idempotent storage and normal-stack cutover
+remain open; see OPERATIONS.md for exact thresholds and limitations. QoS 0 shadow subscribers can miss different
 packets; compare controlled fixture publishes before interpreting live counts.
 The M0 cooling/API contract freeze is merged in PR #10. Go regression tests
 also compare all 78 M0 golden cooling samples. The Ignition reference matrix

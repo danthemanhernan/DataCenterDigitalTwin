@@ -3,7 +3,7 @@ package mqtt
 
 import (
 	"context"
-	"log"
+	"log/slog"
 	"sync"
 	"time"
 
@@ -24,13 +24,13 @@ func (s Source) Run(ctx context.Context, emit func(context.Context, ingest.Messa
 		go func() {
 			token.Wait()
 			if token.Error() != nil {
-				log.Printf("subscribe: %v", token.Error())
+				slog.Error("MQTT subscribe failed", "error", token.Error())
 			} else {
-				log.Print("MQTT subscribed")
+				slog.Info("MQTT subscribed", "topic", s.Topic)
 			}
 		}()
 	}
-	opts.OnConnectionLost = func(_ paho.Client, err error) { log.Printf("MQTT disconnected: %v", err) }
+	opts.OnConnectionLost = func(_ paho.Client, err error) { slog.Warn("MQTT disconnected", "error", err) }
 	opts.SetDefaultPublishHandler(func(_ paho.Client, m paho.Message) {
 		mu.Lock()
 		if stopping {
@@ -42,7 +42,7 @@ func (s Source) Run(ctx context.Context, emit func(context.Context, ingest.Messa
 		defer callbacks.Done()
 		msg := ingest.Message{Route: m.Topic(), Payload: m.Payload(), ReceivedAt: time.Now(), Source: "mqtt-ingest", Reject: ingest.LogRejected(m.Topic())}
 		if err := emit(ctx, msg); err != nil && ctx.Err() == nil {
-			log.Printf("MQTT emit: %v", err)
+			slog.Warn("MQTT emit failed", "error", err)
 		}
 	})
 	client := paho.NewClient(opts)

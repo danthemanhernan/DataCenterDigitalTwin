@@ -1,0 +1,38 @@
+# One controlled stream, two independent subscribers, no host ports/named volumes.
+services:
+  mqtt:
+    extends:
+      file: compose.yaml
+      service: mqtt
+  clickhouse:
+    extends:
+      file: compose.yaml
+      service: clickhouse
+  ingester:
+    extends:
+      file: compose.yaml
+      service: ingester
+    environment:
+      INGEST_BATCH_SIZE: 1000
+      INGEST_FLUSH_SECONDS: 0.2
+  python:
+    build:
+      context: ../../api
+    command: [python, -m, app.ingest]
+    environment:
+      MQTT_HOST: mqtt
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PASSWORD: smoke-only
+      SITE_NAME: DC-SJC-LAB
+      INGEST_BATCH_SIZE: 1000
+      INGEST_FLUSH_SECONDS: 0.2
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+  driver:
+    build:
+      context: ../../api
+    command: [python, /tests/paired_driver.py]
+    volumes:
+      - .:/tests:ro
+      - ../../../docs/contracts/fixtures:/fixtures:ro

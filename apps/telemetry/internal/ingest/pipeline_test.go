@@ -136,3 +136,43 @@ func TestDecoderIsIndependentOfTransport(t *testing.T) {
 		t.Fatalf("error %v inserted %v", err, inserted)
 	}
 }
+
+func TestPipelineCountsPersistenceRetriesAndRejections(t *testing.T) {
+	stats := &ingest.Stats{}
+	failures, acks := 0, 0
+	src := sourceFunc(func(c context.Context, e func(context.Context, ingest.Message) error) error {
+		if err := e(c, ingest.Message{Route: "dc/rack/a", Payload: []byte(`{"metric":"m","value":1}`), Ack: func(context.Context) error {
+			acks++
+			if acks == 1 {
+				return errors.New("ack offline")
+			}
+			return nil
+		}}); err != nil {
+			return err
+		}
+		return e(c, ingest.Message{Payload: []byte("invalid"), Reject: func(context.Context, error) error { return nil }})
+	})
+	p := pipeline(src, sinkFunc(func(context.Context, []ingest.Row) error {
+		failures++
+		if failures <= 2 {
+			return errors.New("offline")
+		}
+		return nil
+	}))
+	p.Worker.Stats = stats
+	if err := p.Run(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if stats.Received.Load() != 2 || stats.Accepted.Load() != 1 || stats.Rejected.Load() != 1 || stats.Persisted.Load() != 1 || stats.InsertFailures.Load() != 2 || stats.AckFailures.Load() != 1 || stats.Retries.Load() != 3 || stats.Pending.Load() != 0 || stats.QueueDepth() != 0 {
+		t.Fatalf("incorrect metrics: received=%d accepted=%d rejected=%d persisted=%d failures=%d acks=%d retries=%d pending=%d", stats.Received.Load(), stats.Accepted.Load(), stats.Rejected.Load(), stats.Persisted.Load(), stats.InsertFailures.Load(), stats.AckFailures.Load(), stats.Retries.Load(), stats.Pending.Load())
+	}
+}
+
+func TestInvalidRetryConfigDoesNotStartSource(t *testing.T) {
+	started := false
+	p := pipeline(sourceFunc(func(context.Context, func(context.Context, ingest.Message) error) error { started = true; return nil }), sinkFunc(func(context.Context, []ingest.Row) error { return nil }))
+	p.Worker.RetryMaxInterval = time.Nanosecond
+	if err := p.Run(context.Background()); err == nil || started {
+		t.Fatalf("error=%v started=%v", err, started)
+	}
+}

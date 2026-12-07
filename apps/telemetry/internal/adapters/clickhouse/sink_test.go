@@ -37,3 +37,28 @@ func TestClickHouseRequest(t *testing.T) {
 		t.Fatal("accepted unsafe identifier")
 	}
 }
+
+func TestVersionedShadowMigrationProtectsProduction(t *testing.T) {
+	calls := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		query := r.URL.Query().Get("query")
+		if !strings.Contains(query, "migration 001") || !strings.Contains(query, "CREATE TABLE IF NOT EXISTS telemetry_go_shadow AS telemetry_raw") {
+			t.Error(query)
+		}
+	}))
+	defer server.Close()
+	s := Sink{URL: server.URL, Database: "dc_twin", Table: "telemetry_go_shadow", Client: server.Client()}
+	for i := 0; i < 2; i++ {
+		if err := s.EnsureShadow(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s.Table = "telemetry_raw"
+	if err := s.EnsureShadow(context.Background()); err == nil {
+		t.Fatal("allowed production migration")
+	}
+	if calls != 2 {
+		t.Fatal(calls)
+	}
+}

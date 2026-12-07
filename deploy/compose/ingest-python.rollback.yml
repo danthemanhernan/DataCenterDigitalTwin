@@ -1,0 +1,12 @@
+# Explicit rollback of the SAME ingest service. Use with the base file only.
+services:
+  ingest:
+    build:
+      context: ../../apps/api
+      dockerfile: Dockerfile
+    image: mini-dc-app:latest
+    entrypoint: [python, -m, app.ingest]
+    command: []
+    environment:
+      INGEST_BATCH_SIZE: ${INGEST_BATCH_SIZE:-100}
+      INGEST_FLUSH_SECONDS: ${INGEST_FLUSH_SECONDS:-5.0}

@@ -1,0 +1,17 @@
+# Opt-in replacement of the SAME ingest service; never a second production writer.
+# Keep separate from the default Compose file until the M1 acceptance gate passes.
+services:
+  ingest:
+    build:
+      context: ../..
+      dockerfile: apps/telemetry/Dockerfile
+    image: mini-dc-go-ingest:latest
+    entrypoint: [ingester]
+    command: []
+    stop_grace_period: 30s
+    environment:
+      INGEST_PROTOCOL: mqtt
+      CLICKHOUSE_TABLE: telemetry_raw
+      MQTT_CLIENT_ID: dc-ingest-go
+      INGEST_BATCH_SIZE: ${INGEST_BATCH_SIZE:-1000}
+      INGEST_FLUSH_SECONDS: ${INGEST_FLUSH_SECONDS:-0.2}

@@ -3,8 +3,9 @@ package main
 import (
 	"context"
 	"fmt"
-	"log"
+	"log/slog"
 	"math"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -27,20 +28,32 @@ func env(k, d string) string {
 func positive(k, d string) float64 {
 	v, e := strconv.ParseFloat(env(k, d), 64)
 	if e != nil || v <= 0 || math.IsNaN(v) || math.IsInf(v, 0) {
-		log.Fatalf("%s must be positive", k)
+		slog.Error("invalid configuration", "key", k, "requirement", "positive finite number")
+		os.Exit(1)
 	}
 	return v
 }
 func count(k, d string) int {
 	v := positive(k, d)
 	if v < 1 || v > 1000000 || math.Trunc(v) != v {
-		log.Fatalf("%s must be an integer between 1 and 1000000", k)
+		slog.Error("invalid configuration", "key", k, "requirement", "integer between 1 and 1000000")
+		os.Exit(1)
 	}
 	return int(v)
 }
+func nonnegative(k, d string) int {
+	v, err := strconv.Atoi(env(k, d))
+	if err != nil || v < 0 {
+		slog.Error("invalid configuration", "key", k, "requirement", "nonnegative integer")
+		os.Exit(1)
+	}
+	return v
+}
 func main() {
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, nil)))
 	if err := run(); err != nil {
-		log.Fatal(err)
+		slog.Error("ingester stopped", "error", err)
+		os.Exit(1)
 	}
 }
 func run() error {
@@ -61,6 +74,23 @@ func run() error {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	stats := &ingest.Stats{}
+	listener, err := net.Listen("tcp", env("INGEST_METRICS_ADDR", ":8091"))
+	if err != nil {
+		return err
+	}
+	mux := http.NewServeMux()
+	mux.Handle("/metrics", stats)
+	server := &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	defer server.Close()
+	serverErrors := make(chan error, 1)
+	go func() {
+		if e := server.Serve(listener); e != nil && e != http.ErrServerClosed {
+			slog.Error("metrics server failed", "error", e)
+			serverErrors <- e
+			stop()
+		}
+	}()
 	var source ingest.Source
 	switch protocol := env("INGEST_PROTOCOL", "mqtt"); protocol {
 	case "mqtt":
@@ -70,6 +100,13 @@ func run() error {
 	default:
 		return fmt.Errorf("unsupported INGEST_PROTOCOL %q (supported: mqtt, replay)", protocol)
 	}
-	w := ingest.Worker{Sink: sink, BatchSize: count("INGEST_BATCH_SIZE", "100"), FlushInterval: time.Duration(positive("INGEST_FLUSH_SECONDS", "5") * float64(time.Second)), RetryInterval: time.Second, ShutdownTimeout: 20 * time.Second}
-	return (ingest.Pipeline{Source: source, Decoder: ingest.TelemetryJSONDecoder{Normalizer: n}, Worker: w, QueueSize: count("INGEST_QUEUE_SIZE", "1000")}).Run(ctx)
+	w := ingest.Worker{Sink: sink, BatchSize: count("INGEST_BATCH_SIZE", "100"), FlushInterval: time.Duration(positive("INGEST_FLUSH_SECONDS", "5") * float64(time.Second)), Stats: stats, RetryInterval: time.Duration(positive("INGEST_RETRY_INITIAL_SECONDS", "1") * float64(time.Second)), RetryMaxInterval: time.Duration(positive("INGEST_RETRY_MAX_SECONDS", "30") * float64(time.Second)), RetryMaxAttempts: nonnegative("INGEST_RETRY_MAX_ATTEMPTS", "0"), ShutdownTimeout: 20 * time.Second}
+	err = (ingest.Pipeline{Source: source, Decoder: ingest.TelemetryJSONDecoder{Normalizer: n}, Worker: w, QueueSize: count("INGEST_QUEUE_SIZE", "1000")}).Run(ctx)
+	slog.Info("ingester settlement summary", "accepted", stats.Accepted.Load(), "persisted", stats.Persisted.Load(), "unpersisted", stats.Accepted.Load()-stats.Persisted.Load())
+	select {
+	case serverErr := <-serverErrors:
+		return fmt.Errorf("metrics server: %w", serverErr)
+	default:
+		return err
+	}
 }

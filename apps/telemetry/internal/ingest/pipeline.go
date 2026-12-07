@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
+	"log/slog"
 	"time"
 )
 
@@ -62,6 +62,9 @@ func (p Pipeline) Run(ctx context.Context) (runErr error) {
 	if p.Source == nil || p.Decoder == nil || p.Worker.Sink == nil || p.QueueSize < 1 {
 		return fmt.Errorf("source, decoder, sink and positive queue size are required")
 	}
+	if err := p.Worker.Validate(); err != nil {
+		return err
+	}
 	// Sources with durable settlement should implement io.Closer, keep their
 	// commit connection open when Run stops fetching, and close it only here.
 	if closer, ok := p.Source.(io.Closer); ok {
@@ -70,12 +73,20 @@ func (p Pipeline) Run(ctx context.Context) (runErr error) {
 	sourceCtx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	input := make(chan Record, p.QueueSize)
+	stats := p.Worker.Stats
+	stats.setQueue(input)
 	sourceDone := make(chan error, 1)
 	go func() {
 		defer close(input)
 		sourceDone <- p.Source.Run(sourceCtx, func(c context.Context, m Message) error {
+			if stats != nil {
+				stats.Received.Add(1)
+			}
 			row, err := p.Decoder.Decode(m)
 			if err != nil {
+				if stats != nil {
+					stats.Rejected.Add(1)
+				}
 				if m.Reject != nil {
 					return m.Reject(c, err)
 				}
@@ -84,6 +95,13 @@ func (p Pipeline) Run(ctx context.Context) (runErr error) {
 			}
 			select {
 			case input <- Record{Row: row, Ack: m.Ack}:
+				if stats != nil {
+					stats.Accepted.Add(1)
+					source, e := time.Parse("2006-01-02 15:04:05.000", row.TS)
+					if e == nil {
+						stats.lag.observe(nowFor(m).Sub(source).Seconds())
+					}
+				}
 				return nil
 			case <-c.Done():
 				return c.Err()
@@ -106,7 +124,14 @@ func (p Pipeline) Run(ctx context.Context) (runErr error) {
 // stream. Durable adapters should provide an explicit reject/dead-letter policy.
 func LogRejected(route string) func(context.Context, error) error {
 	return func(_ context.Context, err error) error {
-		log.Printf("rejected packet on %s: %v", route, err)
+		slog.Warn("packet rejected", "route", route, "error", err)
 		return nil
 	}
+}
+
+func nowFor(m Message) time.Time {
+	if m.ReceivedAt.IsZero() {
+		return time.Now()
+	}
+	return m.ReceivedAt
 }

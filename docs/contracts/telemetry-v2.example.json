@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "site": "DC-SJC-LAB",
+  "asset_type": "rack",
+  "asset_id": "rack-a01",
+  "tag_path": "dc/telemetry/rack/rack-a01/rack_temp_c",
+  "metric": "rack_temp_c",
+  "value": 33.2,
+  "unit": "C",
+  "quality": "good",
+  "ts": "2026-01-01T12:00:24Z",
+  "run_id": "00000000-0000-0000-0000-000000000003",
+  "sequence": 24,
+  "sample_id": "00000000-0000-0000-0000-000000000003:dc/telemetry/rack/rack-a01/rack_temp_c:24"
+}

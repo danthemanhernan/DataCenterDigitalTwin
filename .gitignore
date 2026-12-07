@@ -189,3 +189,7 @@ cython_debug/
 .cursorindexingignore
 
 *TASKS.md
+
+# Standalone Control Lab local build artifacts
+apps/control-lab/node_modules/
+apps/control-lab/dist/

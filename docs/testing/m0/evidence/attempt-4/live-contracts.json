@@ -1,0 +1,548 @@
+{
+  "provenance": "Live capture from isolated existing Python Compose stack; timestamps/UUIDs are observational, not golden assertions.",
+  "mqtt": [
+    {
+      "topic": "dc/telemetry/rack/rack-a01",
+      "qos": 0,
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 24.6,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/rack/rack-a01",
+      "qos": 0,
+      "payload": {
+        "metric": "rack_kw",
+        "value": 4.2,
+        "unit": "kW",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/rack/rack-b02",
+      "qos": 0,
+      "payload": {
+        "metric": "rack_temp_c",
+        "value": 26.6,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/rack/rack-b02",
+      "qos": 0,
+      "payload": {
+        "metric": "rack_kw",
+        "value": 5.8,
+        "unit": "kW",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "qos": 0,
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 17.2,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "qos": 0,
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 28.2,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/hvac/hvac-1",
+      "qos": 0,
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 66.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "qos": 0,
+      "payload": {
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "qos": 0,
+      "payload": {
+        "metric": "hvac_return_temp_c",
+        "value": 26.8,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/hvac/hvac-2",
+      "qos": 0,
+      "payload": {
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/power/ups-1",
+      "qos": 0,
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 48.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/power/ups-1",
+      "qos": 0,
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 96.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/power/ups-2",
+      "qos": 0,
+      "payload": {
+        "metric": "ups_load_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/power/ups-2",
+      "qos": 0,
+      "payload": {
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/power/pdu-1",
+      "qos": 0,
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/power/pdu-2",
+      "qos": 0,
+      "payload": {
+        "metric": "pdu_branch_load_pct",
+        "value": 44.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/utility/utility-grid",
+      "qos": 0,
+      "payload": {
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/utility/utility-grid",
+      "qos": 0,
+      "payload": {
+        "metric": "utility_capacity_mw",
+        "value": 10.2,
+        "unit": "MW",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "qos": 0,
+      "payload": {
+        "metric": "gpu_load_pct",
+        "value": 68.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "qos": 0,
+      "payload": {
+        "metric": "gpu_power_kw",
+        "value": 1180.0,
+        "unit": "kW",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/compute/gpu-cluster-a",
+      "qos": 0,
+      "payload": {
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "qos": 0,
+      "payload": {
+        "metric": "chilled_water_supply_temp_c",
+        "value": 14.8,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "qos": 0,
+      "payload": {
+        "metric": "chilled_water_return_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/cooling/chilled-water-loop",
+      "qos": 0,
+      "payload": {
+        "metric": "cooling_power_kw",
+        "value": 465.0,
+        "unit": "kW",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/kpi/facility",
+      "qos": 0,
+      "payload": {
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    },
+    {
+      "topic": "dc/telemetry/kpi/facility",
+      "qos": 0,
+      "payload": {
+        "metric": "power_cost_usd_hr",
+        "value": 148.0,
+        "unit": "USD/hr",
+        "ts": "2026-12-07T00:35:25.630144+00:00",
+        "quality": "good"
+      }
+    }
+  ],
+  "api": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/simulator/scenarios",
+      "status": 200,
+      "body": {
+        "scenarios": {
+          "power_outage": "Utility power sags, UPS demand ramps up, critical loads ride through a brief transfer dip, then the plant stabilizes on backup power.",
+          "cooling_degradation": "One cooling train loses capacity, the standby unit ramps up, room temperatures drift higher, and IT load starts to warm unevenly.",
+          "load_transfer": "A planned electrical transfer shifts load between redundant paths with a brief inrush on the receiving side before settling into a new steady state.",
+          "demand_response": "A utility price spike triggers policy-based GPU load shedding, lowers compute power draw, and lets the cooling loop recover before workloads ramp back toward normal."
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/simulator/scenario",
+      "status": 200,
+      "body": {
+        "active": false,
+        "scenario": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/alarms/active?limit=5",
+      "status": 200,
+      "body": {
+        "rows": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/alerts/rules",
+      "status": 200,
+      "body": {
+        "rules": [
+          {
+            "name": "repeated_critical_rack_temp",
+            "description": "Repeated critical rack temperature in the last 5 minutes",
+            "window_minutes": 60
+          },
+          {
+            "name": "sustained_high_hvac_supply_temp",
+            "description": "HVAC supply temperature drifting into warning or critical range",
+            "window_minutes": 60
+          },
+          {
+            "name": "sustained_low_ups_battery",
+            "description": "UPS battery has dropped into warning or critical range",
+            "window_minutes": 60
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/alerts/recent?limit=5",
+      "status": 200,
+      "body": {
+        "rows": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/events/recent?limit=10",
+      "status": 200,
+      "body": {
+        "rows": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/simulator/scenarios/cooling-degradation",
+      "status": 200,
+      "body": {
+        "active": true,
+        "scenario": "cooling_degradation",
+        "scenario_id": "cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6",
+        "correlation_id": "7d9885b4-da9a-4fa6-ae19-0ec6c2c1c78b",
+        "activated_at": "2026-12-07T00:35:25.784879+00:00",
+        "expires_at": "2026-12-07T00:35:55.784879+00:00",
+        "duration_seconds": 30,
+        "parameters": {}
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/simulator/scenario",
+      "status": 200,
+      "body": {
+        "active": true,
+        "scenario": "cooling_degradation",
+        "scenario_id": "cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6",
+        "correlation_id": "7d9885b4-da9a-4fa6-ae19-0ec6c2c1c78b",
+        "activated_at": "2026-12-07T00:35:25.784879+00:00",
+        "expires_at": "2026-12-07T00:35:55.784879+00:00",
+        "duration_seconds": 30,
+        "parameters": {}
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/alerts/m0-contract-example/state",
+      "status": 200,
+      "body": {
+        "alert_key": "m0-contract-example",
+        "acknowledged": false,
+        "muted": false,
+        "muted_until": null,
+        "shelved": false,
+        "shelved_until": null,
+        "last_action": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/alerts/m0-contract-example/acknowledge",
+      "status": 200,
+      "body": {
+        "action": {
+          "ts": "2026-12-07T00:35:25.804000+00:00",
+          "alert_key": "m0-contract-example",
+          "action": "acknowledge",
+          "actor": "m0-fixture",
+          "note": "isolated contract capture",
+          "muted_until": null,
+          "shelved_until": null
+        },
+        "state": {
+          "alert_key": "m0-contract-example",
+          "acknowledged": true,
+          "muted": false,
+          "muted_until": null,
+          "shelved": false,
+          "shelved_until": null,
+          "last_action": {
+            "action": "acknowledge",
+            "actor": "m0-fixture",
+            "note": "isolated contract capture",
+            "muted_until": null,
+            "shelved_until": null,
+            "ts": "2026-12-07T00:35:25.804000"
+          }
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/simulator/scenario",
+      "status": 200,
+      "body": {
+        "active": false,
+        "scenario": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/events/recent?limit=20",
+      "status": 200,
+      "body": {
+        "rows": [
+          {
+            "event_id": "bb8b1f41-7207-4b40-a19c-53c5365c2a8b",
+            "event_type": "ScenarioCompleted",
+            "event_version": 1,
+            "stream_id": "scenario:cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6",
+            "stream_version": 2,
+            "asset_id": null,
+            "asset_type": null,
+            "occurred_at": "2026-12-07T00:35:25.816313+00:00",
+            "recorded_at": "2026-12-07T00:35:25.820337+00:00",
+            "correlation_id": "7d9885b4-da9a-4fa6-ae19-0ec6c2c1c78b",
+            "causation_id": null,
+            "scenario_id": "cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6",
+            "source": "api",
+            "payload": {
+              "reason": "operator_reset",
+              "scenario": "cooling_degradation"
+            },
+            "metadata": {
+              "scenario": "cooling_degradation"
+            },
+            "idempotency_key": "cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6:scenario-completed"
+          },
+          {
+            "event_id": "63c6fe4f-aec1-4536-bb46-ade93897a9e7",
+            "event_type": "AlertAcknowledged",
+            "event_version": 1,
+            "stream_id": "alert:m0-contract-example",
+            "stream_version": 1,
+            "asset_id": "m0-contract-example",
+            "asset_type": "alert",
+            "occurred_at": "2026-12-07T00:35:25.806442+00:00",
+            "recorded_at": "2026-12-07T00:35:25.810557+00:00",
+            "correlation_id": "d2457012-7546-4cd9-9f4f-5f62e151e2ef",
+            "causation_id": null,
+            "scenario_id": null,
+            "source": "api",
+            "payload": {
+              "note": "isolated contract capture",
+              "actor": "m0-fixture",
+              "action": "acknowledge",
+              "alert_key": "m0-contract-example"
+            },
+            "metadata": {
+              "operator_action": true
+            },
+            "idempotency_key": "alert-action:m0-contract-example:2026-12-07 00:35:25.804000:acknowledge"
+          },
+          {
+            "event_id": "5c6f3b94-1305-464a-a1a0-db0999426082",
+            "event_type": "ScenarioStarted",
+            "event_version": 1,
+            "stream_id": "scenario:cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6",
+            "stream_version": 1,
+            "asset_id": null,
+            "asset_type": null,
+            "occurred_at": "2026-12-07T00:35:25.785028+00:00",
+            "recorded_at": "2026-12-07T00:35:25.789872+00:00",
+            "correlation_id": "7d9885b4-da9a-4fa6-ae19-0ec6c2c1c78b",
+            "causation_id": null,
+            "scenario_id": "cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6",
+            "source": "api",
+            "payload": {
+              "scenario": "cooling_degradation",
+              "expires_at": "2026-12-07T00:35:55.784879+00:00",
+              "parameters": {},
+              "activated_at": "2026-12-07T00:35:25.784879+00:00",
+              "duration_seconds": 30
+            },
+            "metadata": {
+              "scenario": "cooling_degradation"
+            },
+            "idempotency_key": "cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6:scenario-started"
+          }
+        ]
+      }
+    }
+  ],
+  "scenario_control": {
+    "scenario": "cooling_degradation",
+    "scenario_id": "cooling_degradation-37e73067-3869-442b-a006-cffaa212fff6",
+    "correlation_id": "7d9885b4-da9a-4fa6-ae19-0ec6c2c1c78b",
+    "activated_at": "2026-12-07T00:35:25.784879+00:00",
+    "expires_at": "2026-12-07T00:35:55.784879+00:00",
+    "duration_seconds": 30,
+    "parameters": {}
+  }
+}

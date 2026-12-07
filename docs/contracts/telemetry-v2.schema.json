@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Draft additive telemetry envelope v2 (not deployed)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "site",
+    "asset_type",
+    "asset_id",
+    "tag_path",
+    "metric",
+    "value",
+    "unit",
+    "quality",
+    "ts",
+    "run_id",
+    "sequence",
+    "sample_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "site": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tag_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

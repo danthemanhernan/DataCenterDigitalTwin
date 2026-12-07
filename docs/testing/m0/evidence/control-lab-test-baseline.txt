@@ -1,0 +1,21 @@
+
+> datacenter-digital-twin@1.0.0 test
+> node --test
+
+✔ Normal run stays below the inlet limit (1.248167ms)
+✔ Fan failure triggers command tracking alert (0.219958ms)
+✔ Water loss trips flow alert (0.421625ms)
+✔ Sensor dropout drives fan to configured maximum (0.122ms)
+✔ MQTT outage creates a stale alert and drops samples (0.116417ms)
+✔ Duplicate events are counted and deduplicated (0.102834ms)
+✔ Price-triggered shedding reduces IT energy (0.325625ms)
+✔ Facility energy and PUE reconcile (0.105083ms)
+✔ rejects invalid model and accepts boundary values (0.070625ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.206958

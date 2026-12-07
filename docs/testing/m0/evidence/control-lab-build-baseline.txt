@@ -1,0 +1,13 @@
+
+> datacenter-digital-twin@1.0.0 build
+> vite build
+
+vite v6.4.5 building for production...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.52 kB │ gzip:  0.34 kB
+dist/assets/index-4uSGxTE6.css   12.32 kB │ gzip:  3.62 kB
+dist/assets/index-0G3ddKT9.js   263.57 kB │ gzip: 82.43 kB
+✓ built in 387ms

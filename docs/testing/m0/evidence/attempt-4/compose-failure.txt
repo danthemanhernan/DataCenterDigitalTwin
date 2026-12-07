@@ -1,0 +1,7 @@
+Compose exec -T api python /m0/scripts/m0/check_storage.py failed:
+
+Traceback (most recent call last):
+  File "/m0/scripts/m0/check_storage.py", line 65, in <module>
+    assert start <= row["ingested_at"] <= datetime.now(UTC), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: receive time outside smoke window

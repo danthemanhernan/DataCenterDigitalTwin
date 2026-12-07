@@ -1,0 +1,432 @@
+maintenance-model-1  | Connecting to ClickHouse http://clickhouse:8123
+maintenance-model-1  | Maintenance model cycle skipped: no telemetry rows found
+maintenance-model-1  | Maintenance model cycle complete: published 0 score row(s)
+frontend-1           | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+frontend-1           | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+frontend-1           | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+frontend-1           | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+frontend-1           | 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+frontend-1           | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+frontend-1           | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+frontend-1           | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+frontend-1           | /docker-entrypoint.sh: Configuration complete; ready for start up
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: using the "epoll" event method
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: nginx/1.27.5
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0)
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: OS: Linux 6.12.54-linuxkit
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker processes
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 29
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 30
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 31
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 32
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 33
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 34
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 35
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 36
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 37
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 38
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 39
+frontend-1           | 2026/12/07 00:36:20 [notice] 1#1: start worker process 40
+frontend-1           | 127.0.0.1 - - [07/Dec/2026:00:36:30 +0000] "GET / HTTP/1.1" 200 418 "-" "Wget" "-"
+api-1                | INFO:     Started server process [1]
+api-1                | INFO:     Waiting for application startup.
+api-1                | INFO:     Application startup complete.
+api-1                | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1                | INFO:     172.21.0.8:36818 - "GET /metrics HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38836 - "GET /health HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38844 - "GET /health HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38858 - "GET /simulator/scenarios HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38860 - "GET /simulator/scenario HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38872 - "GET /alarms/active?limit=5 HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38874 - "GET /alerts/rules HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38880 - "GET /alerts/recent?limit=5 HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38886 - "GET /events/recent?limit=10 HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38900 - "POST /simulator/scenarios/cooling-degradation HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38910 - "GET /simulator/scenario HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38916 - "GET /alerts/m0-contract-example/state HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38922 - "POST /alerts/m0-contract-example/acknowledge HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38930 - "DELETE /simulator/scenario HTTP/1.1" 200 OK
+api-1                | INFO:     127.0.0.1:38938 - "GET /events/recent?limit=20 HTTP/1.1" 200 OK
+api-1                | INFO:     172.21.0.8:36818 - "GET /metrics HTTP/1.1" 200 OK
+api-1                | INFO:     172.21.0.8:36818 - "GET /metrics HTTP/1.1" 200 OK
+clickhouse-1         | /entrypoint.sh: create new user 'default' instead 'default'
+clickhouse-1         | Processing configuration file '/etc/clickhouse-server/config.xml'.
+clickhouse-1         | Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
+clickhouse-1         | Logging trace to /var/log/clickhouse-server/clickhouse-server.log
+clickhouse-1         | Logging errors to /var/log/clickhouse-server/clickhouse-server.err.log
+clickhouse-1         |
+clickhouse-1         | /entrypoint.sh: create database 'dc_twin'
+clickhouse-1         | /entrypoint.sh: running /docker-entrypoint-initdb.d/01-init.sql
+clickhouse-1         |
+clickhouse-1         |
+clickhouse-1         | /entrypoint.sh: running /docker-entrypoint-initdb.d/02-views.sql
+clickhouse-1         |
+clickhouse-1         |
+clickhouse-1         | Processing configuration file '/etc/clickhouse-server/config.xml'.
+clickhouse-1         | Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
+clickhouse-1         | Logging trace to /var/log/clickhouse-server/clickhouse-server.log
+clickhouse-1         | Logging errors to /var/log/clickhouse-server/clickhouse-server.err.log
+alerting-1           | Connecting to ClickHouse http://clickhouse:8123
+alerting-1           | Alert cycle complete: emitted 0 alert event(s)
+mqtt-1               | 1796603769: The 'port' option is now deprecated and will be removed in version 3.0. Please use 'listener' instead.
+mqtt-1               | 1796603769: Creating default listener due to 'port' option.
+mqtt-1               | 1796603769: It is best practice to define a 'listener' first. Using the 'port' option without a listener will be disabled in the future.
+mqtt-1               | 1796603769: Warning: Default listener port specified multiple times. Only the latest will be used.
+mqtt-1               | 1796603769: Info: running mosquitto as user: mosquitto.
+mqtt-1               | 1796603769: mosquitto version 2.1.4 starting
+mqtt-1               | 1796603769: Config loaded from /mosquitto/config/mosquitto.conf.
+mqtt-1               | 1796603769: Bridge support available.
+mqtt-1               | 1796603769: Persistence support available.
+mqtt-1               | 1796603769: TLS support available.
+mqtt-1               | 1796603769: TLS-PSK support available.
+mqtt-1               | 1796603769: Websockets support available.
+mqtt-1               | 1796603769: Opening ipv4 listen socket on port 1883.
+mqtt-1               | 1796603769: Opening ipv6 listen socket on port 1883.
+mqtt-1               | 1796603769: mosquitto version 2.1.4 running
+mqtt-1               | 1796603780: New connection from 172.21.0.7:46457 on port 1883.
+mqtt-1               | 1796603780: New client connected from 172.21.0.7:46457 as dc-simulator (p4, c1, k60).
+mqtt-1               | 1796603780: New connection from 172.21.0.10:44997 on port 1883.
+mqtt-1               | 1796603780: New client connected from 172.21.0.10:44997 as dc-ingest (p4, c1, k60).
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "pue", "value": 1.4, "unit": "ratio", "ts": "2026-12-07T00:36:26.141974+00:00", "quality": "good"}
+mqtt-1               | 1796603791: New connection from 172.21.0.6:56265 on port 1883.
+mqtt-1               | 1796603791: New client connected from 172.21.0.6:56265 as m0-wire-capture (p4, c1, k60).
+mqtt-1               | 1796603792: Client m0-wire-capture [172.21.0.6:56265] disconnected.
+prometheus-1         | ts=2026-12-07T00:36:19.930Z caller=main.go:601 level=info msg="No time or size retention was set so using the default time retention" duration=15d
+prometheus-1         | ts=2026-12-07T00:36:19.930Z caller=main.go:645 level=info msg="Starting Prometheus Server" mode=server version="(version=2.54.1, branch=HEAD, revision=e6cfa720fbe6280153fab13090a483dbd40bece3)"
+prometheus-1         | ts=2026-12-07T00:36:19.930Z caller=main.go:650 level=info build_context="(go=go1.22.6, platform=linux/arm64, user=root@812ffd741951, date=20240827-10:59:03, tags=netgo,builtinassets,stringlabels)"
+prometheus-1         | ts=2026-12-07T00:36:19.930Z caller=main.go:651 level=info host_details="(Linux 6.12.54-linuxkit #1 SMP Tue Nov  4 21:21:47 UTC 2025 aarch64 bfcf2614aa2a (none))"
+prometheus-1         | ts=2026-12-07T00:36:19.930Z caller=main.go:652 level=info fd_limits="(soft=1048576, hard=1048576)"
+prometheus-1         | ts=2026-12-07T00:36:19.930Z caller=main.go:653 level=info vm_limits="(soft=unlimited, hard=unlimited)"
+mqtt-1               | 1796603793: Client dc-simulator [172.21.0.7:46457] disconnected: connection closed by client.
+mqtt-1               | 1796603793: New connection from 172.21.0.6:55137 on port 1883.
+mqtt-1               | 1796603793: New client connected from 172.21.0.6:55137 as m0-fixture-publisher (p4, c1, k60).
+mqtt-1               | 1796603799: Client m0-fixture-publisher [172.21.0.6:55137] disconnected.
+prometheus-1         | ts=2026-12-07T00:36:19.931Z caller=web.go:571 level=info component=web msg="Start listening for connections" address=0.0.0.0:9090
+prometheus-1         | ts=2026-12-07T00:36:19.932Z caller=main.go:1160 level=info msg="Starting TSDB ..."
+prometheus-1         | ts=2026-12-07T00:36:19.932Z caller=tls_config.go:313 level=info component=web msg="Listening on" address=[::]:9090
+prometheus-1         | ts=2026-12-07T00:36:19.932Z caller=tls_config.go:316 level=info component=web msg="TLS is disabled." http2=false address=[::]:9090
+prometheus-1         | ts=2026-12-07T00:36:19.935Z caller=head.go:626 level=info component=tsdb msg="Replaying on-disk memory mappable chunks if any"
+prometheus-1         | ts=2026-12-07T00:36:19.935Z caller=head.go:713 level=info component=tsdb msg="On-disk memory mappable chunks replay completed" duration=875ns
+prometheus-1         | ts=2026-12-07T00:36:19.935Z caller=head.go:721 level=info component=tsdb msg="Replaying WAL, this may take a while"
+prometheus-1         | ts=2026-12-07T00:36:19.936Z caller=head.go:793 level=info component=tsdb msg="WAL segment loaded" segment=0 maxSegment=0
+prometheus-1         | ts=2026-12-07T00:36:19.936Z caller=head.go:830 level=info component=tsdb msg="WAL replay completed" checkpoint_replay_duration=10.584µs wal_replay_duration=1.770125ms wbl_replay_duration=125ns chunk_snapshot_load_duration=0s mmap_chunk_replay_duration=875ns total_replay_duration=1.792416ms
+prometheus-1         | ts=2026-12-07T00:36:19.937Z caller=main.go:1181 level=info fs_type=EXT4_SUPER_MAGIC
+prometheus-1         | ts=2026-12-07T00:36:19.937Z caller=main.go:1184 level=info msg="TSDB started"
+prometheus-1         | ts=2026-12-07T00:36:19.937Z caller=main.go:1367 level=info msg="Loading configuration file" filename=/etc/prometheus/prometheus.yml
+prometheus-1         | ts=2026-12-07T00:36:19.938Z caller=main.go:1404 level=info msg="updated GOGC" old=100 new=75
+prometheus-1         | ts=2026-12-07T00:36:19.938Z caller=main.go:1415 level=info msg="Completed loading of configuration file" filename=/etc/prometheus/prometheus.yml totalDuration=745.5µs db_storage=958ns remote_storage=750ns web_handler=333ns query_engine=667ns scrape=370.542µs scrape_sd=24.208µs notify=583ns notify_sd=250ns rules=917ns tracing=3.208µs
+prometheus-1         | ts=2026-12-07T00:36:19.938Z caller=main.go:1145 level=info msg="Server is ready to receive web requests."
+prometheus-1         | ts=2026-12-07T00:36:19.938Z caller=manager.go:164 level=info component="rule manager" msg="Starting rule manager..."
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "power_cost_usd_hr", "value": 148.0, "unit": "USD/hr", "ts": "2026-12-07T00:36:26.141974+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-a01 -> {"metric": "rack_temp_c", "value": 23.8, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-a01 -> {"metric": "rack_kw", "value": 6.0, "unit": "kW", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-b02 -> {"metric": "rack_temp_c", "value": 26.6, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-b02 -> {"metric": "rack_kw", "value": 5.3, "unit": "kW", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_supply_temp_c", "value": 20.4, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_return_temp_c", "value": 31.0, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_fan_speed_pct", "value": 54.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_supply_temp_c", "value": 20.2, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_return_temp_c", "value": 27.9, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_fan_speed_pct", "value": 58.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-1 -> {"metric": "ups_load_pct", "value": 66.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-1 -> {"metric": "ups_battery_pct", "value": 100.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-2 -> {"metric": "ups_load_pct", "value": 58.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-2 -> {"metric": "ups_battery_pct", "value": 96.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/pdu-1 -> {"metric": "pdu_branch_load_pct", "value": 46.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/pdu-2 -> {"metric": "pdu_branch_load_pct", "value": 38.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/utility/utility-grid -> {"metric": "utility_price_usd_mwh", "value": 146.0, "unit": "USD/MWh", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/utility/utility-grid -> {"metric": "utility_capacity_mw", "value": 9.5, "unit": "MW", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "gpu_load_pct", "value": 86.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "gpu_power_kw", "value": 930.0, "unit": "kW", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "shed_load_pct", "value": 0.0, "unit": "%", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "chilled_water_supply_temp_c", "value": 15.2, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "chilled_water_return_temp_c", "value": 23.2, "unit": "C", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "cooling_power_kw", "value": 465.0, "unit": "kW", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "pue", "value": 1.3, "unit": "ratio", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "power_cost_usd_hr", "value": 130.0, "unit": "USD/hr", "ts": "2026-12-07T00:36:28.144973+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-a01 -> {"metric": "rack_temp_c", "value": 27.1, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-a01 -> {"metric": "rack_kw", "value": 4.2, "unit": "kW", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-b02 -> {"metric": "rack_temp_c", "value": 23.5, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-b02 -> {"metric": "rack_kw", "value": 4.4, "unit": "kW", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_supply_temp_c", "value": 19.6, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_return_temp_c", "value": 29.4, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_fan_speed_pct", "value": 60.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_supply_temp_c", "value": 19.4, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_return_temp_c", "value": 27.9, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_fan_speed_pct", "value": 58.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-1 -> {"metric": "ups_load_pct", "value": 54.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-1 -> {"metric": "ups_battery_pct", "value": 99.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-2 -> {"metric": "ups_load_pct", "value": 40.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-2 -> {"metric": "ups_battery_pct", "value": 96.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/pdu-1 -> {"metric": "pdu_branch_load_pct", "value": 46.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/pdu-2 -> {"metric": "pdu_branch_load_pct", "value": 38.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/utility/utility-grid -> {"metric": "utility_price_usd_mwh", "value": 82.0, "unit": "USD/MWh", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/utility/utility-grid -> {"metric": "utility_capacity_mw", "value": 10.5, "unit": "MW", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "gpu_load_pct", "value": 68.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "gpu_power_kw", "value": 1090.0, "unit": "kW", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "shed_load_pct", "value": 0.0, "unit": "%", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "chilled_water_supply_temp_c", "value": 15.6, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "chilled_water_return_temp_c", "value": 20.8, "unit": "C", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "cooling_power_kw", "value": 430.0, "unit": "kW", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "pue", "value": 1.3, "unit": "ratio", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "power_cost_usd_hr", "value": 148.0, "unit": "USD/hr", "ts": "2026-12-07T00:36:30.150305+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-a01 -> {"metric": "rack_temp_c", "value": 26.3, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-a01 -> {"metric": "rack_kw", "value": 6.0, "unit": "kW", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-b02 -> {"metric": "rack_temp_c", "value": 26.6, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/rack/rack-b02 -> {"metric": "rack_kw", "value": 4.4, "unit": "kW", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_supply_temp_c", "value": 19.6, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_return_temp_c", "value": 27.0, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-1 -> {"metric": "hvac_fan_speed_pct", "value": 54.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_supply_temp_c", "value": 17.8, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_return_temp_c", "value": 29.0, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/hvac/hvac-2 -> {"metric": "hvac_fan_speed_pct", "value": 58.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-1 -> {"metric": "ups_load_pct", "value": 60.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-1 -> {"metric": "ups_battery_pct", "value": 100.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-2 -> {"metric": "ups_load_pct", "value": 58.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/ups-2 -> {"metric": "ups_battery_pct", "value": 97.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/pdu-1 -> {"metric": "pdu_branch_load_pct", "value": 52.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/power/pdu-2 -> {"metric": "pdu_branch_load_pct", "value": 44.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/utility/utility-grid -> {"metric": "utility_price_usd_mwh", "value": 146.0, "unit": "USD/MWh", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/utility/utility-grid -> {"metric": "utility_capacity_mw", "value": 10.2, "unit": "MW", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "gpu_load_pct", "value": 68.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "gpu_power_kw", "value": 860.0, "unit": "kW", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/compute/gpu-cluster-a -> {"metric": "shed_load_pct", "value": 0.0, "unit": "%", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "chilled_water_supply_temp_c", "value": 16.0, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "chilled_water_return_temp_c", "value": 20.8, "unit": "C", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/cooling/chilled-water-loop -> {"metric": "cooling_power_kw", "value": 395.0, "unit": "kW", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "pue", "value": 1.4, "unit": "ratio", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+simulator-1          | published dc/telemetry/kpi/facility -> {"metric": "power_cost_usd_hr", "value": 148.0, "unit": "USD/hr", "ts": "2026-12-07T00:36:32.151714+00:00", "quality": "good"}
+grafana-1            | logger=provisioning.datasources t=2026-12-07T00:36:24.486427962Z level=info msg="inserting datasource from configuration" name="Event Store" uid=postgres-events
+grafana-1            | logger=provisioning.datasources t=2026-12-07T00:36:24.496624921Z level=info msg="inserting datasource from configuration" name=Prometheus uid=prometheus-api
+grafana-1            | logger=provisioning.plugins t=2026-12-07T00:36:24.503557671Z level=error msg="Failed to read plugin provisioning files from directory" path=/etc/grafana/provisioning/plugins error="open /etc/grafana/provisioning/plugins: no such file or directory"
+grafana-1            | logger=provisioning.alerting t=2026-12-07T00:36:24.503627046Z level=error msg="can't read alerting provisioning files from directory" path=/etc/grafana/provisioning/alerting error="open /etc/grafana/provisioning/alerting: no such file or directory"
+grafana-1            | logger=provisioning.alerting t=2026-12-07T00:36:24.503636712Z level=info msg="starting to provision alerting"
+grafana-1            | logger=provisioning.alerting t=2026-12-07T00:36:24.503640712Z level=info msg="finished to provision alerting"
+grafana-1            | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders size=0 reason=search t=2026-12-07T00:36:24.504669587Z level=info msg="Building index using memory"
+grafana-1            | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders size=0 reason=search t=2026-12-07T00:36:24.504967546Z level=info msg="Finished building index" elapsed=286µs listRV=1796603782043002
+grafana-1            | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders size=0 reason=search t=2026-12-07T00:36:24.504979671Z level=info msg="Storing index in cache" key="{Namespace:default Group:folder.grafana.app Resource:folders}" expiration=2026-12-07T00:46:24.504979212Z
+grafana-1            | logger=bleve-backend namespace=default group=dashboard.grafana.app resource=dashboards size=0 reason=search t=2026-12-07T00:36:24.505628004Z level=info msg="Building index using memory"
+grafana-1            | logger=bleve-backend namespace=default group=dashboard.grafana.app resource=dashboards size=0 reason=search t=2026-12-07T00:36:24.505832129Z level=info msg="Finished building index" elapsed=196.667µs listRV=1796603782044008
+grafana-1            | logger=bleve-backend namespace=default group=dashboard.grafana.app resource=dashboards size=0 reason=search t=2026-12-07T00:36:24.505839337Z level=info msg="Storing index in cache" key="{Namespace:default Group:dashboard.grafana.app Resource:dashboards}" expiration=2026-12-07T00:46:24.505838962Z
+grafana-1            | logger=provisioning.dashboard t=2026-12-07T00:36:24.510452504Z level=info msg="starting to provision dashboards"
+grafana-1            | logger=provisioning.dashboard t=2026-12-07T00:36:24.560530004Z level=info msg="finished to provision dashboards"
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564090712Z level=info msg=starting module=*store.standardStorageService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564094921Z level=info msg=starting module=*updatemanager.GrafanaService
+grafana-1            | logger=grafanaStorageLogger t=2026-12-07T00:36:24.564112712Z level=info msg="Storage starting"
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564130837Z level=info msg=starting module=*notifications.NotificationService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564140212Z level=info msg=starting module=*anonimpl.AnonDeviceService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564165421Z level=info msg=starting module=*pluginexternal.Service
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564192796Z level=info msg=starting module=*service.DashboardServiceImpl
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564221379Z level=info msg=starting module=*angulardetectorsprovider.Dynamic
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564230796Z level=info msg=starting module=*service.DashboardUpdater
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564243379Z level=info msg=starting module=*remotecache.RemoteCache
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564271087Z level=info msg=starting module=*pushhttp.Gateway
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564280837Z level=info msg=starting module=*manager.ServiceAccountsService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564315754Z level=info msg=starting module=*ngalert.AlertNG
+grafana-1            | logger=ngalert t=2026-12-07T00:36:24.564365837Z level=info msg="Primary node, alert rule evaluation enabled"
+grafana-1            | logger=ngalert.state.manager t=2026-12-07T00:36:24.564393254Z level=info msg="Warming state cache for startup"
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564469087Z level=info msg=starting module=*live.GrafanaLive
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564479629Z level=info msg=starting module=*migrations.SecretMigrationProviderImpl
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564505004Z level=info msg=starting module=*metrics.InternalMetricsService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564503796Z level=info msg=starting module=*garbagecollectionworker.Worker
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564513212Z level=info msg=starting module=*authimpl.UserAuthTokenService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564536504Z level=info msg=starting module=*api.HTTPServer
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564540796Z level=info msg=starting module=*rendering.RenderingService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564640421Z level=info msg=starting module=*loginattemptimpl.Service
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564662379Z level=info msg=starting module=*dynamic.KeyRetriever
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564440796Z level=info msg=starting module=*ssosettingsimpl.Service
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564758712Z level=info msg=starting module=*service.UsageStats
+grafana-1            | logger=ngalert.multiorg.alertmanager t=2026-12-07T00:36:24.564763254Z level=info msg="Starting MultiOrg Alertmanager"
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564767796Z level=info msg=starting module=*manager.SecretsService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564438171Z level=info msg=starting module=*updatemanager.PluginsService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564791462Z level=info msg=starting module=*metric.Service
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564761421Z level=info msg=starting module=*supportbundlesimpl.Service
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564788129Z level=info msg=starting module=*authz.EmbeddedZanzanaService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564470254Z level=info msg=starting module=*dualwrite.ZanzanaReconciler
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564926129Z level=info msg=starting module=*appregistry.Service
+grafana-1            | logger=app-registry t=2026-12-07T00:36:24.564934087Z level=info msg="app registry initialized"
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564937587Z level=info msg=starting module=*statscollector.Service
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564970296Z level=info msg=starting module=*store.dummyEntityEventsService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564969962Z level=info msg=starting module=*cleanup.CleanUpService
+grafana-1            | logger=backgroundsvcs.managerAdapter t=2026-12-07T00:36:24.564990546Z level=info msg="All modules healthy"
+grafana-1            | logger=http.server t=2026-12-07T00:36:24.566719837Z level=info msg="HTTP Server Listen" address=[::]:3000 protocol=http subUrl= socket=
+grafana-1            | logger=ngalert.state.manager t=2026-12-07T00:36:24.611726379Z level=info msg="State cache has been initialized" states=0 duration=47.332833ms
+grafana-1            | logger=ngalert.scheduler t=2026-12-07T00:36:24.611751379Z level=info msg="Starting scheduler" tickInterval=10s maxAttempts=3
+grafana-1            | logger=ngalert.scheduler t=2026-12-07T00:36:24.611777879Z level=info msg=starting component=ticker first_tick=2026-12-07T00:36:30Z
+grafana-1            | logger=plugins.update.checker t=2026-12-07T00:36:24.677991796Z level=info msg="Update check succeeded" duration=113.192583ms
+grafana-1            | logger=plugins.update.checker t=2026-12-07T00:36:24.678010462Z level=info msg="flag evaluation succeeded" flag="{Value:false EvaluationDetails:{FlagKey:pluginsAutoUpdate FlagType:bool ResolutionDetail:{Variant:default Reason:STATIC ErrorCode: ErrorMessage: FlagMetadata:map[]}}}" details="{Value:false EvaluationDetails:{FlagKey:pluginsAutoUpdate FlagType:bool ResolutionDetail:{Variant:default Reason:STATIC ErrorCode: ErrorMessage: FlagMetadata:map[]}}}"
+grafana-1            | logger=grafana.update.checker t=2026-12-07T00:36:24.679453087Z level=info msg="Update check succeeded" duration=115.339ms
+grafana-1            | logger=plugin.angulardetectorsprovider.dynamic t=2026-12-07T00:36:24.683172504Z level=info msg="Patterns update finished" duration=118.80775ms
+grafana-1            | logger=plugin.installer t=2026-12-07T00:36:24.988598004Z level=info msg="Installing plugin" pluginId=grafana-pyroscope-app version=
+grafana-1            | logger=installer.fs t=2026-12-07T00:36:25.048840046Z level=info msg="Downloaded and extracted grafana-pyroscope-app v2.3.1 zip successfully to /var/lib/grafana/plugins/grafana-pyroscope-app"
+grafana-1            | logger=plugins.registration t=2026-12-07T00:36:25.059426796Z level=info msg="Plugin registered" pluginId=grafana-pyroscope-app
+grafana-1            | logger=plugin.backgroundinstaller t=2026-12-07T00:36:25.059440921Z level=info msg="Plugin successfully installed" pluginId=grafana-pyroscope-app version= duration=593.384125ms
+grafana-1            | logger=plugin.backgroundinstaller t=2026-12-07T00:36:25.059451171Z level=info msg="Installing plugin" pluginId=grafana-exploretraces-app version=
+grafana-1            | logger=plugin.installer t=2026-12-07T00:36:25.587980421Z level=info msg="Installing plugin" pluginId=grafana-exploretraces-app version=
+grafana-1            | logger=installer.fs t=2026-12-07T00:36:25.647248463Z level=info msg="Downloaded and extracted grafana-exploretraces-app v2.2.1 zip successfully to /var/lib/grafana/plugins/grafana-exploretraces-app"
+grafana-1            | logger=plugins.registration t=2026-12-07T00:36:25.661133213Z level=info msg="Plugin registered" pluginId=grafana-exploretraces-app
+grafana-1            | logger=plugin.backgroundinstaller t=2026-12-07T00:36:25.661152796Z level=info msg="Plugin successfully installed" pluginId=grafana-exploretraces-app version= duration=601.699958ms
+grafana-1            | logger=plugin.backgroundinstaller t=2026-12-07T00:36:25.661164088Z level=info msg="Installing plugin" pluginId=grafana-metricsdrilldown-app version=
+grafana-1            | logger=plugin.installer t=2026-12-07T00:36:26.236467338Z level=info msg="Installing plugin" pluginId=grafana-metricsdrilldown-app version=
+grafana-1            | logger=installer.fs t=2026-12-07T00:36:26.293696921Z level=info msg="Downloaded and extracted grafana-metricsdrilldown-app v2.5.1 zip successfully to /var/lib/grafana/plugins/grafana-metricsdrilldown-app"
+grafana-1            | logger=plugins.registration t=2026-12-07T00:36:26.303255546Z level=info msg="Plugin registered" pluginId=grafana-metricsdrilldown-app
+grafana-1            | logger=plugin.backgroundinstaller t=2026-12-07T00:36:26.30326863Z level=info msg="Plugin successfully installed" pluginId=grafana-metricsdrilldown-app version= duration=642.102584ms
+grafana-1            | logger=plugin.backgroundinstaller t=2026-12-07T00:36:26.303278588Z level=info msg="Installing plugin" pluginId=grafana-lokiexplore-app version=
+grafana-1            | logger=plugin.installer t=2026-12-07T00:36:26.91100963Z level=info msg="Installing plugin" pluginId=grafana-lokiexplore-app version=
+grafana-1            | logger=installer.fs t=2026-12-07T00:36:26.998185172Z level=info msg="Downloaded and extracted grafana-lokiexplore-app v2.6.0 zip successfully to /var/lib/grafana/plugins/grafana-lokiexplore-app"
+grafana-1            | logger=plugins.registration t=2026-12-07T00:36:27.010226713Z level=info msg="Plugin registered" pluginId=grafana-lokiexplore-app
+grafana-1            | logger=plugin.backgroundinstaller t=2026-12-07T00:36:27.010243838Z level=info msg="Plugin successfully installed" pluginId=grafana-lokiexplore-app version= duration=706.962ms
+postgres-1           | The files belonging to this database system will be owned by user "postgres".
+postgres-1           | This user must also own the server process.
+postgres-1           |
+postgres-1           | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1           | The default database encoding has accordingly been set to "UTF8".
+postgres-1           | The default text search configuration will be set to "english".
+postgres-1           |
+postgres-1           | Data page checksums are disabled.
+postgres-1           |
+postgres-1           | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1           | creating subdirectories ... ok
+postgres-1           | selecting dynamic shared memory implementation ... posix
+postgres-1           | selecting default max_connections ... 100
+postgres-1           | selecting default shared_buffers ... 128MB
+postgres-1           | selecting default time zone ... UTC
+postgres-1           | creating configuration files ... ok
+postgres-1           | running bootstrap script ... ok
+postgres-1           | sh: locale: not found
+postgres-1           | 2026-12-07 00:36:09.415 UTC [35] WARNING:  no usable system locales were found
+postgres-1           | performing post-bootstrap initialization ... ok
+postgres-1           | syncing data to disk ... ok
+postgres-1           |
+postgres-1           |
+postgres-1           | Success. You can now start the database server using:
+postgres-1           |
+postgres-1           |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1           |
+postgres-1           | initdb: warning: enabling "trust" authentication for local connections
+postgres-1           | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1           | waiting for server to start....2026-12-07 00:36:09.651 UTC [41] LOG:  starting PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1           | 2026-12-07 00:36:09.652 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-12-07 00:36:09.655 UTC [44] LOG:  database system was shut down at 2026-12-07 00:36:09 UTC
+postgres-1           | 2026-12-07 00:36:09.657 UTC [41] LOG:  database system is ready to accept connections
+postgres-1           |  done
+postgres-1           | server started
+postgres-1           | CREATE DATABASE
+postgres-1           |
+postgres-1           |
+postgres-1           | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01-init.sql
+postgres-1           | CREATE SCHEMA
+postgres-1           | CREATE TABLE
+postgres-1           | CREATE INDEX
+postgres-1           | CREATE INDEX
+postgres-1           | CREATE INDEX
+postgres-1           | CREATE INDEX
+postgres-1           | CREATE INDEX
+postgres-1           | CREATE FUNCTION
+postgres-1           | psql:/docker-entrypoint-initdb.d/01-init.sql:49: NOTICE:  trigger "prevent_event_update" for relation "event_store.events" does not exist, skipping
+postgres-1           | DROP TRIGGER
+postgres-1           | CREATE TRIGGER
+postgres-1           | psql:/docker-entrypoint-initdb.d/01-init.sql:55: NOTICE:  trigger "prevent_event_delete" for relation "event_store.events" does not exist, skipping
+postgres-1           | DROP TRIGGER
+postgres-1           | CREATE TRIGGER
+postgres-1           |
+postgres-1           |
+postgres-1           | waiting for server to shut down....2026-12-07 00:36:09.779 UTC [41] LOG:  received fast shutdown request
+postgres-1           | 2026-12-07 00:36:09.779 UTC [41] LOG:  aborting any active transactions
+postgres-1           | 2026-12-07 00:36:09.780 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+postgres-1           | 2026-12-07 00:36:09.781 UTC [42] LOG:  shutting down
+postgres-1           | 2026-12-07 00:36:09.781 UTC [42] LOG:  checkpoint starting: shutdown immediate
+postgres-1           | 2026-12-07 00:36:09.802 UTC [42] LOG:  checkpoint complete: wrote 944 buffers (5.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.014 s, total=0.022 s; sync files=311, longest=0.004 s, average=0.001 s; distance=4402 kB, estimate=4402 kB; lsn=0/1955990, redo lsn=0/1955990
+postgres-1           | 2026-12-07 00:36:09.804 UTC [41] LOG:  database system is shut down
+postgres-1           |  done
+postgres-1           | server stopped
+postgres-1           |
+postgres-1           | PostgreSQL init process complete; ready for start up.
+postgres-1           |
+postgres-1           | 2026-12-07 00:36:09.889 UTC [1] LOG:  starting PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1           | 2026-12-07 00:36:09.889 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1           | 2026-12-07 00:36:09.889 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1           | 2026-12-07 00:36:09.890 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-12-07 00:36:09.891 UTC [59] LOG:  database system was shut down at 2026-12-07 00:36:09 UTC
+postgres-1           | 2026-12-07 00:36:09.893 UTC [1] LOG:  database system is ready to accept connections
+ingest-1             | ingested rack-b02 rack_kw=4.8 status=normal
+ingest-1             | ingested hvac-1 hvac_supply_temp_c=20.4 status=normal
+ingest-1             | ingested hvac-1 hvac_return_temp_c=29.4 status=normal
+ingest-1             | ingested hvac-1 hvac_fan_speed_pct=66.0 status=normal
+ingest-1             | ingested hvac-2 hvac_supply_temp_c=17.8 status=normal
+ingest-1             | ingested hvac-2 hvac_return_temp_c=26.8 status=normal
+ingest-1             | ingested hvac-2 hvac_fan_speed_pct=64.0 status=normal
+ingest-1             | ingested ups-1 ups_load_pct=54.0 status=normal
+ingest-1             | ingested ups-1 ups_battery_pct=100.0 status=normal
+ingest-1             | ingested ups-2 ups_load_pct=58.0 status=normal
+ingest-1             | ingested ups-2 ups_battery_pct=97.0 status=normal
+ingest-1             | ingested pdu-1 pdu_branch_load_pct=46.0 status=normal
+ingest-1             | ingested pdu-2 pdu_branch_load_pct=38.0 status=normal
+ingest-1             | ingested utility-grid utility_price_usd_mwh=128.0 status=normal
+ingest-1             | ingested utility-grid utility_capacity_mw=10.5 status=normal
+ingest-1             | ingested gpu-cluster-a gpu_load_pct=74.0 status=normal
+ingest-1             | ingested gpu-cluster-a gpu_power_kw=1090.0 status=normal
+ingest-1             | ingested gpu-cluster-a shed_load_pct=0.0 status=normal
+ingest-1             | ingested chilled-water-loop chilled_water_supply_temp_c=15.2 status=normal
+ingest-1             | ingested chilled-water-loop chilled_water_return_temp_c=21.4 status=normal
+ingest-1             | ingested chilled-water-loop cooling_power_kw=330.0 status=normal
+ingest-1             | ingested facility pue=1.4 status=normal
+ingest-1             | ingested facility power_cost_usd_hr=112.0 status=normal
+ingest-1             | ingested rack-a01 rack_temp_c=35.4 status=warning
+ingest-1             | ingested rack-a01 rack_kw=5.3 status=normal
+ingest-1             | ingested rack-b02 rack_temp_c=33.4 status=warning
+ingest-1             | ingested rack-b02 rack_kw=5.0 status=normal
+ingest-1             | ingested hvac-1 hvac_supply_temp_c=28.6 status=critical
+ingest-1             | ingested hvac-1 hvac_return_temp_c=40.4 status=critical
+ingest-1             | ingested hvac-1 hvac_fan_speed_pct=99.0 status=critical
+ingest-1             | ingested hvac-2 hvac_supply_temp_c=22.1 status=normal
+ingest-1             | ingested hvac-2 hvac_return_temp_c=34.1 status=warning
+ingest-1             | ingested hvac-2 hvac_fan_speed_pct=92.0 status=warning
+ingest-1             | ingested ups-1 ups_load_pct=65.0 status=normal
+ingest-1             | ingested ups-1 ups_battery_pct=98.2 status=normal
+ingest-1             | ingested ups-2 ups_load_pct=62.0 status=normal
+ingest-1             | ingested ups-2 ups_battery_pct=98.2 status=normal
+ingest-1             | ingested pdu-1 pdu_branch_load_pct=58.0 status=normal
+ingest-1             | ingested pdu-2 pdu_branch_load_pct=55.0 status=normal
+ingest-1             | ingested utility-grid utility_price_usd_mwh=146.0 status=normal
+ingest-1             | ingested utility-grid utility_capacity_mw=9.5 status=normal
+ingest-1             | ingested gpu-cluster-a gpu_load_pct=74.0 status=normal
+ingest-1             | ingested gpu-cluster-a gpu_power_kw=1010.0 status=normal
+ingest-1             | ingested gpu-cluster-a shed_load_pct=8.0 status=normal
+ingest-1             | ingested chilled-water-loop chilled_water_supply_temp_c=15.6 status=normal
+ingest-1             | ingested chilled-water-loop chilled_water_return_temp_c=22.6 status=normal
+ingest-1             | ingested chilled-water-loop cooling_power_kw=365.0 status=normal
+ingest-1             | ingested facility pue=1.3 status=normal
+ingest-1             | ingested facility power_cost_usd_hr=148.0 status=normal
+ingest-1             | ingested rack-a01 rack_temp_c=27.1 status=normal
+ingest-1             | ingested rack-a01 rack_kw=4.2 status=normal
+ingest-1             | ingested rack-b02 rack_temp_c=25.0 status=normal
+ingest-1             | ingested rack-b02 rack_kw=4.8 status=normal
+ingest-1             | ingested hvac-1 hvac_supply_temp_c=20.4 status=normal
+ingest-1             | ingested hvac-1 hvac_return_temp_c=29.4 status=normal
+ingest-1             | ingested hvac-1 hvac_fan_speed_pct=66.0 status=normal
+ingest-1             | ingested hvac-2 hvac_supply_temp_c=17.8 status=normal
+ingest-1             | ingested hvac-2 hvac_return_temp_c=26.8 status=normal
+ingest-1             | ingested hvac-2 hvac_fan_speed_pct=64.0 status=normal
+ingest-1             | ingested ups-1 ups_load_pct=54.0 status=normal
+ingest-1             | ingested ups-1 ups_battery_pct=100.0 status=normal
+ingest-1             | ingested ups-2 ups_load_pct=58.0 status=normal
+ingest-1             | ingested ups-2 ups_battery_pct=97.0 status=normal
+ingest-1             | ingested pdu-1 pdu_branch_load_pct=46.0 status=normal
+ingest-1             | ingested pdu-2 pdu_branch_load_pct=38.0 status=normal
+ingest-1             | ingested utility-grid utility_price_usd_mwh=128.0 status=normal
+ingest-1             | ingested utility-grid utility_capacity_mw=10.5 status=normal
+ingest-1             | ingested gpu-cluster-a gpu_load_pct=74.0 status=normal
+ingest-1             | ingested gpu-cluster-a gpu_power_kw=1090.0 status=normal
+ingest-1             | ingested gpu-cluster-a shed_load_pct=0.0 status=normal
+ingest-1             | ingested chilled-water-loop chilled_water_supply_temp_c=15.2 status=normal
+ingest-1             | ingested chilled-water-loop chilled_water_return_temp_c=21.4 status=normal
+ingest-1             | flushed 100 telemetry rows to ClickHouse
+ingest-1             | ingested chilled-water-loop cooling_power_kw=330.0 status=normal
+ingest-1             | ingested facility pue=1.4 status=normal
+ingest-1             | ingested facility power_cost_usd_hr=112.0 status=normal
+ingest-1             | ingested rack-a01 rack_temp_c=27.1 status=normal
+ingest-1             | ingested rack-a01 rack_temp_c=35.4 status=warning
+ingest-1             | ingested m0-marker m0_marker=1.0 status=normal
+ingest-1             | flushed 6 telemetry rows to ClickHouse

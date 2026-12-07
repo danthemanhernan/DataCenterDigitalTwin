@@ -82,3 +82,5 @@ all failure windows. Existing MQTT QoS 0 remains lossy.
 The tests exercise alternate sources and decoders, replay EOF, failed database
 inserts, acknowledgement retries, cancellation during settlement, explicit
 reject policy and closing connections only after acknowledgement.
+
+The simulator follows the same separation: `internal/simulation` is pure model/time/RNG logic; `internal/adapters/simruntime` owns MQTT publication, HTTP/control-file inputs, recordings, producer locks and PostgreSQL operational events. See [SIMULATOR.md](SIMULATOR.md).

@@ -34,7 +34,9 @@ def isolate_config(config, project):
         service.pop("container_name", None)
         if service.get("image", "").startswith("mini-dc-"):
             service["image"] = project + (
-                "-go"
+                "-go-simulator"
+                if service["image"].startswith("mini-dc-go-simulator")
+                else "-go"
                 if service["image"].startswith("mini-dc-go-ingest")
                 else "-frontend"
                 if name == "frontend"
@@ -142,7 +144,7 @@ def main():
             # file. Build the shared app once to avoid concurrent tag exports.
             build = subprocess.run(
                 command
-                + ["build", "api", "frontend"]
+                + ["build", "api", "frontend", "simulator"]
                 + (["ingest"] if args.collector == "default" else []),
                 capture_output=True,
                 text=True,

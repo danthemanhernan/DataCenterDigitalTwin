@@ -1,0 +1,2 @@
+PASS: Python MQTT -> ClickHouse: 78 cooling rows + 2 duplicate/late rows, full column parity, runtime receive-time bounds
+NOTE: Python rollback uses a post-threshold marker; no Python idle-flush fix

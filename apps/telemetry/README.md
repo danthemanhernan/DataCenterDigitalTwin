@@ -1,3 +1,5 @@
+See [deterministic Go simulator and run controls](SIMULATOR.md) for M1B.
+
 # Go telemetry workers
 
 The first implementation is `cmd/ingester`: source adapter → decoder → batching → sink adapter.

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "processes": 3,
+  "frames_each": 25,
+  "tags_per_frame": 26,
+  "same_seed_different_speed_equal_process_trace": true,
+  "different_seed_changes_trace": true,
+  "distinct_run_ids": [
+    "1b837be4-ce3f-4908-ae71-a73f06f46b52",
+    "4732f6b9-deee-4449-abaa-73972f875ea7",
+    "2a511d6f-9898-4181-9861-fb84e51ca3fa"
+  ],
+  "original_recording_equals_replay": true,
+  "scope": "separate CLI processes; offline, same epoch/step/snapshot/tick-scheduled fault inputs"
+}

@@ -81,3 +81,5 @@ The repo is organized as a deployable monorepo:
 GitHub Actions validates pull requests and pushes to `main` with the same gates used locally: uv lock/sync, pytest, Ruff formatting and linting, Python package build, frontend install/build, Docker Compose configuration rendering, and Go race tests, vet, build, and an MQTT/ClickHouse recovery smoke test.
 
 Docker Compose currently builds local images named `mini-dc-app:latest` and `mini-dc-frontend:latest` from this checkout. Those images live in the local Docker image store on the machine that ran the build. The next deployment step is publishing versioned images to an artifact registry such as GitHub Container Registry, then updating Compose or a deployment manifest to pull those immutable tags.
+
+The Go simulator now shares the telemetry module: [run controls, recordings, compatibility and Python rollback](apps/telemetry/SIMULATOR.md).

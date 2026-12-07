@@ -1,0 +1,6 @@
+# Compatibility alias: Go simulator is the default after M1B validation.
+services:
+  simulator:
+    image: mini-dc-go-simulator:latest
+    entrypoint: [simulator]
+    command: []

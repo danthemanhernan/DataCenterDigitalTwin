@@ -5,4 +5,3 @@ Traceback (most recent call last):
     assert start <= row["ingested_at"] <= datetime.now(UTC), (
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: receive time outside smoke window
-

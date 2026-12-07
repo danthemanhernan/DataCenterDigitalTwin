@@ -356,4 +356,3 @@
  a2890c6b1169 Pull complete
  postgres Pulled
 target api: failed to solve: image "docker.io/library/dc-m0-a0c2f51e-app:latest": already exists
-

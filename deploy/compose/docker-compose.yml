@@ -71,8 +71,8 @@ services:
       MQTT_HOST: mqtt
       MQTT_PORT: 1883
       MQTT_TOPIC_ROOT: ${MQTT_TOPIC_ROOT}
-      INGEST_BATCH_SIZE: ${INGEST_BATCH_SIZE:-100}
-      INGEST_FLUSH_SECONDS: ${INGEST_FLUSH_SECONDS:-5.0}
+      INGEST_BATCH_SIZE: ${INGEST_BATCH_SIZE:-1000}
+      INGEST_FLUSH_SECONDS: ${INGEST_FLUSH_SECONDS:-0.2}
       CLICKHOUSE_HOST: clickhouse
       CLICKHOUSE_PORT: 8123
       CLICKHOUSE_USER: ${CLICKHOUSE_USER}
@@ -120,14 +120,46 @@ services:
       - grafana
 
   ingest:
-    image: mini-dc-app:latest
+    build:
+      context: ../..
+      dockerfile: apps/telemetry/Dockerfile
+    image: mini-dc-go-ingest:latest
     container_name: mini-dc-ingest
     restart: unless-stopped
-    command: python -m app.ingest
-    environment: *app_environment
+    entrypoint: [ingester]
+    command: []
+    stop_grace_period: 30s
+    environment: &go_ingest_environment
+      <<: *app_environment
+      INGEST_PROTOCOL: mqtt
+      CLICKHOUSE_TABLE: telemetry_raw
+      MQTT_CLIENT_ID: dc-ingest-go
+      INGEST_METRICS_ADDR: :8091
+      INGEST_QUEUE_SIZE: ${INGEST_QUEUE_SIZE:-1000}
+      INGEST_RETRY_INITIAL_SECONDS: ${INGEST_RETRY_INITIAL_SECONDS:-1}
+      INGEST_RETRY_MAX_SECONDS: ${INGEST_RETRY_MAX_SECONDS:-30}
+      INGEST_RETRY_MAX_ATTEMPTS: ${INGEST_RETRY_MAX_ATTEMPTS:-0}
+      CLICKHOUSE_ASYNC_INSERT: ${CLICKHOUSE_ASYNC_INSERT:-true}
     depends_on:
       api:
         condition: service_started
+      clickhouse:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+
+  ingest-go-shadow:
+    profiles: [go-shadow]
+    build:
+      context: ../..
+      dockerfile: apps/telemetry/Dockerfile
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      <<: *go_ingest_environment
+      CLICKHOUSE_TABLE: telemetry_go_shadow
+      MQTT_CLIENT_ID: dc-ingest-go-shadow
+    depends_on:
       clickhouse:
         condition: service_healthy
       mqtt:

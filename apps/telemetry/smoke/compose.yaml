@@ -1,0 +1,36 @@
+# Isolated smoke stack: no host ports or persistent volumes.
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ../../../deploy/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    environment:
+      CLICKHOUSE_DB: dc_twin
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: smoke-only
+    volumes:
+      - ../../../deploy/clickhouse/sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "wget -q -O - http://127.0.0.1:8123/ping | grep -q Ok"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  ingester:
+    build:
+      context: ../../..
+      dockerfile: apps/telemetry/Dockerfile
+    environment:
+      MQTT_HOST: mqtt
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PASSWORD: smoke-only
+      SITE_NAME: DC-SJC-LAB
+      INGEST_BATCH_SIZE: 100
+      INGEST_FLUSH_SECONDS: 0.2
+    stop_grace_period: 30s
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      mqtt:
+        condition: service_started

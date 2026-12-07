@@ -8,10 +8,15 @@ new alarm engine, deterministic production simulator or Ignition parity claim.
 - [Wire, storage and topology contract](telemetry.md)
 - [API, scenario control and operational event contract](api-and-events.md)
 - [Cooling demo acceptance script](cooling-acceptance.md)
+- [Python simulator port inventory](simulator-inventory.md)
 - [Ignition reference matrix stub](ignition-matrix.csv)
 - [Additive envelope draft](telemetry-v2.schema.json) and [example](telemetry-v2.example.json)
 - [Fixed cooling samples and normalized rows](fixtures/cooling.json)
 - [M0 execution status and evidence](../testing/m0/REPORT.md)
+
+The deployment now defaults to Go. This M0 baseline remains a Python
+characterization and its smoke explicitly selects the Python rollback override.
+Use `--collector default` to validate the current Go deployment path instead.
 
 ## Fixture provenance and comparison
 

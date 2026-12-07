@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Draft additive telemetry envelope v2 (not deployed)",
+  "title": "Planned additive telemetry envelope v2 (identity agreed; not deployed)",
   "type": "object",
   "additionalProperties": true,
   "required": [
@@ -67,7 +67,9 @@
     },
     "sample_id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "format": "uuid",
+      "description": "Deterministic UUIDv5: namespace run_id, name compact UTF-8 JSON [site, tag_path, sequence]; see ADR 0002."
     }
   }
 }

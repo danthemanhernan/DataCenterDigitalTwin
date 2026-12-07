@@ -10,7 +10,8 @@ It simulates rack, HVAC, UPS, and PDU telemetry; publishes points through MQTT; 
 
 ```bash
 cp deploy/compose/.env.example deploy/compose/.env
-docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env up -d --build
+docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env build api ingest frontend
+docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env up -d --no-build
 ```
 
 Open:
@@ -21,6 +22,12 @@ Open:
 - Prometheus: `http://localhost:9090`
 - MQTT broker: `localhost:1883`
 
+The deployment collector is Go (`apps/telemetry/cmd/ingester`), writing the existing
+telemetry contract to ClickHouse. Python remains available through the explicit
+[rollback override](deploy/compose/ingest-python.rollback.yml). The API, simulator,
+alarm worker and maintenance model remain Python. Existing `.env` files retain
+their configured batch/flush values; new examples use 1,000 rows / 0.2 seconds.
+
 ## Interactive control lab
 
 The [Data Center Control Lab](apps/control-lab/README.md) is a standalone browser workspace for cooling and power experiments, fault injection, and guided labs. Follow its setup instructions to run it alongside the operator console on port 5174.
@@ -30,6 +37,10 @@ The [Data Center Control Lab](apps/control-lab/README.md) is a standalone browse
 - [Master roadmap](docs/roadmap/MASTER_ROADMAP.md)
 - [M0 contracts and cooling fixtures](docs/contracts/README.md)
 - [M0 execution status and evidence](docs/testing/m0/REPORT.md)
+- [Go collector and shadow migration](apps/telemetry/README.md)
+- [ADR 0001: Go collector decision](docs/adr/0001-go-telemetry-collector.md)
+- [ADR 0002: Best-effort MVP scope and sample identity](docs/adr/0002-best-effort-mvp-telemetry.md)
+- [Collector migration testing summary](docs/testing/collector-migration-2026-12-06.md)
 - [Phase 1 roadmap](docs/roadmap/phase-1-production.md)
 - [Architecture overview](docs/architecture.md)
 - [Interactive architecture map](docs/architecture-map.html)
@@ -48,6 +59,7 @@ The [Data Center Control Lab](apps/control-lab/README.md) is a standalone browse
 The repo is organized as a deployable monorepo:
 
 - `apps/api/`: Python FastAPI services, simulator, ingest worker, alerting worker, and maintenance model.
+- `apps/telemetry/`: Go ingest worker, shared contract fixtures, and isolated recovery smoke tests.
 - `apps/operator-console/`: React/Vite operator console served by nginx in Docker.
 - `deploy/compose/`: Docker Compose entrypoint and environment example.
 - `deploy/clickhouse/`, `deploy/grafana/`, `deploy/prometheus/`, `deploy/mosquitto/`: service configuration mounted by Compose.
@@ -66,6 +78,6 @@ The repo is organized as a deployable monorepo:
 
 ## CI/CD
 
-GitHub Actions validates pull requests and pushes to `main` with the same gates used locally: uv lock/sync, pytest, Ruff formatting and linting, Python package build, frontend install/build, and Docker Compose configuration rendering.
+GitHub Actions validates pull requests and pushes to `main` with the same gates used locally: uv lock/sync, pytest, Ruff formatting and linting, Python package build, frontend install/build, Docker Compose configuration rendering, and Go race tests, vet, build, and an MQTT/ClickHouse recovery smoke test.
 
 Docker Compose currently builds local images named `mini-dc-app:latest` and `mini-dc-frontend:latest` from this checkout. Those images live in the local Docker image store on the machine that ran the build. The next deployment step is publishing versioned images to an artifact registry such as GitHub Container Registry, then updating Compose or a deployment manifest to pull those immutable tags.

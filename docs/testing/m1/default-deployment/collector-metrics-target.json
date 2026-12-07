@@ -1,0 +1,25 @@
+[
+  {
+    "discoveredLabels": {
+      "__address__": "ingest:8091",
+      "__metrics_path__": "/metrics",
+      "__scheme__": "http",
+      "__scrape_interval__": "5s",
+      "__scrape_timeout__": "5s",
+      "job": "mini-dc-ingest"
+    },
+    "labels": {
+      "instance": "ingest:8091",
+      "job": "mini-dc-ingest"
+    },
+    "scrapePool": "mini-dc-ingest",
+    "scrapeUrl": "http://ingest:8091/metrics",
+    "globalUrl": "http://ingest:8091/metrics",
+    "lastError": "",
+    "lastScrape": "2026-12-07T02:15:22.183392469Z",
+    "lastScrapeDuration": 0.000415792,
+    "health": "up",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "5s"
+  }
+]

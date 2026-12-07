@@ -33,7 +33,13 @@ def isolate_config(config, project):
     for name, service in config["services"].items():
         service.pop("container_name", None)
         if service.get("image", "").startswith("mini-dc-"):
-            service["image"] = project + ("-frontend" if name == "frontend" else "-app")
+            service["image"] = project + (
+                "-go"
+                if service["image"].startswith("mini-dc-go-ingest")
+                else "-frontend"
+                if name == "frontend"
+                else "-app"
+            )
         for port in service.get("ports", []):
             port["published"] = "0"
             port["host_ip"] = "127.0.0.1"
@@ -60,6 +66,12 @@ def isolate_config(config, project):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "--collector",
+        choices=["python", "default"],
+        default="python",
+        help="Retain M0 Python characterization or verify the current deployment default",
+    )
+    parser.add_argument(
         "--output", type=Path, default=ROOT / "docs/testing/m0/evidence"
     )
     args = parser.parse_args()
@@ -73,14 +85,34 @@ def main():
         "-f",
         str(ROOT / "deploy/compose/docker-compose.yml"),
     ]
+    if args.collector == "python":
+        base += ["-f", str(ROOT / "deploy/compose/ingest-python.rollback.yml")]
     rendered = subprocess.check_output(
         base + ["config", "--format", "json"], text=True, timeout=30
     )
     config = json.loads(rendered)
+    if args.collector == "default":
+        assert config["services"]["ingest"]["image"] == "mini-dc-go-ingest:latest", (
+            "default collector must be Go"
+        )
+        assert config["services"]["ingest"]["entrypoint"] == ["ingester"]
+    else:
+        assert config["services"]["ingest"]["entrypoint"] == [
+            "python",
+            "-m",
+            "app.ingest",
+        ]
     inventory = {
         name: {
             key: service[key]
-            for key in ("depends_on", "healthcheck", "ports", "command")
+            for key in (
+                "depends_on",
+                "healthcheck",
+                "ports",
+                "command",
+                "entrypoint",
+                "image",
+            )
             if key in service
         }
         for name, service in config["services"].items()
@@ -109,7 +141,9 @@ def main():
             # api and maintenance-model share a build/image tag in the existing
             # file. Build the shared app once to avoid concurrent tag exports.
             build = subprocess.run(
-                command + ["build", "api", "frontend"],
+                command
+                + ["build", "api", "frontend"]
+                + (["ingest"] if args.collector == "default" else []),
                 capture_output=True,
                 text=True,
                 timeout=600,
@@ -145,11 +179,30 @@ def main():
                 timeout=90,
             )
             (args.output / "live-contracts.json").write_text(captured)
+            if args.collector == "default":
+                target_code = """
+import json,time,urllib.request
+end=time.monotonic()+30
+while time.monotonic()<end:
+ with urllib.request.urlopen('http://prometheus:9090/api/v1/targets',timeout=5) as response:data=json.load(response)
+ targets=[t for t in data['data']['activeTargets'] if t['labels'].get('job')=='mini-dc-ingest']
+ if targets and targets[0]['health']=='up':break
+ time.sleep(.5)
+assert targets and targets[0]['health']=='up',targets
+print(json.dumps(targets,indent=2))
+"""
+                (args.output / "collector-metrics-target.json").write_text(
+                    compose(
+                        "exec", "-T", "api", "python", "-c", target_code, timeout=40
+                    )
+                )
             # Freeze only our synthetic producer/evaluators for exact row comparison.
             compose("stop", "simulator", "alerting", "maintenance-model")
             output = compose(
                 "exec",
                 "-T",
+                "-e",
+                "M0_COLLECTOR=" + ("Go" if args.collector == "default" else "Python"),
                 "api",
                 "python",
                 "/m0/scripts/m0/check_storage.py",

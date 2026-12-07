@@ -1,0 +1,271 @@
+{
+  "alerting": {
+    "depends_on": {
+      "api": {
+        "condition": "service_started",
+        "required": true
+      },
+      "clickhouse": {
+        "condition": "service_healthy",
+        "required": true
+      }
+    },
+    "command": [
+      "python",
+      "-m",
+      "app.alerting",
+      "--interval-seconds",
+      "30"
+    ],
+    "entrypoint": null,
+    "image": "mini-dc-app:latest"
+  },
+  "api": {
+    "depends_on": {
+      "clickhouse": {
+        "condition": "service_healthy",
+        "required": true
+      },
+      "mqtt": {
+        "condition": "service_started",
+        "required": true
+      },
+      "postgres": {
+        "condition": "service_healthy",
+        "required": true
+      }
+    },
+    "healthcheck": {
+      "test": [
+        "CMD-SHELL",
+        "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)\""
+      ],
+      "timeout": "3s",
+      "interval": "10s",
+      "retries": 12
+    },
+    "ports": [
+      {
+        "mode": "ingress",
+        "target": 8000,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      }
+    ],
+    "command": [
+      "uvicorn",
+      "app.api:app",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000"
+    ],
+    "entrypoint": null,
+    "image": "mini-dc-app:latest"
+  },
+  "clickhouse": {
+    "healthcheck": {
+      "test": [
+        "CMD-SHELL",
+        "wget -q -O - http://127.0.0.1:8123/ping | grep -q Ok"
+      ],
+      "timeout": "3s",
+      "interval": "10s",
+      "retries": 12
+    },
+    "ports": [
+      {
+        "mode": "ingress",
+        "target": 8123,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      },
+      {
+        "mode": "ingress",
+        "target": 9000,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      }
+    ],
+    "command": null,
+    "entrypoint": null,
+    "image": "clickhouse/clickhouse-server:24.8"
+  },
+  "frontend": {
+    "depends_on": {
+      "api": {
+        "condition": "service_started",
+        "required": true
+      },
+      "grafana": {
+        "condition": "service_started",
+        "required": true
+      }
+    },
+    "ports": [
+      {
+        "mode": "ingress",
+        "target": 80,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      }
+    ],
+    "command": null,
+    "entrypoint": null,
+    "image": "mini-dc-frontend:latest"
+  },
+  "grafana": {
+    "depends_on": {
+      "clickhouse": {
+        "condition": "service_healthy",
+        "required": true
+      },
+      "prometheus": {
+        "condition": "service_started",
+        "required": true
+      }
+    },
+    "ports": [
+      {
+        "mode": "ingress",
+        "target": 3000,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      }
+    ],
+    "command": null,
+    "entrypoint": null,
+    "image": "grafana/grafana-oss:latest"
+  },
+  "ingest": {
+    "depends_on": {
+      "api": {
+        "condition": "service_started",
+        "required": true
+      },
+      "clickhouse": {
+        "condition": "service_healthy",
+        "required": true
+      },
+      "mqtt": {
+        "condition": "service_started",
+        "required": true
+      }
+    },
+    "command": [],
+    "entrypoint": [
+      "ingester"
+    ],
+    "image": "mini-dc-go-ingest:latest"
+  },
+  "maintenance-model": {
+    "depends_on": {
+      "clickhouse": {
+        "condition": "service_healthy",
+        "required": true
+      },
+      "postgres": {
+        "condition": "service_healthy",
+        "required": true
+      }
+    },
+    "command": [
+      "python",
+      "-m",
+      "app.maintenance_model",
+      "--interval-seconds",
+      "300",
+      "--hours",
+      "24",
+      "--window-minutes",
+      "30",
+      "--limit",
+      "100000"
+    ],
+    "entrypoint": null,
+    "image": "mini-dc-app:latest"
+  },
+  "mqtt": {
+    "ports": [
+      {
+        "mode": "ingress",
+        "target": 1883,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      }
+    ],
+    "command": null,
+    "entrypoint": null,
+    "image": "eclipse-mosquitto:2"
+  },
+  "postgres": {
+    "healthcheck": {
+      "test": [
+        "CMD-SHELL",
+        "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""
+      ],
+      "timeout": "3s",
+      "interval": "10s",
+      "retries": 12
+    },
+    "ports": [
+      {
+        "mode": "ingress",
+        "target": 5432,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      }
+    ],
+    "command": null,
+    "entrypoint": null,
+    "image": "postgres:16-alpine"
+  },
+  "prometheus": {
+    "depends_on": {
+      "api": {
+        "condition": "service_started",
+        "required": true
+      }
+    },
+    "ports": [
+      {
+        "mode": "ingress",
+        "target": 9090,
+        "published": "0",
+        "protocol": "tcp",
+        "host_ip": "127.0.0.1"
+      }
+    ],
+    "command": [
+      "--config.file=/etc/prometheus/prometheus.yml"
+    ],
+    "entrypoint": null,
+    "image": "prom/prometheus:v2.54.1"
+  },
+  "simulator": {
+    "depends_on": {
+      "api": {
+        "condition": "service_started",
+        "required": true
+      },
+      "mqtt": {
+        "condition": "service_started",
+        "required": true
+      }
+    },
+    "command": [
+      "python",
+      "-m",
+      "app.simulator"
+    ],
+    "entrypoint": null,
+    "image": "mini-dc-app:latest"
+  }
+}

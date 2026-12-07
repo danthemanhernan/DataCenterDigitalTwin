@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "m0_rows_per_collector": 81,
+  "paced_rows_per_collector": 2000,
+  "offered_rate": 1000,
+  "completion_seconds": 2.402217667000002,
+  "receive_lag": {
+    "telemetry_raw": {
+      "p95_ms": 1.0,
+      "p99_ms": 4.0
+    },
+    "telemetry_go_shadow": {
+      "p95_ms": 1.0,
+      "p99_ms": 1.0
+    }
+  },
+  "local_latency_target_met": true,
+  "parity": "all normalized columns except receive time; value abs 1e-9; source UTC milliseconds exact; duplicates retained",
+  "late_policy": "append historical rows without rewriting source timestamps; no live alarm projection in this worker",
+  "metrics": "# TYPE dc_ingest_received_total counter\ndc_ingest_received_total 2083\n# TYPE dc_ingest_accepted_total counter\ndc_ingest_accepted_total 2083\n# TYPE dc_ingest_rejected_total counter\ndc_ingest_rejected_total 0\n# TYPE dc_ingest_persisted_total counter\ndc_ingest_persisted_total 2083\n# TYPE dc_ingest_insert_failures_total counter\ndc_ingest_insert_failures_total 0\n# TYPE dc_ingest_ack_failures_total counter\ndc_ingest_ack_failures_total 0\n# TYPE dc_ingest_retries_total counter\ndc_ingest_retries_total 0\n# TYPE dc_ingest_queue_depth gauge\ndc_ingest_queue_depth 0\n# TYPE dc_ingest_pending_rows gauge\ndc_ingest_pending_rows 0\n# TYPE dc_ingest_flush_duration_seconds histogram\ndc_ingest_flush_duration_seconds_bucket{le=\"0.001\"} 0\ndc_ingest_flush_duration_seconds_bucket{le=\"0.01\"} 2\ndc_ingest_flush_duration_seconds_bucket{le=\"0.05\"} 2\ndc_ingest_flush_duration_seconds_bucket{le=\"0.1\"} 14\ndc_ingest_flush_duration_seconds_bucket{le=\"0.5\"} 14\ndc_ingest_flush_duration_seconds_bucket{le=\"1\"} 14\ndc_ingest_flush_duration_seconds_bucket{le=\"5\"} 14\ndc_ingest_flush_duration_seconds_bucket{le=\"30\"} 14\ndc_ingest_flush_duration_seconds_bucket{le=\"+Inf\"} 14\ndc_ingest_flush_duration_seconds_count 14\ndc_ingest_flush_duration_seconds_sum 0.7122966260000001\n# TYPE dc_ingest_receive_lag_seconds histogram\ndc_ingest_receive_lag_seconds_bucket{le=\"0.001\"} 1901\ndc_ingest_receive_lag_seconds_bucket{le=\"0.01\"} 2002\ndc_ingest_receive_lag_seconds_bucket{le=\"0.05\"} 2002\ndc_ingest_receive_lag_seconds_bucket{le=\"0.1\"} 2002\ndc_ingest_receive_lag_seconds_bucket{le=\"0.5\"} 2002\ndc_ingest_receive_lag_seconds_bucket{le=\"1\"} 2002\ndc_ingest_receive_lag_seconds_bucket{le=\"5\"} 2002\ndc_ingest_receive_lag_seconds_bucket{le=\"30\"} 2002\ndc_ingest_receive_lag_seconds_bucket{le=\"+Inf\"} 2083\ndc_ingest_receive_lag_seconds_count 2083\ndc_ingest_receive_lag_seconds_sum 2.376480455560539e+09\n",
+  "qos0_disconnected_rows_recovered": 0,
+  "migration_reapplied": true,
+  "structured_log_events": 19
+}

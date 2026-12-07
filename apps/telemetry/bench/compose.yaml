@@ -1,0 +1,46 @@
+services:
+  mqtt:
+    extends:
+      file: ../smoke/compose.yaml
+      service: mqtt
+  clickhouse:
+    extends:
+      file: ../smoke/compose.yaml
+      service: clickhouse
+  go:
+    extends:
+      file: ../smoke/compose.yaml
+      service: ingester
+    profiles: [bench]
+    environment:
+      CLICKHOUSE_TABLE: telemetry_raw
+      INGEST_BATCH_SIZE: ${BENCH_BATCH_SIZE:-100}
+      INGEST_FLUSH_SECONDS: 0.2
+  go-sync:
+    extends:
+      service: go
+    profiles: [bench]
+    environment:
+      CLICKHOUSE_ASYNC_INSERT: "false"
+  python:
+    build:
+      context: ../../api
+    profiles: [bench]
+    command: [python, -m, app.ingest]
+    environment:
+      MQTT_HOST: mqtt
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PASSWORD: smoke-only
+      SITE_NAME: DC-SJC-LAB
+      INGEST_BATCH_SIZE: ${BENCH_BATCH_SIZE:-100}
+      INGEST_FLUSH_SECONDS: 0.2
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+  driver:
+    build:
+      context: ../../api
+    profiles: [bench]
+    volumes:
+      - .:/bench:ro
+    command: [python, /bench/driver.py]

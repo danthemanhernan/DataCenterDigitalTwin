@@ -38,18 +38,42 @@ for sample in samples:
     client.publish(
         sample["topic"], json.dumps(sample["payload"]), qos=0
     ).wait_for_publish(timeout=5)
-# Current Python only flushes on arrival. A marker after the time threshold
-# triggers its final partial batch; this test does NOT claim idle-timer flushing.
-time.sleep(float(os.environ.get("INGEST_FLUSH_SECONDS", "5")) + 0.2)
-client.publish(
-    "dc/telemetry/test/m0-marker", json.dumps({"metric": "m0_marker", "value": 1})
-).wait_for_publish(timeout=5)
+collector = os.getenv("M0_COLLECTOR", "Python")
 query = "SELECT * FROM telemetry_raw WHERE ts >= '2026-01-01 12:00:00' AND ts < '2026-01-01 12:01:00' LIMIT 1000"
+if collector == "Go":
+    # No subsequent packet: exercise the actual default collector's idle timer.
+    deadline = (
+        time.monotonic() + float(os.environ.get("INGEST_FLUSH_SECONDS", "0.2")) + 17
+    )
+    while time.monotonic() < deadline:
+        if ch.query(
+            "SELECT count() FROM telemetry_raw WHERE ts >= '2026-01-01 12:00:00' AND ts < '2026-01-01 12:01:00'"
+        ).first_row[0] >= len(samples):
+            break
+        time.sleep(0.1)
+else:
+    # Legacy Python requires another arrival after the time threshold.
+    time.sleep(float(os.environ.get("INGEST_FLUSH_SECONDS", "5")) + 0.2)
+    client.publish(
+        "dc/telemetry/test/m0-marker", json.dumps({"metric": "m0_marker", "value": 1})
+    ).wait_for_publish(timeout=5)
 deadline = time.monotonic() + 30
+marker_interval = float(os.environ.get("INGEST_FLUSH_SECONDS", "5")) + 0.2
+next_marker = time.monotonic() + marker_interval
 while time.monotonic() < deadline:
     rows = list(ch.query(query).named_results())
     if len(rows) >= len(samples):
         break
+    if collector != "Go" and time.monotonic() >= next_marker:
+        # A slow prior insert can move last_flush past the first marker window.
+        # Heartbeats never replay fixture rows; real loss still fails the count.
+        token = client.publish(
+            "dc/telemetry/test/m0-marker",
+            json.dumps({"metric": "m0_marker", "value": 1}),
+        )
+        token.wait_for_publish(timeout=5)
+        assert token.is_published(), "marker publish timeout"
+        next_marker = time.monotonic() + marker_interval
     time.sleep(0.25)
 client.disconnect()
 client.loop_stop()
@@ -88,8 +112,10 @@ for actual, wanted in zip(
         else:
             assert actual[column] == value, (column, actual, wanted)
 print(
-    "PASS: existing Python MQTT -> ClickHouse: 78 cooling rows + 2 duplicate/late rows, full column parity, runtime receive-time bounds"
+    f"PASS: {collector} MQTT -> ClickHouse: 78 cooling rows + 2 duplicate/late rows, full column parity, runtime receive-time bounds"
 )
 print(
-    "NOTE: final partial batch flushed with a post-threshold marker; no Python idle-flush fix or runtime cutover"
+    "PASS: default Go idle flush without a subsequent packet"
+    if collector == "Go"
+    else "NOTE: Python rollback uses a post-threshold marker; no Python idle-flush fix"
 )

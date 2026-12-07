@@ -1,0 +1,15 @@
+# Explicit rollback of the SAME ingest service. Use with the base file only.
+services:
+  ingest:
+    build:
+      context: ../../apps/api
+      dockerfile: Dockerfile
+    image: mini-dc-app:latest
+    entrypoint: [python, -m, app.ingest]
+    command: []
+    environment:
+      INGEST_BATCH_SIZE: ${PYTHON_INGEST_BATCH_SIZE:-100}
+      INGEST_FLUSH_SECONDS: ${PYTHON_INGEST_FLUSH_SECONDS:-5.0}
+  prometheus:
+    volumes:
+      - ../prometheus/prometheus-python-rollback.yml:/etc/prometheus/prometheus.yml:ro

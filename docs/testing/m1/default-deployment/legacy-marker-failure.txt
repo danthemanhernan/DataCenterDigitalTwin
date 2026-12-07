@@ -1,0 +1,7 @@
+Compose exec -T -e M0_COLLECTOR=Python api python /m0/scripts/m0/check_storage.py failed:
+
+Traceback (most recent call last):
+  File "/m0/scripts/m0/check_storage.py", line 68, in <module>
+    assert len(rows) == len(samples), f"expected {len(samples)} rows, saw {len(rows)}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: expected 80 rows, saw 75

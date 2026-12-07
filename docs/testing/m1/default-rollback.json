@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "default Go base deployment (no Go override), explicit Python rollback, isolated dependencies, single ingest service",
+  "transitions": [
+    {
+      "collector": "go",
+      "probe": {
+        "probe": "rollback-0",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-b7e9fd8b-ingest-1",
+      "monitoring": {
+        "go_scrape_configured": true,
+        "go_scrape_health": "up",
+        "api_scrape_health": "up"
+      }
+    },
+    {
+      "collector": "python",
+      "probe": {
+        "probe": "rollback-1",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-b7e9fd8b-ingest-1",
+      "monitoring": {
+        "go_scrape_configured": false,
+        "go_scrape_health": null,
+        "api_scrape_health": "up"
+      }
+    },
+    {
+      "collector": "go",
+      "probe": {
+        "probe": "rollback-2",
+        "rows": 2
+      },
+      "container": "dc-m1-rollback-b7e9fd8b-ingest-1",
+      "monitoring": {
+        "go_scrape_configured": true,
+        "go_scrape_health": "up",
+        "api_scrape_health": "up"
+      }
+    }
+  ]
+}

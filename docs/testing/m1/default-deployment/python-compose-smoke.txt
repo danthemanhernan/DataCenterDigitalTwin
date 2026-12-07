@@ -1,0 +1,2 @@
+PASS: Go MQTT -> ClickHouse: 78 cooling rows + 2 duplicate/late rows, full column parity, runtime receive-time bounds
+PASS: default Go idle flush without a subsequent packet

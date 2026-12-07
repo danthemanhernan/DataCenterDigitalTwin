@@ -36,3 +36,17 @@ def test_resolved_default_resources_are_renamed_before_use():
 def test_external_volume_is_rejected():
     with pytest.raises(ValueError, match="External"):
         module.isolate_config({"volumes": {"data": {"external": True}}, "services": {}}, "dc-m0-test")
+
+
+def test_go_and_python_build_images_remain_distinct():
+    config = {
+        "services": {
+            "api": {"image": "mini-dc-app:latest"},
+            "ingest": {"image": "mini-dc-go-ingest:latest"},
+            "frontend": {"image": "mini-dc-frontend:latest"},
+        }
+    }
+    isolated = module.isolate_config(config, "dc-m0-test")
+    assert isolated["services"]["api"]["image"] == "dc-m0-test-app"
+    assert isolated["services"]["ingest"]["image"] == "dc-m0-test-go"
+    assert isolated["services"]["frontend"]["image"] == "dc-m0-test-frontend"

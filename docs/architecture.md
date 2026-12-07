@@ -4,6 +4,8 @@ DataCenterDigitalTwin models a small 2N data center supervisory-control environm
 
 For a visual version of this map with platform icons, open `docs/architecture-map.html` in a browser.
 
+The collector target and staged migration rationale are recorded in [ADR 0001](adr/0001-go-telemetry-collector.md), with a [testing summary](testing/collector-migration-2026-12-06.md). Go is now the default deployment collector, with an explicit Python rollback override.
+
 ## Current System Context
 
 ```mermaid
@@ -71,7 +73,7 @@ The same real-world occurrence can be represented in both stores at different le
 | --- | --- | --- |
 | `simulator` | Emits normal and scenario-driven telemetry for racks, HVAC, UPS, and PDU assets. | `apps/api/app/simulator.py` |
 | `mqtt` | Carries simulator telemetry on `dc/telemetry/#`. | `deploy/mosquitto/mosquitto.conf` |
-| `ingest` | Subscribes to MQTT, enriches payloads, and batches inserts into ClickHouse. | `apps/api/app/ingest.py` |
+| `ingest` | Go MQTT collector: normalization, bounded batching/retry, ClickHouse writes and metrics. | `apps/telemetry/cmd/ingester/main.go` |
 | `clickhouse` | Stores raw telemetry, analytical rollups, derived features, and maintenance scoring inputs. | `deploy/clickhouse/sql/` |
 | `event-store` | Phase 2 PostgreSQL service containing append-only domain-event streams and projector checkpoints. | `deploy/postgres/sql/init.sql` |
 | `event-writer` | Shared application abstraction for validating and appending canonical domain events. | `apps/api/app/event_store.py` |

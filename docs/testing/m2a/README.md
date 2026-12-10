@@ -54,7 +54,7 @@ is included in this PR.
 2. Create a dedicated alarm journal profile and three memory tags: Double
    `RackTemp` (normal 35, Above Setpoint 38, absolute deadband 1, manual ack),
    Double `Flow` (normal 100, Below Setpoint 80), and Boolean `FanFault`
-   (normal false, Equal true). Log all three transitions. Use a unique folder
+   (normal false, Equal true). Log all three transitions. Use a unique subfolder under `M2A_Lab`
    for each run; export the resulting configuration. Start on RackTemp only.
 3. For the first lifecycle-only capture, use zero on/off delay so journal
    delivery and wall-clock scheduling don't masquerade as timer differences.
@@ -77,6 +77,36 @@ is included in this PR.
    Compare these lifecycle cases first. Capture delays separately using measured
    timing bounds; a Designer/Gateway wall-clock run cannot prove exact 1 ms
    boundaries. Record raw fixtures and results before checking off parity rows.
+
+### Capture helper for the Designer
+
+On the disposable instance, create a Project Library module named
+`m2a_capture` with [ignition_capture.py](../../../scripts/m2a/ignition_capture.py).
+In the Designer Script Console, create one capture per run; keep the console
+session open across checkpoints. Use the exact source shown by the Gateway and
+record the actual effective settings and run provenance.
+
+```python
+cfg = {"source": "rack/high", "ack_mode": "manual", "mode": "high",
+       "setpoint": 38, "absolute_deadband": 1, "active_delay_ms": 0,
+       "clear_delay_ms": 0, "include_shelved": False, "include_system": False}
+capture = m2a_capture.Capture(
+    system, "M2AJournal", "prov:default:/tag:M2A_Lab/case1/RackTemp:/alm:high",
+    "rack/high", "ack-while-active-ignition", cfg)
+capture.checkpoint("baseline", 0, {"type": "sample", "source": "rack/high",
+                                    "value": 35, "quality": "good"})
+```
+
+Perform the remaining sample and ack actions separately using the synthetic
+test tag and named occurrence; call `capture.checkpoint` with each input after
+its live status and journal have settled. Pass actual elapsed input times,
+not delays copied from the synthetic fixture. Call `print(capture.json())`
+and save the output in a local JSON file. The helper performs no writes. It
+retains original UUIDs/timestamps, checks the live view around the journal
+query, and rejects ambiguous journal ties rather than inventing event order.
+The helper has offline tests against a fake scripting API; it has not been
+run against a live Gateway.
+
 
 Still open: real Gateway captures, low/discrete verification, ack modes/notes,
 threshold boundaries, delay interruptions, quality, startup and restart,

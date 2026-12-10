@@ -95,3 +95,7 @@ is now recorded, and the deferral does not block M1B. M1A-34's Go deployment
 default is already implemented/tested. M1B can proceed without another collector
 language or delivery-guarantee decision. PR review/merge remains its own workflow;
 no existing local data volume or running container is changed by this ADR.
+
+## Implementation follow-up
+
+[M1B](../roadmap/M1B_STATUS.md) implements producer identity and persisted run recordings in the Go simulator. The legacy collector still does not persist v2 identity columns or promise durable/idempotent telemetry delivery. The earlier “planned” descriptions above record the decision-time baseline.

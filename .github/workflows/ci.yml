@@ -43,13 +43,16 @@ jobs:
         run: uv run --package dc-digital-twin pytest apps/api/tests
 
       - name: Check Python formatting
-        run: uv run --package dc-digital-twin ruff format --check apps/api/app apps/api/tests scripts/m0
+        run: uv run --package dc-digital-twin ruff format --check apps/api/app apps/api/tests scripts/m0 scripts/m1b
 
       - name: Lint Python
-        run: uv run --package dc-digital-twin ruff check apps/api/app apps/api/tests scripts/m0
+        run: uv run --package dc-digital-twin ruff check apps/api/app apps/api/tests scripts/m0 scripts/m1b
 
       - name: Verify fixed Python contract fixtures
         run: PYTHONPATH=apps/api uv run --package dc-digital-twin python scripts/m0/generate_fixtures.py --check
+
+      - name: Verify controlled simulator profile reference
+        run: PYTHONPATH=apps/api uv run --package dc-digital-twin python scripts/m1b/profile_reference.py --check
 
       - name: Compile Python modules
         run: uv run --package dc-digital-twin python -m compileall apps/api/app
@@ -73,6 +76,9 @@ jobs:
       - run: go vet ./...
       - run: go test -race ./...
       - run: go build -o /tmp/ingester ./cmd/ingester
+      - run: go build -o /tmp/simulator ./cmd/simulator
+      - name: Compare separate simulator runs and replay
+        run: python3 ../../scripts/m1b/reproducibility.py --binary /tmp/simulator --output /tmp/m1b-reproducibility.json
       - name: MQTT and ClickHouse recovery smoke
         run: python3 smoke/check.py
       - name: Paired Python and Go M0 parity
@@ -87,6 +93,7 @@ jobs:
           path: |
             /tmp/m1-paired.json
             /tmp/m1-rollback.json
+            /tmp/m1b-reproducibility.json
 
   frontend:
     name: Frontend
@@ -153,3 +160,18 @@ jobs:
         with:
           name: default-go-deployment
           path: /tmp/default-go-evidence
+
+  simulator-smoke:
+    name: Go simulator lifecycle and rollback
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Exercise deterministic simulator integration
+        run: python3 scripts/m1b/compose_smoke.py --output /tmp/m1b/compose.json
+      - name: Attach simulator evidence and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1b-simulator-evidence
+          path: /tmp/m1b

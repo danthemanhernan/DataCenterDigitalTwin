@@ -166,18 +166,36 @@ services:
         condition: service_started
 
   simulator:
-    image: mini-dc-app:latest
+    build:
+      context: ../..
+      dockerfile: apps/telemetry/Dockerfile
+    image: mini-dc-go-simulator:latest
     container_name: mini-dc-simulator
     restart: unless-stopped
-    command: python -m app.simulator
+    entrypoint: [simulator]
+    command: []
+    stop_grace_period: 30s
     environment:
       <<: *app_environment
+      SIMULATOR_RUNTIME_DIR: /recordings
+      SIMULATOR_LISTEN: 0.0.0.0:8092
+      SIM_SEED: ${SIM_SEED:-1}
+      SIM_STEP: ${SIM_STEP:-100ms}
+      SIM_SPEED: ${SIM_SPEED:-1}
       SIM_INTERVAL_SECONDS: ${SIM_INTERVAL_SECONDS:-0.1}
     volumes:
-      - simulator_runtime:/runtime
+      - simulator_runtime:/runtime:ro
+      - simulator_recordings:/recordings
     depends_on:
-      - api
-      - mqtt
+      api:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8092/state]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
   alerting:
     image: mini-dc-app:latest
@@ -275,3 +293,4 @@ volumes:
   grafana_data:
   simulator_runtime:
   postgres_data:
+  simulator_recordings:

@@ -1,0 +1,9 @@
+?   	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/cmd/bench	[no test files]
+?   	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/cmd/ingester	[no test files]
+ok  	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/cmd/simulator	1.703s
+ok  	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/clickhouse	1.673s
+?   	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/mqtt	[no test files]
+?   	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/replay	[no test files]
+ok  	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/simruntime	1.941s
+ok  	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/ingest	2.038s
+ok  	github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/simulation	2.074s

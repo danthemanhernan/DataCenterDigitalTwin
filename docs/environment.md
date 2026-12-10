@@ -11,7 +11,12 @@ Frontend-only development can also use `apps/operator-console/.env`, starting fr
 | `MQTT_HOST` | `localhost` locally, `mqtt` in Compose app containers | simulator, ingest, API env anchor | MQTT broker hostname. |
 | `MQTT_PORT` | `1883` | simulator, ingest, Compose port mapping | MQTT broker port. |
 | `MQTT_TOPIC_ROOT` | `dc/telemetry` | simulator, ingest | Root topic for telemetry publish/subscribe. |
-| `SIM_INTERVAL_SECONDS` | `0.1` | simulator | Delay between simulator publish loops; the default is 10 Hz. |
+| `SIM_INTERVAL_SECONDS` | `0.1` in code, `2.0` in env example | Python simulator rollback | Legacy wall-clock publish delay. |
+| `SIM_STEP` | `100ms` | Go simulator | Fixed process-time step. |
+| `SIM_SEED` | `1` | Go simulator | Versioned SplitMix64 seed. |
+| `SIM_SPEED` | `1` | Go simulator | Wall pacing multiplier; keep 1 for legacy wall-clock alarm queries. |
+| `SIMULATOR_RUNTIME_DIR` | `/recordings` in Compose | Go/Python simulators | Shared producer lock; Go recordings live under runs/run_id. |
+| `SIMULATOR_LISTEN` | `127.0.0.1:8092` CLI, `0.0.0.0:8092` internal Compose | Go simulator | Run-control HTTP; no Compose host port published. |
 | `SIMULATOR_CONTROL_PATH` | `/runtime/simulator-control.json` in Compose | API, simulator | Shared scenario-control file path. |
 
 ## Ingest

@@ -1,0 +1,5352 @@
+[
+  {
+    "scenario": "normal",
+    "tick": 0,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 44.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "tick": 25,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 44.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:25Z"
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "tick": 55,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 44.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:55Z"
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "tick": 80,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 44.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:20Z"
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "tick": 99,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 44.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:39Z"
+      }
+    ]
+  },
+  {
+    "scenario": "power_outage",
+    "tick": 0,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 66.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 55.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 50.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "scenario": "power_outage",
+    "tick": 25,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 28.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 7.4,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 28.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 6.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 23.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 33.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 46.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 23.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 32.9,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 43.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 85.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 96.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 82.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 96.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 77.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 75.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:25Z"
+      }
+    ]
+  },
+  {
+    "scenario": "power_outage",
+    "tick": 55,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 39.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.2,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 37.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.7,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 29.9,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 42.3,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 81.7,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 29.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 41.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 79.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 91.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 85.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 88.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 87.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 84.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 81.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:55Z"
+      }
+    ]
+  },
+  {
+    "scenario": "power_outage",
+    "tick": 80,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 37.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.6,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 35.7,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.2,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 27.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 40.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 93.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 27.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 39.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 91.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 79.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 74.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 76.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 76.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 73.9,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 71.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:20Z"
+      }
+    ]
+  },
+  {
+    "scenario": "power_outage",
+    "tick": 99,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 31.9,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 31.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.6,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 36.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 88.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 24.3,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 35.7,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 86.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 70.4,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 68.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 67.4,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 70.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 67.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 65.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:39Z"
+      }
+    ]
+  },
+  {
+    "scenario": "cooling_degradation",
+    "tick": 0,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.2,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.9,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 67.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 55.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 51.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 48.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "scenario": "cooling_degradation",
+    "tick": 25,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 28.9,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.4,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 27.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 33.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 81.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 19.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 30.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 57.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 53.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 50.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:25Z"
+      }
+    ]
+  },
+  {
+    "scenario": "cooling_degradation",
+    "tick": 55,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 33.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.5,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 31.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 25.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 37.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 93.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 20.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 32.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 85.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 63.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.5,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 56.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 53.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:55Z"
+      }
+    ]
+  },
+  {
+    "scenario": "cooling_degradation",
+    "tick": 80,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 35.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.3,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 33.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 28.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 40.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 22.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 34.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 92.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 65.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 62.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 55.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:20Z"
+      }
+    ]
+  },
+  {
+    "scenario": "cooling_degradation",
+    "tick": 99,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 34.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 32.7,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 27.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 39.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 95.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 33.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 89.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 61.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 57.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 54.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:39Z"
+      }
+    ]
+  },
+  {
+    "scenario": "load_transfer",
+    "tick": 0,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.2,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 66.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 57.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 51.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 48.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "scenario": "load_transfer",
+    "tick": 25,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 26.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.6,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 19.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 30.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 67.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 65.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 75.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 42.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 99.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 67.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 39.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:25Z"
+      }
+    ]
+  },
+  {
+    "scenario": "load_transfer",
+    "tick": 55,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 26.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 26.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.3,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 19.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 30.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 69.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.9,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 67.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 85.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 30.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.9,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 80.4,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 32.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:55Z"
+      }
+    ]
+  },
+  {
+    "scenario": "load_transfer",
+    "tick": 80,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 27.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.6,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 26.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 19.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 30.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 70.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 19.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 30.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 68.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 81.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 97.7,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 34.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 77.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 36.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:20Z"
+      }
+    ]
+  },
+  {
+    "scenario": "load_transfer",
+    "tick": 99,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 26.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.4,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 26.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 19.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 30.3,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 69.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 67.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 79.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 97.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 35.9,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 75.1,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 37.9,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 112.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 74.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1010.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 395.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 130.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:39Z"
+      }
+    ]
+  },
+  {
+    "scenario": "demand_response",
+    "tick": 0,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 26.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 26.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.5,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 30.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 30.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 64.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 61.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 55.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 125.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.2,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 84.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1160.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 0.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 16.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.9,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 450.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:00Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 146.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "scenario": "demand_response",
+    "tick": 25,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 27.0,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 4.1,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 26.3,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 3.9,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 30.9,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 30.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 50.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 45.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 43.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 752.1,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 7.3,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 52.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 760.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 38.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 16.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 23.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 442.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:25Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 620.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:25Z"
+      }
+    ]
+  },
+  {
+    "scenario": "demand_response",
+    "tick": 55,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 3.8,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 3.6,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 28.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 28.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 49.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 47.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 42.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 40.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 780.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 7.1,
+        "unit": "MW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 48.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 710.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 42.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 21.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 341.7,
+        "unit": "kW",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.3,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:00:55Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 580.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:00:55Z"
+      }
+    ]
+  },
+  {
+    "scenario": "demand_response",
+    "tick": 80,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 4.9,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 24.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 4.6,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 28.5,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 28.2,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 57.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 55.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 51.2,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 49.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 363.0,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 9.1,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 65.6,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 914.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 20.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.3,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 21.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 344.0,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.3,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:20Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 295.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:20Z"
+      }
+    ]
+  },
+  {
+    "scenario": "demand_response",
+    "tick": 99,
+    "points": [
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_temp_c",
+        "value": 25.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-a01",
+        "metric": "rack_kw",
+        "value": 5.5,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_temp_c",
+        "value": 25.4,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "rack",
+        "asset_id": "rack-b02",
+        "metric": "rack_kw",
+        "value": 5.2,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_return_temp_c",
+        "value": 29.7,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-1",
+        "metric": "hvac_fan_speed_pct",
+        "value": 60.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_supply_temp_c",
+        "value": 18.6,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_return_temp_c",
+        "value": 29.1,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "hvac",
+        "asset_id": "hvac-2",
+        "metric": "hvac_fan_speed_pct",
+        "value": 58.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_load_pct",
+        "value": 61.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-1",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_load_pct",
+        "value": 58.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "ups-2",
+        "metric": "ups_battery_pct",
+        "value": 98.0,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-1",
+        "metric": "pdu_branch_load_pct",
+        "value": 55.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "power",
+        "asset_id": "pdu-2",
+        "metric": "pdu_branch_load_pct",
+        "value": 52.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_price_usd_mwh",
+        "value": 146.4,
+        "unit": "USD/MWh",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "utility",
+        "asset_id": "utility-grid",
+        "metric": "utility_capacity_mw",
+        "value": 10.0,
+        "unit": "MW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_load_pct",
+        "value": 79.3,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "gpu_power_kw",
+        "value": 1081.2,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "compute",
+        "asset_id": "gpu-cluster-a",
+        "metric": "shed_load_pct",
+        "value": 4.8,
+        "unit": "%",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_supply_temp_c",
+        "value": 15.8,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "chilled_water_return_temp_c",
+        "value": 22.3,
+        "unit": "C",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "cooling",
+        "asset_id": "chilled-water-loop",
+        "metric": "cooling_power_kw",
+        "value": 416.2,
+        "unit": "kW",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "pue",
+        "value": 1.4,
+        "unit": "ratio",
+        "ts": "2026-01-01T00:01:39Z"
+      },
+      {
+        "asset_type": "kpi",
+        "asset_id": "facility",
+        "metric": "power_cost_usd_hr",
+        "value": 162.0,
+        "unit": "USD/hr",
+        "ts": "2026-01-01T00:01:39Z"
+      }
+    ]
+  }
+]

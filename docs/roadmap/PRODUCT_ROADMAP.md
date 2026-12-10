@@ -22,6 +22,7 @@ A browser-based training and commissioning sandbox for data-center controls engi
 |---|---|---|
 | 0. Freeze contracts | Record small MQTT fixtures from the Python path. Document topic, timestamps, units, quality, topology IDs, normalized columns, scenario inputs, and existing API responses. Capture the cooling scenario and alarm reference traces; add Compose smoke coverage. | Fixtures reproduce current wire and storage behavior, with differences marked as intentional. The demo has a written test script. |
 | 1. Go ingest, then Go simulator | One Go module with separate `simulator` and `ingester` binaries. Port ingest against the current packet contract first. Shadow-write to a separate table; compare normalized points and lag. Then port generation with injected clock/RNG; keep the control file as an adapter during cutover. Switch one worker at a time and retain a Python rollback profile. | Old and new produce equivalent normalized output for controlled fixtures. Idle flush, bounded backpressure, graceful shutdown, broker reconnect and database outage/recovery are tested. A seeded simulator run reproduces its process trace. |
+| 1C. OpenTelemetry across the stack | Implement [M1C observability](M1C_OBSERVABILITY.md): backend/infrastructure metrics, browser/API/dependency traces, appropriate application/container logs, shared resources/context, Collector pipeline, dashboards and failure/overhead tests. Start after M1B and extend with later services. | Inventory coverage is evidenced; a browser/API/dependency trace links to logs; metrics/logs cover every service/container; export failures are bounded/visible. Revalidate before hosted-demo/release. |
 | 2. Alarm engine and journal | Evaluate normalized tag updates, not periodic history reconstruction. Persist explicit transitions in Postgres and expose rebuildable live and journal views behind FastAPI. Run the new engine in shadow mode before switching the console. Keep existing windowed SQL detectors as a separate class of alarm input, not a second source of truth for tag-state transitions. | Reference trace suite passes on the pinned Ignition version for the supported feature matrix; no duplicate activation on ack, retries or restarts. Legacy history is preserved separately, not retroactively presented as exact lifecycle history. |
 | 3. One operator workspace | Keep React/Vite; move new modules to TypeScript. Bring the Control Lab workflow and the deployed console together around named runs, shared topology and a common time cursor. Keep Grafana for engineering diagnostics; make operator workflows usable without it. | A first-time operator can start cooling degradation, identify the affected equipment, prove the cause with a trend, acknowledge/recover, and replay the event without a tutorial or Grafana tab. Automate the walk-through in browser CI. |
 | 4. Make it a product | Add reusable facility/asset templates, coupled cooling and A/B power behavior, scenario authoring, run comparison and export, demand response and guided exercises. Package versioned images and migrations; harden sign-in, role-based operator actions, audit trails, backups, and service telemetry before exposing a hosted demo. | Another engineer can install a versioned release, complete the demo, restart it without losing run/journal history, and compare two saved runs. Model assumptions and fidelity limits are visible. |
@@ -33,6 +34,19 @@ A browser-based training and commissioning sandbox for data-center controls engi
 - **ClickHouse for sampled values; PostgreSQL for operational facts.** Link them with run/correlation IDs and telemetry windows. Use separate IDs for alarm definition, occurrence and individual transition. Serialize competing actions per source or occurrence and journal them idempotently. Define the late/duplicate sample policy; do not let late data silently rewrite live history. Use one active producer per simulated run.
 - **Add JetStream only when durable fan-out or independent replay earns it.** If added, publish committed domain events through a transactional outbox and design for redelivery. Don't bundle broker migration or Kubernetes into the first demo.
 - **Make simulation time explicit.** Fixed model steps; pause, step, accelerate, save and replay. Define which clocks drive delay timers versus human audit timestamps. Process-time delay timers should not drift with UI polling or continue ticking during a paused run. Use reproducible seeds and version model inputs; keep a recorded run independent of a fresh rerun.
+
+## Observability requirement across milestones
+
+[OpenTelemetry M1C](M1C_OBSERVABILITY.md) is an explicit cross-cutting milestone,
+not just the later generic service-health task. All services/containers need
+appropriate metrics and logs; owned backend workers need runtime/work signals,
+and frontend/API interactions need connected traces into dependencies. Use SDKs
+for owned code and native receivers/exporters for infrastructure, including the
+observability stack itself. Preserve trace/log correlation, trusted-origin
+propagation, redaction, bounded export failures and measured overhead. Carry this
+coverage forward as M2/M3 services and flows are added; M4 revalidates it before
+release. Existing Prometheus counters and structured Go logs are useful baseline
+signals, not evidence that this milestone is implemented.
 
 ## Ignition parity: what to implement and prove
 

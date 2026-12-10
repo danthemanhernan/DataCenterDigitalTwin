@@ -1,3 +1,5 @@
+See [deterministic Go simulator and run controls](SIMULATOR.md) for M1B.
+
 # Go telemetry workers
 
 The first implementation is `cmd/ingester`: source adapter → decoder → batching → sink adapter.
@@ -6,9 +8,9 @@ See [best-effort scope and M1B identity decision](../../docs/adr/0002-best-effor
 [the M1 checklist audit](../../docs/roadmap/M1_STATUS.md).
 See [operations, delivery policy, metrics and rollback](OPERATIONS.md) for the
 remaining-gate implementation and its supported guarantees.
-Go is the default deployment ingester. The simulator, API, alarm worker and
-maintenance model remain Python; the Python ingester is an explicit rollback.
-A future `cmd/simulator` will share this Go module.
+Go is the default deployment ingester and simulator. API, alarm worker and
+maintenance model remain Python. Both Go workers have explicit Python rollback
+overrides; `cmd/simulator` shares this module.
 
 From this directory:
 
@@ -109,5 +111,6 @@ default and its default path is integration-tested; see OPERATIONS.md for exact 
 packets; compare controlled fixture publishes before interpreting live counts.
 The M0 cooling/API contract freeze is merged in PR #10. Go regression tests
 also compare all 78 M0 golden cooling samples. The Ignition reference matrix
-remains a stub; actual reference traces are still open. Do not switch the simulator or default collector
-until these migration gates have evidence.
+remains a stub; actual reference traces are still open. Collector and simulator
+migration gates have separate evidence in the M1/M1B reports; this does not
+claim the later Ignition alarm-lifecycle gate is complete.

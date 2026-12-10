@@ -1,0 +1,15 @@
+# Replace the single simulator service; never start a second producer alongside it.
+services:
+  simulator:
+    image: mini-dc-app:latest
+    build:
+      context: ../../apps/api
+      dockerfile: Dockerfile
+    user: "0:0"
+    entrypoint: [python, -m, app.simulator_locked]
+    command: []
+    volumes:
+      - simulator_runtime:/runtime
+      - simulator_recordings:/recordings
+    healthcheck:
+      disable: true

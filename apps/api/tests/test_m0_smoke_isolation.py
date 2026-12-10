@@ -43,10 +43,12 @@ def test_go_and_python_build_images_remain_distinct():
         "services": {
             "api": {"image": "mini-dc-app:latest"},
             "ingest": {"image": "mini-dc-go-ingest:latest"},
+            "simulator": {"image": "mini-dc-go-simulator:latest"},
             "frontend": {"image": "mini-dc-frontend:latest"},
         }
     }
     isolated = module.isolate_config(config, "dc-m0-test")
     assert isolated["services"]["api"]["image"] == "dc-m0-test-app"
     assert isolated["services"]["ingest"]["image"] == "dc-m0-test-go"
+    assert isolated["services"]["simulator"]["image"] == "dc-m0-test-go-simulator"
     assert isolated["services"]["frontend"]["image"] == "dc-m0-test-frontend"

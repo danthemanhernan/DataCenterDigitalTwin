@@ -5,11 +5,10 @@ benchmarks and decision record on top of merged [M0 PR #10](https://github.com/d
 (base main `2b291d8`). The user explicitly approved Go as the default deployment
 collector after the completed validation/ADR. The base Compose file now selects
 Go; Python is an explicit rollback. The optional Go shadow remains available.
-There is no Go simulator implementation yet.
+The separate [M1B implementation](M1B_STATUS.md) now adds the deterministic Go simulator on top of merged PR #11.
 
-Checklist reconciliation: **33/34 M1A deliverables complete; 1/31 M1B complete**.
-Unfinished items stay unchecked. M0 has 30/30 items complete, for **64/239** completed
-deliverables in the full roadmap. Completion of individual items is not acceptance
+Checklist reconciliation: **33/34 M1A deliverables complete; M1B evidence tracked separately**.
+Unfinished items stay unchecked. M0 has 30/30 items complete, with the latest full-roadmap count in the Notion checklist and [M1C plan](M1C_OBSERVABILITY.md). Completion of individual items is not acceptance
 of every original gate. [ADR 0002](../adr/0002-best-effort-mvp-telemetry.md) records
 accepted best-effort scope and the M1B identity design. Stronger idempotent storage
 is an approved deferral, not a blocker for starting M1B.
@@ -19,7 +18,7 @@ running local containers are not implicitly restarted by a source-config change.
 
 | M1A item | Status | Implementation / remaining evidence |
 |---|---|---|
-| 01 module/binary layout | Done | cmd/ingester exists; cmd/simulator is explicitly reserved in module docs; simulator implementation remains M1B |
+| 01 module/binary layout | Done | cmd/ingester and cmd/simulator are separate binaries; simulator evidence is tracked in M1B_STATUS.md |
 | 02 domain/adapters | Done | Source, Decoder, Sink ports; broker/HTTP code in internal/adapters; ADAPTERS.md |
 | 03 module/dependencies | Done | go.mod and go.sum pin the MQTT client and dependencies |
 | 04 configuration loader/validation | Done | Shared JSON loader; positive integer/float settings, async bool and protocol validation in composition root |
@@ -98,3 +97,5 @@ paired/rollback evidence and explains the selected QoS 0 limitations. The origin
 36-trial benchmark remains historical; the new worker includes instrumentation
 and capped backoff. CI runs race tests, recovery, paired parity and the actual
 rollback override test. Go is now the deployment default; the legacy wire/schema contract is preserved.
+
+M1B implementation and acceptance evidence are now in [M1B_STATUS.md](M1B_STATUS.md); this file retains the original collector test history.

@@ -193,3 +193,6 @@ cython_debug/
 # Standalone Control Lab local build artifacts
 apps/control-lab/node_modules/
 apps/control-lab/dist/
+
+# Local Go simulator recordings
+apps/telemetry/runtime/

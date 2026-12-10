@@ -1,0 +1,29 @@
+{
+  "project": "dc-m1b-22ae6a3c",
+  "status": "PASS",
+  "scope": "fresh resources only; base Go simulator/collector, same-service Python simulator rollback",
+  "workflow": {
+    "status": "PASS",
+    "run_id": "003ce8a8-fd95-4c92-8bf2-28249c7907d9",
+    "rows": 4342,
+    "asset_classes": 7,
+    "shadow_rows": 4368,
+    "events": [
+      "EquipmentRecovered",
+      "EquipmentStateChanged",
+      "ScenarioCompleted",
+      "ScenarioStarted"
+    ],
+    "pause_step_speed_fault_restore": true
+  },
+  "competing_go_rejected": true,
+  "competing_python_rejected": true,
+  "replayed_frames": 176,
+  "python_rollback": {
+    "rows_before": 4602,
+    "rows_after": 4628
+  },
+  "one_simulator_service": true,
+  "return_to_go_new_run": "2f6aeebe-1b10-4972-bd62-bc5ddcab4e0b",
+  "recording_survived_rollback": true
+}

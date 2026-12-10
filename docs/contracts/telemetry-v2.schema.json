@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Planned additive telemetry envelope v2 (identity agreed; not deployed)",
+  "title": "Additive telemetry envelope v2 (Go simulator emits; legacy collector storage unchanged)",
   "type": "object",
   "additionalProperties": true,
   "required": [

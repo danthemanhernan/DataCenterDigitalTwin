@@ -119,11 +119,24 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Check facility geometry and cooling exercise
-        run: node --test test/*.test.js
+      - name: Check run contracts and frontend behavior
+        run: npm run typecheck && npm test
 
       - name: Build frontend
         run: npm run build
+
+      - name: Install browser for operator journey
+        run: npx playwright install --with-deps chromium
+
+      - name: Test offline reference journey and mobile controls
+        run: npm run test:browser
+
+      - name: Attach browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m3-browser-diagnostics
+          path: apps/operator-console/test-results
 
   deployment-config:
     name: Deployment Config

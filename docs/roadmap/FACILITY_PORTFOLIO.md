@@ -90,10 +90,11 @@ time is modeled.
 To regenerate or verify the trace, build the Go simulator then run
 `python scripts/m3/build_cooling_exercise.py --binary /path/to/simulator --check`.
 Omit `--check` to regenerate. The script compares the original recorded
-frames to the validated Go CLI replay and projects the 16 placed-asset
-signals into the compact browser fixture. It removes per-execution IDs from
-the display data; the same input/trace content has a stable fingerprint.
-No browser run library or run-aware live storage is implemented.
+frames to the validated Go CLI replay and projects all 26 signals into compact
+fault and no-fault browser fixtures. It removes per-execution IDs from the
+display data; the same trace content has a stable fingerprint.
+The [M3 operator workspace](M3_OPERATOR_WORKSPACE.md) adds aligned run
+comparison and a shared playhead. It does not provide run-aware live storage.
 
 ### First operator validation
 

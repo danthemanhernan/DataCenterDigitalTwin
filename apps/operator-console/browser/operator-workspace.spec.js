@@ -1,0 +1,71 @@
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({page}) => {
+  await page.route("http://localhost:8000/**", route => route.abort());
+});
+
+test("guided diagnosis through recovery and shared replay stays read-only with API offline", async ({page}) => {
+  const writes = [];
+  const crashes = [];
+  page.on("request", r => { if (!["GET", "HEAD", "OPTIONS"].includes(r.method())) writes.push(r.url()); });
+  page.on("pageerror", err => crashes.push(err.message));
+  await page.goto("/");
+  await expect(page.getByText("API disconnected", {exact:true}).first()).toBeVisible();
+  await page.getByRole("button", {name:"Start cooling exercise"}).click();
+  await expect(page.getByText("Recorded simulation", {exact:true})).toBeVisible();
+  await page.getByRole("button", {name:"Confirm selected rack"}).click();
+  await expect(page.getByText("That selection is not the hottest rack.", {exact:false})).toBeVisible();
+  const facilityAsset = page.getByLabel("Select equipment");
+  await facilityAsset.selectOption("rack-a01");
+  await page.getByRole("button", {name:"3D walkthrough"}).click();
+  await expect(facilityAsset).toHaveValue("rack-a01");
+  await page.getByRole("button", {name:"Confirm selected rack"}).click();
+  await facilityAsset.selectOption("hvac-1");
+  await page.getByRole("button", {name:"Confirm selected HVAC unit"}).click();
+  await page.getByRole("button", {name:"Show recorded restoration"}).click();
+  await expect(page.getByText("Recovery check passed.", {exact:false})).toBeVisible();
+  await page.getByRole("button", {name:"Replay this run"}).click();
+  await expect(page.getByRole("heading", {name:"Cooling degradation", exact:true})).toBeVisible();
+  const slider = page.getByRole("slider", {name:"Recorded time"});
+  await page.getByRole("button", {name:/Rack warning threshold crossed/}).click();
+  await expect(slider).not.toHaveValue("0");
+  const warnTick = await slider.inputValue();
+  await page.getByText("Inspect captured samples at", {exact:false}).click();
+  const samples = page.getByRole("region", {name:"Captured samples"});
+  const rack = samples.getByRole("row").filter({hasText:"rack-a01"}).filter({hasText:"rack_temp_c"});
+  await expect(rack).toHaveCount(1);
+  const faultValue = await rack.getByRole("cell").first().innerText();
+  const baseValue = await rack.getByRole("cell").last().innerText();
+  expect(parseFloat(faultValue)).toBeGreaterThan(parseFloat(baseValue));
+  await page.getByRole("button", {name:"Inspect in Facility Twin ↗"}).click();
+  await expect(facilityAsset).toHaveValue("rack-a01");
+  await expect(page.getByRole("slider")).toHaveValue(warnTick);
+  await page.getByRole("button", {name:"Run Lab", exact:true}).click();
+  await expect(slider).toHaveValue(warnTick);
+  await page.getByRole("button", {name:/Recovery criterion met/}).click();
+  await expect(slider).toHaveValue("41");
+  await page.getByRole("button", {name:"Live Console", exact:true}).click();
+  await expect(page.getByText("API disconnected", {exact:true})).toBeVisible();
+  await expect(page.getByRole("slider", {name:"Recorded time"})).toHaveCount(0);
+  expect(writes).toEqual([]);
+  expect(crashes).toEqual([]);
+});
+
+test("mobile keyboard scrubbing, accelerated playback and baseline toggle", async ({page}) => {
+  await page.setViewportSize({width:390, height:844});
+  await page.goto("/");
+  await page.getByRole("button", {name:"Run Lab", exact:true}).click();
+  await expect(page.getByLabel("Compare baseline")).toBeChecked();
+  await page.getByLabel("Compare baseline").uncheck();
+  await expect(page.getByText("Baseline at same tick")).toHaveCount(0);
+  const slider = page.getByRole("slider", {name:"Recorded time"});
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(slider).toHaveValue("1");
+  await page.getByRole("combobox", {name:"Speed"}).selectOption("4");
+  await page.getByRole("button", {name:"Play", exact:true}).click();
+  await expect(slider).not.toHaveValue("1");
+  await page.getByRole("button", {name:"Pause", exact:true}).click();
+  await expect(page.getByRole("button", {name:"Play", exact:true})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

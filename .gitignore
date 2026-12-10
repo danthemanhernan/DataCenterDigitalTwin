@@ -196,3 +196,7 @@ apps/control-lab/dist/
 
 # Local Go simulator recordings
 apps/telemetry/runtime/
+
+# Playwright output
+apps/operator-console/test-results/
+apps/operator-console/playwright-report/

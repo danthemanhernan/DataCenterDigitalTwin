@@ -1,6 +1,8 @@
 import React, { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
 
 import FacilityView from "./FacilityView.jsx";
+import { useCoolingExercise } from "./CoolingExercise.jsx";
+import RunLab, { WorkspaceHeader } from "./RunLab.jsx";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 const GRAFANA_BASE = (import.meta.env.VITE_GRAFANA_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
@@ -1275,6 +1277,18 @@ export default function App() {
   const [events, setEvents] = useState([]);
   const [scenarioState, setScenarioState] = useState({ active: false, scenario: null });
   const [activeView, setActiveView] = useState("facility");
+  const [selectedAsset, selectAsset] = useState("rack-a01");
+  const [reviewSignal, setReviewSignal] = useState(null);
+  const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
+  const exercise = useCoolingExercise(selectedAsset, selectAsset, activeView === "facility" || activeView === "lab");
+  const go = (view) => {
+    if (view !== activeView) exercise.pause();
+    setActiveView(view);
+  };
+  const openReview = () => {
+    if (exercise.phase !== "replay") exercise.replay();
+    go("lab");
+  };
   const [apiOnline, setApiOnline] = useState(null);
   const [autoClearRectified, setAutoClearRectified] = useState(true);
   const [scenarioDurationSeconds, setScenarioDurationSeconds] = useState("60");
@@ -1317,7 +1331,7 @@ export default function App() {
   useEffect(() => {
     refreshDashboard()
       .then(() => {
-        setBanner({ tone: "success", text: "Live console connected to API and Grafana." });
+        setBanner({ tone: "success", text: "Live console connected to simulator API." });
       })
       .catch((error) => {
         setLoading(false);
@@ -1410,10 +1424,6 @@ export default function App() {
     if (!latest || new Date(row.ts) > new Date(latest)) return row.ts;
     return latest;
   }, null);
-  const systemTopology = useMemo(
-    () => buildSystemTopology(alertIncidents, telemetryRows),
-    [alertIncidents, telemetryRows]
-  );
   const totalAssets = assetInventory.reduce((total, asset) => total + Number(asset.asset_count || 0), 0);
 
   async function triggerScenario(scenario) {
@@ -1553,78 +1563,16 @@ export default function App() {
       <div className="ambient ambient-left" />
       <div className="ambient ambient-right" />
 
-      <header className="hero">
-        <div>
-          <p className="eyebrow">DC Twin Operator Console</p>
-          <h1>{activeView === "facility" ? "Data Center Digital Twin" : "Operator-first incident view."}</h1>
-          <p className="hero-copy">
-            {activeView === "facility"
-              ? "Explore an illustrative training facility backed by simulated equipment telemetry."
-              : "Live telemetry, scenario controls, event timelines, and a deduplicated alarm queue for deciding what needs action now."}
-          </p>
-        </div>
-        <div className="hero-status">
-          <div className={`hero-brand-panel status-${systemTopology.status}`} aria-label="System topology snapshot">
-            <div className="brand-panel-header">
-              <span>2N Digital Twin</span>
-              <strong>{systemTopology.label}</strong>
-            </div>
-            <div className="brand-lanes">
-              {systemTopology.lanes.map((lane) => (
-                <div className={`brand-lane status-${lane.status}`} key={lane.key}>
-                  {lane.nodes.map((node, index) => (
-                    <React.Fragment key={node.key}>
-                      {index > 0 ? <b className={`status-${worseTopologyStatus(lane.nodes[index - 1].status, node.status)}`} /> : null}
-                      <i className={`status-${node.status}`} title={`${node.label}: ${statusLabel(node.status)}`}>
-                        {node.label}
-                      </i>
-                    </React.Fragment>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className={`banner banner-${banner.tone}`}>{banner.text}</div>
-          <div className="scenario-chip">
-            <span>Scenario</span>
-            <strong>{scenarioState.active ? scenarioState.scenario : "Normal Operations"}</strong>
-          </div>
-        </div>
-      </header>
-
-      <nav className="view-tabs" aria-label="Console views">
-        <button
-          className={activeView === "facility" ? "active" : ""}
-          aria-pressed={activeView === "facility"}
-          onClick={() => setActiveView("facility")}
-        >
-          Facility Twin
-        </button>
-        <button
-          className={activeView === "console" ? "active" : ""}
-          onClick={() => setActiveView("console")}
-        >
-          Operator Console
-        </button>
-        <button
-          className={activeView === "overview" ? "active" : ""}
-          onClick={() => setActiveView("overview")}
-        >
-          Data Center Overview
-        </button>
-        <button
-          className={activeView === "history" ? "active" : ""}
-          onClick={() => setActiveView("history")}
-        >
-          Incident Ledger
-        </button>
-        <button
-          className={activeView === "events" ? "active" : ""}
-          onClick={() => setActiveView("events")}
-        >
-          Events
-        </button>
-      </nav>
+      <WorkspaceHeader
+        view={activeView}
+        navigate={go}
+        onReview={openReview}
+        status={apiOnline == null ? "loading" : apiOnline ? "online" : "offline"}
+        recorded={activeView === "lab" || (activeView === "facility" && exercise.recorded)}
+      />
+      {activeView !== "facility" && activeView !== "lab" && (
+        <div className={`banner banner-${banner.tone}`} role="status">{banner.text}</div>
+      )}
 
       {activeView === "facility" ? (
         <FacilityView
@@ -1632,6 +1580,20 @@ export default function App() {
           scenarioState={scenarioState}
           assets={ASSET_LAYOUT.flatMap((group) => group.assets)}
           apiOnline={apiOnline}
+          selected={selectedAsset}
+          select={selectAsset}
+          exercise={exercise}
+          onOpenReview={openReview}
+        />
+      ) : activeView === "lab" ? (
+        <RunLab
+          x={exercise}
+          selected={selectedAsset}
+          select={selectAsset}
+          index={reviewSignal}
+          setIndex={setReviewSignal}
+          onOpenAsset={(id) => { selectAsset(id); go("facility"); }}
+          onGuide={() => { exercise.start(); go("facility"); }}
         />
       ) : activeView === "overview" ? (
         <DataCenterOverview
@@ -1684,23 +1646,6 @@ export default function App() {
 
           <section className="layout-grid">
             <div className="panel-grid">
-              {EMBEDS.map((panel) => (
-                <article className="embed-card" key={panel.title}>
-                  <div className="card-header">
-                    <div>
-                      <h2>{panel.title}</h2>
-                      <p>{panel.subtitle}</p>
-                    </div>
-                    <span className="micro-pill">Grafana</span>
-                  </div>
-                  <iframe
-                    className="grafana-frame"
-                    src={panel.src}
-                    title={panel.title}
-                    loading="lazy"
-                  />
-                </article>
-              ))}
               <article className="embed-card insight-card">
                 <div className="card-header">
                   <div>
@@ -1748,6 +1693,28 @@ export default function App() {
                   ) : null}
                 </div>
               </article>
+              <details className="embed-card m3-diagnostics" onToggle={(event) => setDiagnosticsOpen(event.currentTarget.open)}>
+                <summary>Engineering diagnostics · Grafana</summary>
+                {diagnosticsOpen && <div className="panel-grid">
+              {EMBEDS.map((panel) => (
+                <article className="embed-card" key={panel.title}>
+                  <div className="card-header">
+                    <div>
+                      <h2>{panel.title}</h2>
+                      <p>{panel.subtitle}</p>
+                    </div>
+                    <span className="micro-pill">Grafana</span>
+                  </div>
+                  <iframe
+                    className="grafana-frame"
+                    src={panel.src}
+                    title={panel.title}
+                    loading="lazy"
+                  />
+                </article>
+              ))}
+                </div>}
+              </details>
             </div>
 
             <aside className="side-rail">

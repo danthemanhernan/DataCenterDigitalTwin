@@ -1,0 +1,42 @@
+name: M1C Collector smoke
+
+on:
+  pull_request:
+    paths:
+      - 'deploy/otel/**'
+      - 'deploy/compose/**'
+      - 'scripts/m1c/**'
+      - '.github/workflows/m1c-collector.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collector:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Render opt-in deployment profile and validate Collector config
+        run: |
+          docker compose --env-file deploy/compose/.env.example -f deploy/compose/docker-compose.yml \
+            -f deploy/compose/observability.override.yml --profile "*" config --format json \
+            | python3 scripts/m1c/check_coverage.py
+          image="$(docker compose --env-file deploy/compose/.env.example -f deploy/compose/docker-compose.yml \
+            -f deploy/compose/observability.override.yml --profile observability config --format json \
+            | jq -er '.services["otel-collector"].image')"
+          echo "COLLECTOR_IMAGE=$image" >> "$GITHUB_ENV"
+          docker run --rm -v "$PWD/deploy/otel/collector.yml:/etc/otelcol/collector.yml:ro" "$image" \
+            validate --config=/etc/otelcol/collector.yml
+      - name: Start only the Collector and verify OTLP metric delivery
+        run: |
+          docker run -d --name m1c-collector --memory 192m -e GOMEMLIMIT=100MiB \
+            -p 127.0.0.1:4318:4318 -p 127.0.0.1:9464:9464 \
+            -p 127.0.0.1:13133:13133 -p 127.0.0.1:8888:8888 \
+            -v "$PWD/deploy/otel/collector.yml:/etc/otelcol/collector.yml:ro" "$COLLECTOR_IMAGE" \
+            --config=/etc/otelcol/collector.yml
+          python3 scripts/m1c/smoke_collector.py
+      - name: Collector diagnostic logs
+        if: failure()
+        run: docker logs m1c-collector || true

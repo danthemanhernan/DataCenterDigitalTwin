@@ -81,7 +81,7 @@ function Summary({ recovered }) {
   );
 }
 
-export default function RunLab({ x, selected, select, index, setIndex, onOpenAsset, onGuide }) {
+export default function RunLab({ x, selected, select, index, setIndex, onOpenAsset, onGuide, onSaved }) {
   const [overlay, setOverlay] = useState(true);
   const tick = x.phase === "replay" ? x.tick : 0;
   const assetSignal = reviewSignals.findIndex(({asset}) => selected === asset);
@@ -106,6 +106,7 @@ export default function RunLab({ x, selected, select, index, setIndex, onOpenAss
         </div>
         <div className="m3-intro-actions">
           <button className="m3-primary" type="button" onClick={onGuide}>Start guided exercise</button>
+          <button type="button" onClick={onSaved}>Browse saved runs</button>
           <span>Read-only · Go simulator · Seed {fault.seed}</span>
         </div>
       </section>

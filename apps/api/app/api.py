@@ -34,6 +34,7 @@ from .logic import (
     serialize_timestamp,
     trigger_scenario,
 )
+from .simulator_archive import router as simulator_archive_router
 
 load_dotenv()
 
@@ -53,6 +54,7 @@ FRONTEND_ORIGINS = [
 
 app = FastAPI(title="Mini DC Digital Twin API", version="0.1.0")
 configure_http_tracing(app)
+app.include_router(simulator_archive_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=FRONTEND_ORIGINS,

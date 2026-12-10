@@ -3,6 +3,7 @@ import React, { startTransition, useDeferredValue, useEffect, useMemo, useState 
 import FacilityView from "./FacilityView.jsx";
 import { useCoolingExercise } from "./CoolingExercise.jsx";
 import RunLab, { WorkspaceHeader } from "./RunLab.jsx";
+import SavedRuns from "./SavedRuns.jsx";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 const GRAFANA_BASE = (import.meta.env.VITE_GRAFANA_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
@@ -1278,6 +1279,7 @@ export default function App() {
   const [scenarioState, setScenarioState] = useState({ active: false, scenario: null });
   const [activeView, setActiveView] = useState("facility");
   const [selectedAsset, selectAsset] = useState("rack-a01");
+  const [savedRuns, showSavedRuns] = useState(false);
   const [reviewSignal, setReviewSignal] = useState(null);
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const exercise = useCoolingExercise(selectedAsset, selectAsset, activeView === "facility" || activeView === "lab");
@@ -1286,6 +1288,7 @@ export default function App() {
     setActiveView(view);
   };
   const openReview = () => {
+    showSavedRuns(false);
     if (exercise.phase !== "replay") exercise.replay();
     go("lab");
   };
@@ -1585,6 +1588,8 @@ export default function App() {
           exercise={exercise}
           onOpenReview={openReview}
         />
+      ) : activeView === "lab" && savedRuns ? (
+        <SavedRuns readJson={readJson} onReference={() => showSavedRuns(false)} />
       ) : activeView === "lab" ? (
         <RunLab
           x={exercise}
@@ -1592,6 +1597,7 @@ export default function App() {
           select={selectAsset}
           index={reviewSignal}
           setIndex={setReviewSignal}
+          onSaved={() => { exercise.pause(); showSavedRuns(true); }}
           onOpenAsset={(id) => { selectAsset(id); go("facility"); }}
           onGuide={() => { exercise.start(); go("facility"); }}
         />

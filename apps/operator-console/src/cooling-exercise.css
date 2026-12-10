@@ -1,0 +1,75 @@
+.cool-exercise {
+  background: linear-gradient(120deg, #142e36, #101f2b 65%);
+  border: 1px solid #39636a;
+  border-radius: 15px;
+  padding: clamp(14px, 2.2vw, 24px);
+}
+.cool-exercise-top,
+.cool-exercise-position,
+.cool-exercise-actions,
+.cool-readings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.cool-exercise-top,
+.cool-exercise-position {
+  justify-content: space-between;
+}
+.cool-exercise h3 {
+  margin: 0.2rem 0;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+}
+.cool-exercise h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.cool-exercise p {
+  max-width: 78ch;
+  margin: 0.45em 0;
+  color: #b7cdd7;
+}
+.cool-exercise .cool-primary {
+  background: #80dccb;
+  color: #102923;
+  border-color: #80dccb;
+  font-weight: 750;
+}
+.cool-exercise .cool-primary:hover {
+  background: #b0efdf;
+}
+.cool-exercise-position {
+  margin-top: 14px;
+  padding: 9px 0;
+  border-top: 1px solid #39636a;
+  font-size: 0.86rem;
+}
+.cool-exercise-position span {
+  color: #a5bdc9;
+  font-variant-numeric: tabular-nums;
+}
+.cool-exercise-step {
+  display: grid;
+  gap: 8px;
+}
+.cool-exercise-step > button {
+  justify-self: start;
+}
+.cool-readings span {
+  background: #172d39;
+  border: 1px solid #395965;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.cool-readings strong {
+  margin-left: 0.3em;
+  color: #97e6db;
+}
+.cool-exercise input[type="range"] {
+  width: min(100%, 670px);
+  accent-color: #80dccb;
+}
+.cool-exercise .cool-feedback {
+  color: #ffcf94;
+}

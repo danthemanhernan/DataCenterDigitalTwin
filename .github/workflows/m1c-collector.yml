@@ -6,6 +6,8 @@ on:
       - 'deploy/otel/**'
       - 'deploy/compose/**'
       - 'scripts/m1c/**'
+      - 'apps/api/**'
+      - 'uv.lock'
       - '.github/workflows/m1c-collector.yml'
   workflow_dispatch:
 
@@ -14,7 +16,7 @@ permissions:
 
 jobs:
   collector:
-    timeout-minutes: 5
+    timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,6 +25,9 @@ jobs:
           docker compose --env-file deploy/compose/.env.example -f deploy/compose/docker-compose.yml \
             -f deploy/compose/observability.override.yml --profile "*" config --format json \
             | python3 scripts/m1c/check_coverage.py
+          docker compose --env-file deploy/compose/.env.example -f deploy/compose/docker-compose.yml \
+            -f deploy/compose/observability.override.yml -f deploy/compose/api-tracing.override.yml \
+            --profile observability config --quiet
           image="$(docker compose --env-file deploy/compose/.env.example -f deploy/compose/docker-compose.yml \
             -f deploy/compose/observability.override.yml --profile observability config --format json \
             | jq -er '.services["otel-collector"].image')"
@@ -37,6 +42,19 @@ jobs:
             -v "$PWD/deploy/otel/collector.yml:/etc/otelcol/collector.yml:ro" "$COLLECTOR_IMAGE" \
             --config=/etc/otelcol/collector.yml
           python3 scripts/m1c/smoke_collector.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@v8.2.0
+      - name: Test trace redaction and verify real API span delivery
+        run: |
+          uv sync --locked --package dc-digital-twin --extra tracing
+          uv run --no-sync --package dc-digital-twin pytest scripts/m1c/test_api_tracing.py
+          DC_TRACE_ENDPOINT=http://127.0.0.1:4318/v1/traces DC_TRACE_SAMPLE_RATE=1 \
+            uv run --no-sync --package dc-digital-twin uvicorn app.api:app --host 127.0.0.1 --port 18080 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          python3 scripts/m1c/smoke_api_collector.py
       - name: Collector diagnostic logs
         if: failure()
         run: docker logs m1c-collector || true

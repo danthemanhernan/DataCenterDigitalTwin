@@ -1,0 +1,15 @@
+# Use with observability.override.yml and --profile observability.
+services:
+  api:
+    build:
+      args:
+        API_PIP_EXTRAS: "[tracing]"
+    # Keep the tracing build from replacing the default/rollback image tag.
+    image: mini-dc-api-tracing:local
+    environment:
+      DC_TRACE_ENDPOINT: http://otel-collector:4318/v1/traces
+      DC_TRACE_SAMPLE_RATE: "${DC_TRACE_SAMPLE_RATE:-0.05}"
+  alerting:
+    # Like base Compose, reuse the API image to avoid pulling an unbuilt local tag.
+    # No DC_TRACE_* environment variables are set on this process.
+    image: mini-dc-api-tracing:local

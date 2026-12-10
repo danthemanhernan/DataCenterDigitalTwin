@@ -20,6 +20,7 @@ processors:
     send_batch_max_size: 512
 
 exporters:
+  nop: {}
   prometheus:
     endpoint: 0.0.0.0:9464
     metric_expiration: 5m
@@ -39,3 +40,8 @@ service:
       receivers: [otlp]
       processors: [memory_limiter, batch]
       exporters: [prometheus]
+    # Acceptance only: count received spans; do not write span contents.
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [nop]

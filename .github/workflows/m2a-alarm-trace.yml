@@ -1,0 +1,23 @@
+name: Alarm reference harness
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/m2a/**'
+      - 'docs/testing/m2a/**'
+      - '.github/workflows/m2a-alarm-trace.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Offline lifecycle checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+      - run: python -m unittest discover -s scripts/m2a -v

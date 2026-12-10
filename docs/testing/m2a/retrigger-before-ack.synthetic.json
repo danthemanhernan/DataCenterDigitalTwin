@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "origin": "synthetic",
+  "build": "roadmap-v1",
+  "scenario": "retrigger-before-ack",
+  "config": {
+    "source": "rack/high",
+    "mode": "high",
+    "setpoint": 38,
+    "ack_mode": "manual",
+    "active_delay_ms": 2000,
+    "clear_delay_ms": 1000,
+    "absolute_deadband": 1
+  },
+  "steps": [
+    {
+      "id": "baseline",
+      "at_ms": 0,
+      "action": {
+        "type": "sample",
+        "source": "rack/high",
+        "value": 35,
+        "quality": "good"
+      },
+      "status": [],
+      "journal": []
+    },
+    {
+      "id": "first-hot",
+      "at_ms": 1000,
+      "action": {
+        "type": "sample",
+        "source": "rack/high",
+        "value": 40,
+        "quality": "good"
+      },
+      "status": [],
+      "journal": []
+    },
+    {
+      "id": "first-active",
+      "at_ms": 3000,
+      "action": {
+        "type": "advance"
+      },
+      "status": [
+        {
+          "id": "a",
+          "state": "ActiveUnacked",
+          "source": "rack/high"
+        }
+      ],
+      "journal": [
+        {
+          "id": "a",
+          "kind": "active",
+          "source": "rack/high"
+        }
+      ]
+    },
+    {
+      "id": "cool",
+      "at_ms": 4000,
+      "action": {
+        "type": "sample",
+        "source": "rack/high",
+        "value": 35,
+        "quality": "good"
+      },
+      "status": [
+        {
+          "id": "a",
+          "state": "ActiveUnacked",
+          "source": "rack/high"
+        }
+      ],
+      "journal": [
+        {
+          "id": "a",
+          "kind": "active",
+          "source": "rack/high"
+        }
+      ]
+    },
+    {
+      "id": "first-cleared",
+      "at_ms": 5000,
+      "action": {
+        "type": "advance"
+      },
+      "status": [
+        {
+          "id": "a",
+          "state": "ClearUnacked",
+          "source": "rack/high"
+        }
+      ],
+      "journal": [
+        {
+          "id": "a",
+          "kind": "active",
+          "source": "rack/high"
+        },
+        {
+          "id": "a",
+          "kind": "clear",
+          "source": "rack/high"
+        }
+      ]
+    },
+    {
+      "id": "second-hot",
+      "at_ms": 6000,
+      "action": {
+        "type": "sample",
+        "source": "rack/high",
+        "value": 40,
+        "quality": "good"
+      },
+      "status": [
+        {
+          "id": "a",
+          "state": "ClearUnacked",
+          "source": "rack/high"
+        }
+      ],
+      "journal": [
+        {
+          "id": "a",
+          "kind": "active",
+          "source": "rack/high"
+        },
+        {
+          "id": "a",
+          "kind": "clear",
+          "source": "rack/high"
+        }
+      ]
+    },
+    {
+      "id": "second-active",
+      "at_ms": 8000,
+      "action": {
+        "type": "advance"
+      },
+      "status": [
+        {
+          "id": "a",
+          "state": "ClearUnacked",
+          "source": "rack/high"
+        },
+        {
+          "id": "b",
+          "state": "ActiveUnacked",
+          "source": "rack/high"
+        }
+      ],
+      "journal": [
+        {
+          "id": "a",
+          "kind": "active",
+          "source": "rack/high"
+        },
+        {
+          "id": "a",
+          "kind": "clear",
+          "source": "rack/high"
+        },
+        {
+          "id": "b",
+          "kind": "active",
+          "source": "rack/high"
+        }
+      ]
+    },
+    {
+      "id": "ack-only-first",
+      "at_ms": 8500,
+      "action": {
+        "type": "ack",
+        "source": "rack/high",
+        "activation": 1
+      },
+      "status": [
+        {
+          "id": "b",
+          "state": "ActiveUnacked",
+          "source": "rack/high"
+        }
+      ],
+      "journal": [
+        {
+          "id": "a",
+          "kind": "active",
+          "source": "rack/high"
+        },
+        {
+          "id": "a",
+          "kind": "clear",
+          "source": "rack/high"
+        },
+        {
+          "id": "b",
+          "kind": "active",
+          "source": "rack/high"
+        },
+        {
+          "id": "a",
+          "kind": "ack",
+          "source": "rack/high"
+        }
+      ]
+    }
+  ]
+}

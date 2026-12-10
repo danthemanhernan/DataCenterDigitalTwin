@@ -1,5 +1,7 @@
 import React, { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
 
+import FacilityView from "./FacilityView.jsx";
+
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 const GRAFANA_BASE = (import.meta.env.VITE_GRAFANA_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 
@@ -1272,7 +1274,8 @@ export default function App() {
   const [telemetryRows, setTelemetryRows] = useState([]);
   const [events, setEvents] = useState([]);
   const [scenarioState, setScenarioState] = useState({ active: false, scenario: null });
-  const [activeView, setActiveView] = useState("console");
+  const [activeView, setActiveView] = useState("facility");
+  const [apiOnline, setApiOnline] = useState(null);
   const [autoClearRectified, setAutoClearRectified] = useState(true);
   const [scenarioDurationSeconds, setScenarioDurationSeconds] = useState("60");
   const [severityFilter, setSeverityFilter] = useState("all");
@@ -1306,6 +1309,7 @@ export default function App() {
       setTelemetryRows(telemetryPayload.rows || []);
       setEvents(eventsPayload.rows || []);
       setLastUpdatedAt(new Date().toISOString());
+      setApiOnline(true);
       setLoading(false);
     });
   }
@@ -1317,11 +1321,13 @@ export default function App() {
       })
       .catch((error) => {
         setLoading(false);
+        setApiOnline(false);
         setBanner({ tone: "danger", text: error.message });
       });
 
     const timer = window.setInterval(() => {
       refreshDashboard().catch((error) => {
+        setApiOnline(false);
         setBanner({ tone: "danger", text: error.message });
       });
     }, REFRESH_INTERVAL_MS);
@@ -1550,10 +1556,11 @@ export default function App() {
       <header className="hero">
         <div>
           <p className="eyebrow">DC Twin Operator Console</p>
-          <h1>Operator-first incident view.</h1>
+          <h1>{activeView === "facility" ? "Data Center Digital Twin" : "Operator-first incident view."}</h1>
           <p className="hero-copy">
-            Live telemetry, scenario controls, event timelines, and a deduplicated alarm queue for
-            deciding what needs action now.
+            {activeView === "facility"
+              ? "Explore an illustrative training facility backed by simulated equipment telemetry."
+              : "Live telemetry, scenario controls, event timelines, and a deduplicated alarm queue for deciding what needs action now."}
           </p>
         </div>
         <div className="hero-status">
@@ -1587,6 +1594,13 @@ export default function App() {
 
       <nav className="view-tabs" aria-label="Console views">
         <button
+          className={activeView === "facility" ? "active" : ""}
+          aria-pressed={activeView === "facility"}
+          onClick={() => setActiveView("facility")}
+        >
+          Facility Twin
+        </button>
+        <button
           className={activeView === "console" ? "active" : ""}
           onClick={() => setActiveView("console")}
         >
@@ -1612,7 +1626,14 @@ export default function App() {
         </button>
       </nav>
 
-      {activeView === "overview" ? (
+      {activeView === "facility" ? (
+        <FacilityView
+          telemetryRows={telemetryRows}
+          scenarioState={scenarioState}
+          assets={ASSET_LAYOUT.flatMap((group) => group.assets)}
+          apiOnline={apiOnline}
+        />
+      ) : activeView === "overview" ? (
         <DataCenterOverview
           alerts={alertIncidents}
           telemetryRows={telemetryRows}

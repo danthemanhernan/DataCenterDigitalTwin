@@ -1,0 +1,12 @@
+# Explicit development opt-in; workloads never depend on the Collector.
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.166.0
+    profiles: [observability]
+    command: ["--config=/etc/otelcol/collector.yml"]
+    restart: unless-stopped
+    mem_limit: 192m
+    environment:
+      GOMEMLIMIT: 100MiB
+    volumes:
+      - ../otel/collector.yml:/etc/otelcol/collector.yml:ro

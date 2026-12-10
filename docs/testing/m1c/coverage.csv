@@ -1,5 +1,5 @@
 kind,name,metrics today,traces today,logs today,next source
-compose,api,HTTP counters and latency at /metrics,none,uvicorn access and app logs,FastAPI SDK and DB client instrumentation
+compose,api,HTTP counters and latency at /metrics,opt-in inbound route spans; no propagation or DB spans,uvicorn access and app logs,FastAPI SDK and DB client instrumentation
 compose,alerting,none,none,native worker output,job SDK and output collector
 compose,clickhouse,health check only,none,native server logs,ClickHouse native Prometheus or receiver and client spans
 compose,frontend,none,none,nginx access and error logs,nginx metrics/log receiver and proxy request correlation
@@ -8,7 +8,7 @@ compose,ingest,Go ingest counters at /metrics; Python rollback lacks endpoint,no
 compose,ingest-go-shadow,Go ingest endpoint not scraped by base Prometheus,none,Go JSON logs,distinct service instance and scrape target
 compose,maintenance-model,none,none,native worker output,job SDK and output collector
 compose,mqtt,no workload scrape,none,native broker logs,broker metrics bridge and library/client spans
-compose,otel-collector,opt-in self-metrics on 8888 and fixture export on 9464,none,Collector stdout,add scrape configuration and safe export backends
+compose,otel-collector,opt-in self-metrics on 8888 and fixture export on 9464,acceptance-only counted spans; no retention,Collector stdout,add scrape configuration and safe export backends
 compose,postgres,health check only,none,native database logs,PostgreSQL receiver/exporter and client-side spans
 compose,prometheus,self-metrics available but not self-scraped,none,native service logs,self-scrape and logs
 compose,simulator,Go model health only; Python rollback lacks workload metrics,none,Go/Python output,worker SDK for useful pacing/control signals

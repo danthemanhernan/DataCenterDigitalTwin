@@ -26,6 +26,7 @@ from .alerting import (
 )
 from .domain_events import emit_domain_event
 from .event_store import EVENT_STORE_ENABLED, EventEnvelope, append_event, list_recent_events
+from .http_tracing import configure_http_tracing
 from .logic import (
     SCENARIOS,
     clear_simulator_control,
@@ -51,6 +52,7 @@ FRONTEND_ORIGINS = [
 ]
 
 app = FastAPI(title="Mini DC Digital Twin API", version="0.1.0")
+configure_http_tracing(app)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=FRONTEND_ORIGINS,

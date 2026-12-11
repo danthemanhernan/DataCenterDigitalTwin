@@ -39,7 +39,18 @@ jobs:
       - name: Install Python dependencies
         run: uv sync --locked
 
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: apps/telemetry/go.mod
+          cache-dependency-path: apps/telemetry/go.sum
+
+      - name: Build Go recorder for API integration test
+        working-directory: apps/telemetry
+        run: go build -o /tmp/m3-test-simulator ./cmd/simulator
+
       - name: Run Python tests
+        env:
+          M3_TEST_SIMULATOR: /tmp/m3-test-simulator
         run: uv run --package dc-digital-twin pytest apps/api/tests
 
       - name: Check Python formatting

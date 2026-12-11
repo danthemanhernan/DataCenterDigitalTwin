@@ -138,3 +138,9 @@
 .m3-diagnostics { padding: 16px; }
 .m3-diagnostics summary { cursor: pointer; font-weight: 700; }
 .m3-diagnostics > div { margin-top: 12px; }
+.m3-archive-source { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.m3-archive-source p { color:var(--muted); margin:0; }
+.m3-archive-meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; }
+.m3-archive-meta div { display:grid; gap:4px; }
+.m3-archive-meta span, .m3-window-links span { color:var(--muted); overflow-wrap:anywhere; font-size:.82rem; }
+.m3-window-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }

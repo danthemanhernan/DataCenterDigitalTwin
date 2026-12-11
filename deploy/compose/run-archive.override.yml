@@ -1,0 +1,7 @@
+# Optional local synthetic archive. Do not expose an unauthenticated API publicly.
+services:
+  api:
+    environment:
+      SIMULATOR_RECORDINGS_ROOT: /recordings
+    volumes:
+      - simulator_recordings:/recordings:ro

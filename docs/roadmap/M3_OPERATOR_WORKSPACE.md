@@ -45,10 +45,11 @@ standalone learning surface prematurely.
   PUE and cooling power are model outputs, not metered facility readings.
 - Uses static reference captures, no browser physics or field writeback.
   Existing live screens and isolated Control Lab remain available.
-- Open M3 work: finalized run discovery and run-scoped reads from the
-  deploying stack, a backed lifecycle and durable journal (including
-  acknowledge-while-active, shelving and unshelve), verified topology and
-  fresh Compose acceptance. A first-time operator review has not been done.
+- Open M3 work: run-scoped reads from the analytics store and live scenario
+  controls in the workspace, a backed lifecycle and durable journal
+  (including acknowledge-while-active, shelving and unshelve), verified
+  topology and fresh Compose acceptance. A first-time operator review
+  has not been done.
 
 ## Verify from an isolated checkout
 
@@ -66,3 +67,26 @@ The Playwright scenarios use the real built app with simulated API
 disconnection, assert there are no outgoing mutation requests, and test
 desktop diagnosis, timeline-to-asset navigation, and phone playback. They
 are not a substitute for the live Compose acceptance gate.
+
+## Optional local saved-run archive
+
+For an isolated local stack, append the read-only archive override to the
+Compose invocation:
+
+```sh
+cd deploy/compose
+docker compose --env-file .env.example -f docker-compose.yml -f run-archive.override.yml up --build
+```
+
+Open **Run Lab → Browse saved runs**. The API lists up to 20 finalized synthetic
+Go recordings (newest end time first). To get a recording from a continuous
+session, stop only the simulator cleanly, then refresh the list. Active and
+interrupted recordings without the Go finalization marker are not listed.
+
+The browser uses read-only GET requests for run metadata and up to 300 frames
+per window; the preview stops at 3,600 frames without deleting the rest of
+the archive. This is the simulator-side recorder, not data from ClickHouse.
+The list, frame source time, units and quality come from the selected run.
+There is no alarm journal, field-device access, deletion, launch action,
+or guarantee that every recorded sample reached the analytics store.
+Do not expose this unauthenticated local archive on the public internet.

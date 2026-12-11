@@ -110,7 +110,8 @@ jobs:
 
   frontend:
     name: Frontend
-    runs-on: ubuntu-latest
+    # Keep the runner compatible with the locked Playwright Chromium build.
+    runs-on: ubuntu-24.04
 
     defaults:
       run:

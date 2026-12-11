@@ -742,10 +742,17 @@ def historical_telemetry(start_time, end_time, asset_id, asset_type, metric, lim
         """
     client = get_client()
     try:
-        rows = list(client.query(sql, parameters=params, settings={
-            "max_execution_time": 10, "max_rows_to_read": 10000000,
-            "read_overflow_mode": "throw",
-        }).named_results())
+        rows = list(
+            client.query(
+                sql,
+                parameters=params,
+                settings={
+                    "max_execution_time": 10,
+                    "max_rows_to_read": 10000000,
+                    "read_overflow_mode": "throw",
+                },
+            ).named_results()
+        )
     finally:
         client.close()
     return {"rows": rows[:limit], "truncated": len(rows) > limit}
@@ -753,7 +760,8 @@ def historical_telemetry(start_time, end_time, asset_id, asset_type, metric, lim
 
 @app.get("/telemetry/query")
 def query_telemetry(
-    start_time: datetime, end_time: datetime,
+    start_time: datetime,
+    end_time: datetime,
     asset_id: str | None = Query(None, max_length=256),
     asset_type: str | None = Query(None, max_length=128),
     metric: str | None = Query(None, max_length=256),
@@ -764,16 +772,15 @@ def query_telemetry(
 
 @app.get("/telemetry/aggregate")
 def aggregate_telemetry(
-    start_time: datetime, end_time: datetime,
+    start_time: datetime,
+    end_time: datetime,
     asset_id: str | None = Query(None, max_length=256),
     asset_type: str | None = Query(None, max_length=128),
     metric: str | None = Query(None, max_length=256),
     bucket_seconds: int = Query(300),
     limit: int = Query(500, ge=1, le=5000),
 ):
-    result = historical_telemetry(
-        start_time, end_time, asset_id, asset_type, metric, limit, bucket_seconds
-    )
+    result = historical_telemetry(start_time, end_time, asset_id, asset_type, metric, limit, bucket_seconds)
     return {"bucket_seconds": bucket_seconds, **result}
 
 

@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import "./facility-view.css";
+import CoolingExercise, { useCoolingExercise } from "./CoolingExercise.jsx";
+import { recordedTime } from "./coolingExercise.js";
 
 import {
   WORLD,
@@ -99,7 +101,13 @@ function readRows(rows, assetId, metric) {
     )
     .sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts));
 }
-function sampleState(rows, online) {
+function timeLabel(row) {
+  return row.elapsedSeconds == null
+    ? new Date(row.ts).toLocaleTimeString()
+    : recordedTime(row.elapsedSeconds);
+}
+function sampleState(rows, online, recorded) {
+  if (recorded) return rows.length ? "Recorded sample" : "No sample";
   if (online == null) return "Connecting";
   if (!online) return "Disconnected";
   if (!rows.length) return "No sample";
@@ -302,8 +310,8 @@ function Sparkline({ rows, label }) {
         />
       </svg>
       <figcaption>
-        <time>{new Date(times[0]).toLocaleTimeString()}</time>
-        <time>{new Date(times.at(-1)).toLocaleTimeString()}</time>
+        <time>{timeLabel(recent[0])}</time>
+        <time>{timeLabel(recent.at(-1))}</time>
       </figcaption>
     </figure>
   );
@@ -318,15 +326,17 @@ export default function FacilityView({
   const [mode, setMode] = useState("plan");
   const [selected, select] = useState(EQUIPMENT[0].id);
   const [camera, moveCamera] = useState(STOPS[0]);
+  const exercise = useCoolingExercise(selected, select);
+  const visibleTelemetry = exercise.rows ?? telemetryRows;
   const asset = assets.find((a) => a.id === selected);
   const metrics = useMemo(
     () =>
       (asset?.metrics ?? []).map(([key, label]) => ({
         key,
         label,
-        rows: readRows(telemetryRows, selected, key),
+        rows: readRows(visibleTelemetry, selected, key),
       })),
-    [asset, telemetryRows, selected],
+    [asset, visibleTelemetry, selected],
   );
   const selectedBox = EQUIPMENT.find((b) => b.id === selected);
   const takeStep = (amount) =>
@@ -376,16 +386,19 @@ export default function FacilityView({
         <div className="facility-flags">
           <span>SYNTHETIC GEOMETRY</span>
           <strong>
-            {apiOnline == null
-              ? "Connecting to API"
-              : !apiOnline
-                ? "API disconnected"
-                : scenarioState?.active
-                  ? scenarioState.scenario
-                  : "No active scenario reported"}
+            {exercise.recorded
+              ? "Recorded exercise · not live"
+              : apiOnline == null
+                ? "Connecting to API"
+                : !apiOnline
+                  ? "API disconnected"
+                  : scenarioState?.active
+                    ? scenarioState.scenario
+                    : "No active scenario reported"}
           </strong>
         </div>
       </header>
+      <CoolingExercise exercise={exercise} />
       <div className="facility-content">
         <div className="facility-panel">
           <div className="facility-bar">
@@ -507,7 +520,7 @@ export default function FacilityView({
           </p>
           {metrics.map(({ key, label, rows }) => {
             const current = rows[0],
-              state = sampleState(rows, apiOnline);
+              state = sampleState(rows, apiOnline, exercise.recorded);
             return (
               <article className="facility-signal" key={key}>
                 <div>
@@ -531,9 +544,7 @@ export default function FacilityView({
                   {current?.unit ?? ""}
                 </p>
                 {current && (
-                  <small title={current.ts}>
-                    {new Date(current.ts).toLocaleTimeString()}
-                  </small>
+                  <small title={current.ts}>{timeLabel(current)}</small>
                 )}
                 <Sparkline rows={rows} label={label} />
               </article>
@@ -549,10 +560,10 @@ export default function FacilityView({
         </aside>
       </div>
       <p className="facility-limits">
-        Concept layout only. Rooms, boundaries, aisle and walkway are
-        illustrative, not surveyed or simulated equipment. Telemetry is the
-        API’s recent sample window, not a run replay. A sample more than 30
-        seconds old is marked stale.
+        Concept layout only; geometry is not surveyed.{" "}
+        {exercise.recorded
+          ? "Readings come only from the selected recording. They are not live equipment readings."
+          : "Telemetry is the API’s recent sample window, not a run replay. A sample more than 30 seconds old is marked stale."}
       </p>
     </section>
   );

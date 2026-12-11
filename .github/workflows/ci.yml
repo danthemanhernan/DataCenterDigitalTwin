@@ -79,6 +79,8 @@ jobs:
       - run: go build -o /tmp/simulator ./cmd/simulator
       - name: Compare separate simulator runs and replay
         run: python3 ../../scripts/m1b/reproducibility.py --binary /tmp/simulator --output /tmp/m1b-reproducibility.json
+      - name: Verify the recorded cooling exercise fixture
+        run: python3 ../../scripts/m3/build_cooling_exercise.py --binary /tmp/simulator --check
       - name: MQTT and ClickHouse recovery smoke
         run: python3 smoke/check.py
       - name: Paired Python and Go M0 parity
@@ -117,8 +119,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Check facility geometry
-        run: node --test test/facility-geometry.test.js
+      - name: Check facility geometry and cooling exercise
+        run: node --test test/*.test.js
 
       - name: Build frontend
         run: npm run build

@@ -73,6 +73,54 @@ For local development with the existing API on port 8000: run `npm ci` and
 `node --test test/facility-geometry.test.js` there to validate the bundle and
 geometry-to-emitted-ID contract.
 
+## Guided cooling exercise
+
+**Facility Twin → Start cooling exercise** uses a 51-frame reference run
+recorded by the deterministic Go simulator. Locate the hotter rack in the
+floor plan or walkthrough, compare HVAC supply readings, advance across
+the recorded restore, verify three consecutive below-warning samples, and
+scrub or play the same run. The shared inspector shows only samples at
+or before the selected time. The button **Back to live view** restores the
+existing recent API window. The exercise never sends fault, alarm, or live
+restore requests. The supplied trace shows rack warnings, not a critical
+rack alarm. HVAC-1 can itself cross its configured thresholds. The scripted
+process returns to normal immediately after restore; no physical recovery
+time is modeled.
+
+To regenerate or verify the trace, build the Go simulator then run
+`python scripts/m3/build_cooling_exercise.py --binary /path/to/simulator --check`.
+Omit `--check` to regenerate. The script compares the original recorded
+frames to the validated Go CLI replay and projects the 16 placed-asset
+signals into the compact browser fixture. It removes per-execution IDs from
+the display data; the same input/trace content has a stable fingerprint.
+No browser run library or run-aware live storage is implemented.
+
+### First operator validation
+
+1. Give someone the exercise with no coaching. Start a 30-second timer
+   when they see the warming-readings screen. Can they find the hotter rack
+   in either view? Ask them to report its ID, temperature, and timestamp.
+2. Ask which unit they would check first and what evidence persuaded them.
+   They should be able to find warm HVAC-1 supply with high fan speed,
+   compare HVAC-2, and see rack power isn't spiking. Note any screen
+   or label that causes them to guess.
+3. Ask them to verify cooling after restore: three samples below the
+   displayed demo thresholds. Replay back to the fault and compare the
+   same recorded readings/timestamps. Exit to live during a disconnected
+   state and confirm that recorded data never masquerades as live.
+4. For a separate end-to-end operator test on an isolated local stack,
+   start the normal 60-second cooling scenario at 1×, use the live
+   dashboard, restore/reset, and compare telemetry and domain events.
+   Check fast polling, stale/disconnected behavior and separate CLI replay.
+   Do not treat the exercise as durable alarm or production parity evidence.
+
+Highest-value inputs from the owner: intended audience (controls engineers
+or a mixed hiring panel), the first two signals a real operator would check
+and the recovery criterion they would trust, and the target Ignition
+version plus a permitted isolated Gateway for reference captures. A
+sanitized, shareable sequence or equipment naming convention can improve
+realism; no employer drawings, live tags or private facility data are needed.
+
 ## What remains after the first spatial slice
 
 | Priority | Work left | Exit test |

@@ -42,12 +42,12 @@ Before implementation, record every planned repository change in this roadmap or
 
 ## AI integration and telemetry analytics track
 
-Status as of 2026-12-10: Planned; design discussed, no implementation or tests verified. Existing FastAPI recent telemetry endpoint and MQTT/Go ingestion remain unchanged.
+MCP-01 is available on main. MCP-02 adds a local read-only adapter over those history endpoints.
 
 | Work item | Status | Acceptance criteria |
 | --- | --- | --- |
-| MCP-01: bounded FastAPI raw and aggregate telemetry | In progress | Timezone-aware time windows, asset/metric filters, parameterized ClickHouse queries, allowlisted bucket sizes, row/time limits, truncation metadata; deterministic pytest fixtures and ClickHouse integration tests. Preserve existing live endpoint. |
-| MCP-02: Go Streamable HTTP MCP adapter | Planned | Separate apps/mcp-server service wrapping FastAPI; typed tools, cancellation/timeouts, schema discovery, httptest and MCP Inspector validation. |
+| MCP-01: bounded FastAPI raw and aggregate telemetry | Verified ([PR #22](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/22)) | Timezone-aware time windows, asset/metric filters, parameterized ClickHouse queries, allowlisted bucket sizes, row/time limits, truncation metadata; deterministic pytest fixtures and ClickHouse integration tests. Preserve existing live endpoint. |
+| MCP-02: Go Streamable HTTP MCP adapter | Verified locally ([implementation and tests](../../apps/mcp-server/README.md)) | Separate apps/mcp-server service wrapping FastAPI; typed tools, cancellation/timeouts, schema discovery, httptest and MCP Inspector validation. |
 | MCP-03: deployment and CI | Planned | Compose localhost-only exposure, health checks, Go race/vet/build checks, backend failure isolation; authentication and authorization before remote exposure. |
 | MCP-04: agent analytics demo | Planned | Read-only alarm and telemetry investigation; coarse-to-fine fault analysis with evidence, uncertainty and reproducible simulator fixtures. |
 | MCP-05: isolated simulation and supervisory workflows | Planned — future | Explicit simulation boundaries, audited commands and human approval before any real control; no unrestricted SQL or live writes. |
@@ -59,3 +59,5 @@ MCP-06 — Add a chat panel to the existing React operator console, with a serve
 ## Long-Term Goal
 
 Build a portfolio-grade platform demonstrating controls engineering, electrical and cooling simulation, data engineering, event-driven architecture, Kubernetes, CI/CD, observability, distributed systems, and AI-assisted data center operations.
+
+MCP-02 evidence: Go race tests, vet and build passed. A real SDK client exercised both tools over HTTP, including validation, upstream failure and cancellation. MCP Inspector discovered both schemas with zero errors and 14 portability warnings. The adapter currently runs on loopback. Compose packaging and remote authentication remain MCP-03 work.

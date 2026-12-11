@@ -234,3 +234,19 @@ jobs:
       - uses: astral-sh/setup-uv@v8.2.0
       - run: uv sync --locked
       - run: uv run --package dc-digital-twin pytest -v apps/api/tests/test_mcp_clickhouse.py
+
+  mcp-adapter:
+    name: Go MCP adapter
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mcp-server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: apps/mcp-server/go.mod
+          cache-dependency-path: apps/mcp-server/go.sum
+      - run: go test -race ./...
+      - run: go vet ./...
+      - run: go build ./...

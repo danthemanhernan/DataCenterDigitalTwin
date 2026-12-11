@@ -21,23 +21,24 @@ const markers = [
   ["Review", trace.reviewTick],
   ["Restore", trace.restoreTick],
 ];
-const wait = 220;
+const wait = trace.stepMs;
 
-export function useCoolingExercise(selected, select) {
+export function useCoolingExercise(selected, select, canPlay = true) {
   const [phase, setPhase] = useState("ready");
   const [tick, setTick] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
   const [feedback, setFeedback] = useState("");
   const recorded = phase !== "ready";
   const atEnd = tick === last;
   useEffect(() => {
-    if (phase !== "replay" || !playing || atEnd) return;
+    if (phase !== "replay" || !playing || atEnd || !canPlay) return;
     const timer = window.setInterval(
       () => setTick((t) => Math.min(last, t + 1)),
-      wait,
+      wait / speed,
     );
     return () => window.clearInterval(timer);
-  }, [phase, playing, atEnd]);
+  }, [phase, playing, atEnd, canPlay, speed]);
   const rows = useMemo(
     () => (recorded ? recordedRows(trace, tick) : null),
     [recorded, tick],
@@ -102,12 +103,15 @@ export function useCoolingExercise(selected, select) {
     rows,
     tick,
     playing: playing && !atEnd,
+    pause: () => setPlaying(false),
+    replay,
+    speed,
+    setSpeed,
     feedback,
     start,
     confirmRack,
     confirmHvac,
     restore,
-    replay,
     seek,
     toggle,
     exit,
@@ -122,7 +126,7 @@ function Value({ asset, metric, tick, unit }) {
   );
 }
 
-export default function CoolingExercise({ exercise: x }) {
+export default function CoolingExercise({ exercise: x, onOpenReview }) {
   return (
     <section className="cool-exercise" aria-label="Cooling fault exercise">
       <div className="cool-exercise-top">
@@ -265,7 +269,7 @@ export default function CoolingExercise({ exercise: x }) {
             The current model returns to normal values immediately. This does
             not validate physical recovery time.
           </p>
-          <button type="button" onClick={x.replay}>
+          <button type="button" onClick={onOpenReview}>
             Replay this run
           </button>
         </div>

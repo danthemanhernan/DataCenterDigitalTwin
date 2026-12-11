@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import "./facility-view.css";
-import CoolingExercise, { useCoolingExercise } from "./CoolingExercise.jsx";
+import CoolingExercise from "./CoolingExercise.jsx";
 import { recordedTime } from "./coolingExercise.js";
 
 import {
@@ -322,11 +322,13 @@ export default function FacilityView({
   telemetryRows = [],
   scenarioState,
   apiOnline = null,
+  selected,
+  select,
+  exercise,
+  onOpenReview,
 }) {
   const [mode, setMode] = useState("plan");
-  const [selected, select] = useState(EQUIPMENT[0].id);
   const [camera, moveCamera] = useState(STOPS[0]);
-  const exercise = useCoolingExercise(selected, select);
   const visibleTelemetry = exercise.rows ?? telemetryRows;
   const asset = assets.find((a) => a.id === selected);
   const metrics = useMemo(
@@ -398,7 +400,7 @@ export default function FacilityView({
           </strong>
         </div>
       </header>
-      <CoolingExercise exercise={exercise} />
+      <CoolingExercise exercise={exercise} onOpenReview={onOpenReview} />
       <div className="facility-content">
         <div className="facility-panel">
           <div className="facility-bar">

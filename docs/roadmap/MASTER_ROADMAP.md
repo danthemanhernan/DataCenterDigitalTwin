@@ -56,15 +56,6 @@ Status as of 2026-12-10: Planned; design discussed, no implementation or tests v
 
 MCP-06 — Add a chat panel to the existing React operator console, with a server-side AI host and MCP client connecting to the Go MCP server. Keep model credentials server-side. Stream responses and tool progress; show source asset IDs, time windows, units, truncation and evidence, with links to trends and alarms. Read-only by default; simulation actions require explicit approval and audit. Acceptance: a cooling-fault question invokes actual MCP tools and displays evidence, handles unavailable services and cancellation, and never disrupts the operator console. Depends on MCP-01 through MCP-04. Provider selection remains open.
 
-## Systems programming learning track
-
-Status: Planned; independent of the production collector migration. Suggested pacing is flexible.
-
-- C fundamentals (4–6 weeks): pointers, stack/heap, allocation, binary layouts, POSIX file descriptors, pipes, sockets, threads, mutexes and debugging. Build a small TCP telemetry collector with framed messages, partial reads, bounded buffers and sanitizer tests.
-- Rust (8–12 weeks): ownership, borrowing, lifetimes, error handling, concurrency and async networking. Reimplement the same collector with equivalent protocol and correctness tests.
-- Benchmark C, Rust and Go under identical payloads, connection counts and workloads; record throughput, p50/p95/p99 latency, CPU, memory and overload/recovery behavior. Publish reproducible commands and results. Keep experimental code isolated from production services.
-- C++ is optional for robotics/CUDA/simulation; C# is optional for .NET industrial integrations. No language migration is implied by this learning track.
-
 ## Long-Term Goal
 
 Build a portfolio-grade platform demonstrating controls engineering, electrical and cooling simulation, data engineering, event-driven architecture, Kubernetes, CI/CD, observability, distributed systems, and AI-assisted data center operations.

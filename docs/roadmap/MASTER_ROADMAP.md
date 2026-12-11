@@ -52,6 +52,10 @@ Status as of 2026-12-10: Planned; design discussed, no implementation or tests v
 | MCP-04: agent analytics demo | Planned | Read-only alarm and telemetry investigation; coarse-to-fine fault analysis with evidence, uncertainty and reproducible simulator fixtures. |
 | MCP-05: isolated simulation and supervisory workflows | Planned — future | Explicit simulation boundaries, audited commands and human approval before any real control; no unrestricted SQL or live writes. |
 
+### MCP operator-console assistant (planned)
+
+MCP-06 — Add a chat panel to the existing React operator console, with a server-side AI host and MCP client connecting to the Go MCP server. Keep model credentials server-side. Stream responses and tool progress; show source asset IDs, time windows, units, truncation and evidence, with links to trends and alarms. Read-only by default; simulation actions require explicit approval and audit. Acceptance: a cooling-fault question invokes actual MCP tools and displays evidence, handles unavailable services and cancellation, and never disrupts the operator console. Depends on MCP-01 through MCP-04. Provider selection remains open.
+
 ## Systems programming learning track
 
 Status: Planned; independent of the production collector migration. Suggested pacing is flexible.

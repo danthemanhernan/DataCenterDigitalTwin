@@ -175,3 +175,32 @@ jobs:
         with:
           name: m1b-simulator-evidence
           path: /tmp/m1b
+
+  mcp-clickhouse:
+    name: MCP ClickHouse integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      clickhouse:
+        image: clickhouse/clickhouse-server:24.8
+        env:
+          CLICKHOUSE_DB: dc_twin
+          CLICKHOUSE_USER: mcp_test
+          CLICKHOUSE_PASSWORD: fixture_only
+        ports:
+          - 8123:8123
+        options: --health-cmd "wget -q -O - http://127.0.0.1:8123/ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      MCP_CLICKHOUSE_TEST: "1"
+      CLICKHOUSE_HOST: localhost
+      CLICKHOUSE_USER: mcp_test
+      CLICKHOUSE_PASSWORD: fixture_only
+      CLICKHOUSE_DATABASE: dc_twin
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@v8.2.0
+      - run: uv sync --locked
+      - run: uv run --package dc-digital-twin pytest -v apps/api/tests/test_mcp_clickhouse.py

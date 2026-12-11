@@ -117,6 +117,9 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Check facility geometry
+        run: node --test test/facility-geometry.test.js
+
       - name: Build frontend
         run: npm run build
 

@@ -64,6 +64,9 @@ Track bindings/expressions and the rest of the alarm modes, notification pipelin
 
 ## UI layout to prototype
 
+See the [Facility Twin portfolio plan](FACILITY_PORTFOLIO.md) for the modeled
+equipment inventory, source and reuse policy, and 2D/3D release checkpoints.
+
 - **Overview:** floor/zone navigation, live A/B electrical paths and cooling flow, equipment state, current run and data freshness. Make an active acknowledged alarm distinguishable from a healthy asset.
 - **Run Lab:** pick a template, set load, seed and fault time, then run/pause/step/inject/recover. Keep the simulation control bar visible across views and distinguish simulation from live data.
 - **Alarms:** separate Live Status from Journal. Show the four states consistently, expose shelves separately, support filtered acknowledge with notes, and open an occurrence detail drawer with cause, asset, timestamps and the surrounding trend.

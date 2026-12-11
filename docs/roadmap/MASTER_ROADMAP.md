@@ -36,6 +36,31 @@ Convert the platform into a Kubernetes-native system with scalable services, ing
 ### Phase 5 — Home Lab Deployment
 Run the system on a cheap always-on K3s home lab using a mini PC, persistent storage, Grafana, MQTT, backups, and remote access.
 
+## Roadmap-first engineering workflow
+
+Before implementation, record every planned repository change in this roadmap or a linked milestone document, including scope, dependencies, acceptance criteria and status. Update status and evidence in the same PR as implementation; record blockers and next steps. Use Planned, In progress, Blocked, Implemented (unverified), and Verified statuses. Mark Verified only with test evidence and commit/PR references. Preserve completed history and reconcile the roadmap after merges.
+
+## AI integration and telemetry analytics track
+
+Status as of 2026-12-10: Planned; design discussed, no implementation or tests verified. Existing FastAPI recent telemetry endpoint and MQTT/Go ingestion remain unchanged.
+
+| Work item | Status | Acceptance criteria |
+| --- | --- | --- |
+| MCP-01: bounded FastAPI raw and aggregate telemetry | Planned — next | Timezone-aware time windows, asset/metric filters, parameterized ClickHouse queries, allowlisted bucket sizes, row/time limits, truncation metadata; deterministic pytest fixtures and ClickHouse integration tests. Preserve existing live endpoint. |
+| MCP-02: Go Streamable HTTP MCP adapter | Planned | Separate apps/mcp-server service wrapping FastAPI; typed tools, cancellation/timeouts, schema discovery, httptest and MCP Inspector validation. |
+| MCP-03: deployment and CI | Planned | Compose localhost-only exposure, health checks, Go race/vet/build checks, backend failure isolation; authentication and authorization before remote exposure. |
+| MCP-04: agent analytics demo | Planned | Read-only alarm and telemetry investigation; coarse-to-fine fault analysis with evidence, uncertainty and reproducible simulator fixtures. |
+| MCP-05: isolated simulation and supervisory workflows | Planned — future | Explicit simulation boundaries, audited commands and human approval before any real control; no unrestricted SQL or live writes. |
+
+## Systems programming learning track
+
+Status: Planned; independent of the production collector migration. Suggested pacing is flexible.
+
+- C fundamentals (4–6 weeks): pointers, stack/heap, allocation, binary layouts, POSIX file descriptors, pipes, sockets, threads, mutexes and debugging. Build a small TCP telemetry collector with framed messages, partial reads, bounded buffers and sanitizer tests.
+- Rust (8–12 weeks): ownership, borrowing, lifetimes, error handling, concurrency and async networking. Reimplement the same collector with equivalent protocol and correctness tests.
+- Benchmark C, Rust and Go under identical payloads, connection counts and workloads; record throughput, p50/p95/p99 latency, CPU, memory and overload/recovery behavior. Publish reproducible commands and results. Keep experimental code isolated from production services.
+- C++ is optional for robotics/CUDA/simulation; C# is optional for .NET industrial integrations. No language migration is implied by this learning track.
+
 ## Long-Term Goal
 
 Build a portfolio-grade platform demonstrating controls engineering, electrical and cooling simulation, data engineering, event-driven architecture, Kubernetes, CI/CD, observability, distributed systems, and AI-assisted data center operations.

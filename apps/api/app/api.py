@@ -5,8 +5,9 @@ from typing import Any
 from uuid import UUID
 
 import clickhouse_connect
+from clickhouse_connect.driver.exceptions import DatabaseError
 from dotenv import load_dotenv
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from prometheus_client import (
     CONTENT_TYPE_LATEST,
@@ -706,6 +707,99 @@ def recent_telemetry(limit: int = 50):
         parameters={"limit": limit},
     )
     return {"rows": list(result.named_results())}
+
+
+HISTORICAL_MAX_ROWS_TO_READ = 10_000_000
+
+
+def historical_telemetry(start_time, end_time, asset_id, asset_type, metric, limit, bucket=None):
+    if start_time.utcoffset() is None or end_time.utcoffset() is None:
+        raise HTTPException(400, "Timezone required")
+    start_time, end_time = start_time.astimezone(UTC), end_time.astimezone(UTC)
+    if not timedelta(0) < end_time - start_time <= timedelta(days=7):
+        raise HTTPException(400, "Time window must be positive and at most seven days")
+    if bucket is not None and bucket not in (1, 10, 60, 300, 900, 3600):
+        raise HTTPException(400, "Unsupported bucket interval")
+    # The pinned driver serializes plain datetime parameters to whole seconds.
+    conditions = ["ts >= toDateTime64(%(start)s, 6, 'UTC')", "ts < toDateTime64(%(end)s, 6, 'UTC')"]
+    params = {
+        "start": start_time.strftime("%Y-%m-%d %H:%M:%S.%f"),
+        "end": end_time.strftime("%Y-%m-%d %H:%M:%S.%f"),
+        "limit": limit + 1,
+    }
+    for column, value in (("asset_id", asset_id), ("asset_type", asset_type), ("metric", metric)):
+        if value is not None:
+            conditions.append(f"{column} = %({column})s")
+            params[column] = value
+    where = " AND ".join(conditions)
+    if bucket is None:
+        sql = f"""
+            SELECT ts, asset_type, asset_id, metric, value, unit, status
+            FROM telemetry_raw WHERE {where}
+            ORDER BY ts DESC, asset_type, asset_id, metric, unit, value, status
+            LIMIT %(limit)s
+        """
+    else:
+        params["bucket"] = bucket
+        sql = f"""
+            SELECT toStartOfInterval(ts, toIntervalSecond(%(bucket)s), 'UTC') AS bucket,
+                asset_type, asset_id, metric, unit, avg(value) AS average,
+                min(value) AS minimum, max(value) AS maximum,
+                stddevPop(value) AS stddev, count() AS samples
+            FROM telemetry_raw WHERE {where}
+            GROUP BY bucket, asset_type, asset_id, metric, unit
+            ORDER BY bucket, asset_type, asset_id, metric, unit
+            LIMIT %(limit)s
+        """
+    client = get_client()
+    try:
+        rows = list(
+            client.query(
+                sql,
+                parameters=params,
+                settings={
+                    "max_execution_time": 10,
+                    "timeout_before_checking_execution_speed": 0,
+                    "max_rows_to_read": HISTORICAL_MAX_ROWS_TO_READ,
+                    "read_overflow_mode": "throw",
+                },
+            ).named_results()
+        )
+    except DatabaseError as exc:
+        if "TOO_MANY_ROWS" in str(exc):
+            raise HTTPException(
+                422, "History scan limit exceeded. Narrow the time range or filter by asset type, asset ID, and metric."
+            ) from exc
+        raise
+    finally:
+        client.close()
+    return {"rows": rows[:limit], "truncated": len(rows) > limit}
+
+
+@app.get("/telemetry/query")
+def query_telemetry(
+    start_time: datetime,
+    end_time: datetime,
+    asset_id: str | None = Query(None, max_length=256),
+    asset_type: str | None = Query(None, max_length=128),
+    metric: str | None = Query(None, max_length=256),
+    limit: int = Query(500, ge=1, le=5000),
+):
+    return historical_telemetry(start_time, end_time, asset_id, asset_type, metric, limit)
+
+
+@app.get("/telemetry/aggregate")
+def aggregate_telemetry(
+    start_time: datetime,
+    end_time: datetime,
+    asset_id: str | None = Query(None, max_length=256),
+    asset_type: str | None = Query(None, max_length=128),
+    metric: str | None = Query(None, max_length=256),
+    bucket_seconds: int = Query(300),
+    limit: int = Query(500, ge=1, le=5000),
+):
+    result = historical_telemetry(start_time, end_time, asset_id, asset_type, metric, limit, bucket_seconds)
+    return {"bucket_seconds": bucket_seconds, **result}
 
 
 @app.get("/summary")

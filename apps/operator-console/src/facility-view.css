@@ -239,3 +239,22 @@
   font-variant-numeric: tabular-nums;
   margin-top: 4px;
 }
+
+.facility-stage-walk {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.facility-stage-walk.is-dragging { cursor: grabbing; }
+.facility-walk-help, .facility-layout-note {
+  margin: 0 0 10px;
+  color: var(--facility-text-muted);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.facility-layout-note {
+  background: #172a37;
+  border: 1px dashed #547084;
+  border-radius: 8px;
+  padding: 10px 12px;
+}

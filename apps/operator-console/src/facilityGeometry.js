@@ -22,8 +22,46 @@ export const STOPS = [
   { label: "Cooling", x: 22.9, z: 11.8, yaw: 0 },
   { label: "Power A/B", x: 22.9, z: 1.7, yaw: 0 },
 ];
-// Equipment positions and dimensions are illustrative meters, not surveyed CAD.
-export const SPARE_SLOTS = [
-  ...[4.8, 11.2, 14.4].map((z) => ({ x: 5, z })),
-  ...[5.6, 8.8, 15.2].map((z) => ({ x: 11.2, z })),
-].map((position) => ({ ...position, kind: "spare", w: 1.3, d: 2, h: 2.3 }));
+// Complete illustrative cabinet rows without inventing additional sensor points.
+export const LAYOUT_RACKS = [
+  { row: "A", x: 5, places: [2.5, 5.2, 10.7, 13.4, 16.1] },
+  { row: "B", x: 11.2, places: [2.5, 4.9, 7.3, 9.6, 15.2] },
+].flatMap(({ row, x, places }) =>
+  places.map((z, i) => ({
+    id: `layout-rack-${row.toLowerCase()}-${i + 1}`,
+    label: `Layout cabinet ${row}-${i + 1}`,
+    x, z, kind: "spare", w: 1.3, d: 2, h: 2.3,
+  })),
+);
+export const ALL_EQUIPMENT = [...EQUIPMENT, ...LAYOUT_RACKS];
+
+const clearance = 0.3;
+const bounded = (value, extent) => Math.max(1, Math.min(extent - 1, value));
+export function canWalkAt(x, z) {
+  return x === bounded(x, WORLD[0]) && z === bounded(z, WORLD[1])
+    && !ALL_EQUIPMENT.some((box) =>
+      x > box.x - clearance && x < box.x + box.w + clearance
+      && z > box.z - clearance && z < box.z + box.d + clearance);
+}
+
+export function stepCamera(camera, forward, strafe = 0) {
+  const sin = Math.sin(camera.yaw), cos = Math.cos(camera.yaw);
+  const dx = forward * sin + strafe * cos;
+  const dz = forward * cos - strafe * sin;
+  // Small axis-wise steps let the camera slide along cabinets rather than
+  // snag on a diagonal or tunnel through one on a longer motion.
+  const count = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.15));
+  let { x, z } = camera;
+  for (let i = 0; i < count; i++) {
+    const targetX = bounded(x + dx / count, WORLD[0]);
+    if (canWalkAt(targetX, z)) x = targetX;
+    const targetZ = bounded(z + dz / count, WORLD[1]);
+    if (canWalkAt(x, targetZ)) z = targetZ;
+  }
+  return { ...camera, x, z };
+}
+
+export function turnCamera(camera, amount) {
+  const yaw = camera.yaw + amount;
+  return { ...camera, yaw: Math.atan2(Math.sin(yaw), Math.cos(yaw)) };
+}

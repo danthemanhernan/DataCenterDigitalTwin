@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import "./facility-view.css";
 import CoolingExercise from "./CoolingExercise.jsx";
 import { recordedTime } from "./coolingExercise.js";
@@ -8,7 +8,10 @@ import {
   ROOMS,
   EQUIPMENT,
   STOPS,
-  SPARE_SLOTS,
+  ALL_EQUIPMENT,
+  LAYOUT_RACKS,
+  stepCamera,
+  turnCamera,
 } from "./facilityGeometry.js";
 
 const VIEW = [840, 500];
@@ -121,7 +124,7 @@ function Walkthrough({ camera, select, selected }) {
     kind: b.kind,
     key: `floor-${i}`,
   })).filter((f) => f.points);
-  const solids = [...WALLS, ...SPARE_SLOTS, ...EQUIPMENT]
+  const solids = [...WALLS, ...ALL_EQUIPMENT]
     .flatMap((b, i) => {
       const corners = [
         ...rect(b.x, b.z, b.w, b.d),
@@ -134,8 +137,17 @@ function Walkthrough({ camera, select, selected }) {
         ),
         kind: b.kind,
         id: b.id,
+        label: b.label,
         key: `face-${i}-${j}`,
         side: j,
+        grilles: (b.kind === "rack" || b.kind === "spare")
+          && (b.x < 8 ? j === 3 : j === 5)
+          ? [0.52, 0.94, 1.36, 1.78].map((y) => {
+            const faceX = b.x < 8 ? b.x + b.w : b.x;
+            const a = b.z + 0.14, d = b.z + b.d - 0.14;
+            return project([[faceX,y,a],[faceX,y,d],[faceX,y+0.07,d],[faceX,y+0.07,a]], camera);
+          }).filter(Boolean)
+          : [],
       }));
     })
     .filter((f) => f.points)
@@ -162,18 +174,20 @@ function Walkthrough({ camera, select, selected }) {
         />
       ))}
       {solids.map((f) => (
-        <polygon
-          key={f.key}
-          points={f.points}
-          fill={COLORS[f.kind]}
-          fillOpacity={f.side === 1 ? 0.98 : 0.74}
-          stroke={f.id === selected ? "#fff1b7" : "#172a35"}
-          strokeWidth={f.id === selected ? 3 : 1.2}
-          onClick={f.id ? () => select(f.id) : undefined}
-          className={f.id ? "facility-solid" : undefined}
-        >
-          {f.id && <title>{f.id}</title>}
-        </polygon>
+        <Fragment key={f.key}>
+          <polygon
+            points={f.points}
+            fill={COLORS[f.kind]}
+            fillOpacity={f.side === 1 ? 0.98 : 0.91}
+            stroke={f.id === selected ? "#fff1b7" : "#172a35"}
+            strokeWidth={f.id === selected ? 3 : 1.2}
+            onClick={f.id ? () => select(f.id) : undefined}
+            data-facility-asset={f.id}
+          >
+            {f.id && <title>{f.label ? `${f.label} · no telemetry` : f.id}</title>}
+          </polygon>
+          {f.grilles.map(({ points }, i) => <polygon key={i} points={points} fill="#132530" opacity=".65" pointerEvents="none" />)}
+        </Fragment>
       ))}
       <path
         d="M 412 230 h 16 m -8 -8 v 16"
@@ -210,30 +224,14 @@ function FloorPlan({ selected, select, camera }) {
           )}
         </g>
       ))}
-      {SPARE_SLOTS.map((b) => (
-        <rect
-          key={`${b.x}:${b.z}`}
-          x={b.x}
-          y={b.z}
-          width={b.w}
-          height={b.d}
-          rx=".11"
-          fill={COLORS.spare}
-          stroke="#9ab1bd"
-          strokeDasharray=".14 .11"
-          strokeWidth=".035"
-        >
-          <title>Spare rack slot, layout only</title>
-        </rect>
-      ))}
-      {EQUIPMENT.map((b) => {
+      {ALL_EQUIPMENT.map((b) => {
         const [cx, cz] = center(b);
         return (
           <g
             key={b.id}
             role="button"
             tabIndex={0}
-            aria-label={`Select ${b.id}`}
+            aria-label={`Select ${b.label ?? b.id}`}
             aria-pressed={selected === b.id}
             className="facility-map-asset"
             onClick={() => select(b.id)}
@@ -253,8 +251,9 @@ function FloorPlan({ selected, select, camera }) {
               fill={COLORS[b.kind]}
               stroke={selected === b.id ? "#fff1b7" : "#182c3b"}
               strokeWidth={selected === b.id ? 0.12 : 0.075}
+              strokeDasharray={b.kind === "spare" ? ".14 .11" : undefined}
             />
-            <text
+            {b.kind !== "spare" && <text
               x={cx}
               y={cz + b.d / 2 + 0.42}
               textAnchor="middle"
@@ -262,7 +261,8 @@ function FloorPlan({ selected, select, camera }) {
               fontSize=".38"
             >
               {b.id}
-            </text>
+            </text>}
+            {b.kind === "spare" && <title>{b.label} · no telemetry</title>}
           </g>
         );
       })}
@@ -329,6 +329,18 @@ export default function FacilityView({
 }) {
   const [mode, setMode] = useState("plan");
   const [camera, moveCamera] = useState(STOPS[0]);
+  const [dragging, setDragging] = useState(false);
+  const stage = useRef(null);
+  const gesture = useRef(null);
+  const ignoreClick = useRef(false);
+  useEffect(() => {
+    if (mode === "walk") stage.current?.focus({ preventScroll: true });
+    else {
+      gesture.current = null;
+      ignoreClick.current = false;
+      setDragging(false);
+    }
+  }, [mode]);
   const visibleTelemetry = exercise.rows ?? telemetryRows;
   const asset = assets.find((a) => a.id === selected);
   const metrics = useMemo(
@@ -340,40 +352,76 @@ export default function FacilityView({
       })),
     [asset, visibleTelemetry, selected],
   );
-  const selectedBox = EQUIPMENT.find((b) => b.id === selected);
-  const takeStep = (amount) =>
-    moveCamera((p) => {
-      const x = Math.min(27, Math.max(1, p.x + Math.sin(p.yaw) * amount));
-      const z = Math.min(19, Math.max(1, p.z + Math.cos(p.yaw) * amount));
-      return [...SPARE_SLOTS, ...EQUIPMENT].some(
-        (b) =>
-          x > b.x - 0.3 &&
-          x < b.x + b.w + 0.3 &&
-          z > b.z - 0.3 &&
-          z < b.z + b.d + 0.3,
-      )
-        ? p
-        : { ...p, x, z };
-    });
-  const turn = (amount) => moveCamera((p) => ({ ...p, yaw: p.yaw + amount }));
+  const selectedBox = ALL_EQUIPMENT.find((b) => b.id === selected);
+  const takeStep = (forward, strafe = 0) => moveCamera((p) => stepCamera(p, forward, strafe));
+  const turn = (amount) => moveCamera((p) => turnCamera(p, amount));
   const lookAtAsset = () => {
+    if (!selectedBox) return;
     const [x, z] = center(selectedBox);
     const stop = STOPS[x < 18 ? 1 : z > 11 ? 2 : 3];
-    moveCamera({ ...stop, yaw: Math.atan2(x - stop.x, z - stop.z) });
+    // Align with the selected rack bay, keeping the camera in the open aisle.
+    const position = x < 18 ? { ...stop, z } : stop;
+    moveCamera({ ...position, yaw: Math.atan2(x - position.x, z - position.z) });
     setMode("walk");
+    stage.current?.focus({ preventScroll: true });
   };
   const keyAction = (event) => {
-    const actions = {
-      ArrowUp: () => takeStep(0.8),
-      ArrowDown: () => takeStep(-0.8),
-      ArrowLeft: () => turn(-0.27),
-      ArrowRight: () => turn(0.27),
-    };
-    if (actions[event.key]) {
-      event.preventDefault();
-      actions[event.key]();
+    if (event.metaKey || event.ctrlKey || event.altKey ||
+        !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === "ArrowUp") takeStep(0.7);
+    else if (event.key === "ArrowDown") takeStep(-0.7);
+    else {
+      const direction = event.key === "ArrowLeft" ? -1 : 1;
+      if (event.shiftKey) turn(direction * 0.27);
+      else takeStep(0, direction * 0.7);
     }
   };
+  const pointerDown = (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    ignoreClick.current = false;
+    event.currentTarget.focus({ preventScroll: true });
+    gesture.current = { id: event.pointerId, x: event.clientX, moved: false };
+  };
+  const pointerMove = (event) => {
+    const drag = gesture.current;
+    if (!drag || event.pointerId !== drag.id) return;
+    if (event.buttons === 0) { endDrag(event); return; }
+    const dx = event.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 5) return;
+      drag.moved = true;
+      ignoreClick.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setDragging(true);
+    }
+    drag.x = event.clientX;
+    turn(dx * 0.007);
+  };
+  const endDrag = (event) => {
+    if (gesture.current?.id !== event.pointerId) return;
+    gesture.current = null;
+    setDragging(false);
+  };
+  const useWalkControl = (event, action) => {
+    action();
+    if (event.detail > 0) stage.current?.focus({ preventScroll: true });
+  };
+  const stageEvents = mode === "walk" ? {
+    onKeyDown: keyAction,
+    onPointerDown: pointerDown,
+    onPointerMove: pointerMove,
+    onPointerUp: endDrag,
+    onPointerCancel: endDrag,
+    onLostPointerCapture: endDrag,
+    onPointerLeave: (e) => { if (!gesture.current?.moved) endDrag(e); },
+    onClickCapture: (e) => {
+      if (ignoreClick.current && e.detail !== 0) {
+        e.stopPropagation();
+        ignoreClick.current = false;
+      }
+    },
+  } : {};
   return (
     <section className="facility-view" aria-labelledby="facility-title">
       <header className="facility-hero">
@@ -424,15 +472,21 @@ export default function FacilityView({
                 3D walkthrough
               </button>
             </div>
-            <span>8 placed assets</span>
+            <span>{ALL_EQUIPMENT.filter(({ kind }) => kind === "rack" || kind === "spare").length} racks · 2 with simulated telemetry</span>
           </div>
+          {mode === "walk" && (
+            <p id="facility-walk-help" className="facility-walk-help">
+              Drag left or right to look around. Arrow keys move; Shift + ←/→ turns. Click a cabinet to inspect it.
+            </p>
+          )}
           <div
-            className="facility-stage"
-            onKeyDown={mode === "walk" ? keyAction : undefined}
+            className={`facility-stage${mode === "walk" ? " facility-stage-walk" : ""}${dragging ? " is-dragging" : ""}`}
+            ref={stage}
+            role={mode === "walk" ? "region" : undefined}
             tabIndex={mode === "walk" ? 0 : undefined}
-            aria-label={
-              mode === "walk" ? "Use arrow keys to walk and turn" : undefined
-            }
+            aria-label={mode === "walk" ? "Walkthrough controls" : undefined}
+            aria-describedby={mode === "walk" ? "facility-walk-help" : undefined}
+            {...stageEvents}
           >
             {mode === "walk" ? (
               <Walkthrough
@@ -455,7 +509,7 @@ export default function FacilityView({
                   <button
                     key={p.label}
                     type="button"
-                    onClick={() => moveCamera(p)}
+                    onClick={(event) => useWalkControl(event, () => moveCamera(p))}
                   >
                     {p.label}
                   </button>
@@ -466,18 +520,20 @@ export default function FacilityView({
                 role="group"
                 aria-label="Walkthrough movement"
               >
-                <button type="button" onClick={() => turn(-0.35)}>
+                <button type="button" onClick={(event) => useWalkControl(event, () => turn(-0.35))}>
                   Turn left
                 </button>
-                <button type="button" onClick={() => takeStep(0.8)}>
+                <button type="button" onClick={(event) => useWalkControl(event, () => takeStep(0.8))}>
                   Forward
                 </button>
-                <button type="button" onClick={() => takeStep(-0.8)}>
+                <button type="button" onClick={(event) => useWalkControl(event, () => takeStep(-0.8))}>
                   Back
                 </button>
-                <button type="button" onClick={() => turn(0.35)}>
+                <button type="button" onClick={(event) => useWalkControl(event, () => turn(0.35))}>
                   Turn right
                 </button>
+                <button type="button" onClick={(event) => useWalkControl(event, () => takeStep(0, -0.7))}>Move left</button>
+                <button type="button" onClick={(event) => useWalkControl(event, () => takeStep(0, 0.7))}>Move right</button>
               </div>
             </div>
           )}
@@ -496,7 +552,7 @@ export default function FacilityView({
             </span>
             <span>
               <i className="facility-dot facility-spare" />
-              Layout only
+              Layout-only cabinet
             </span>
           </div>
         </div>
@@ -511,15 +567,23 @@ export default function FacilityView({
             value={selected}
             onChange={(e) => select(e.target.value)}
           >
-            {EQUIPMENT.map((b) => (
-              <option key={b.id} value={b.id}>
-                {assets.find((a) => a.id === b.id)?.label ?? b.id}
-              </option>
-            ))}
+            <optgroup label="Simulated equipment">
+              {EQUIPMENT.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {assets.find((a) => a.id === b.id)?.label ?? b.id}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Layout-only cabinets">
+              {LAYOUT_RACKS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+            </optgroup>
           </select>
           <p className="facility-muted">
-            {roomName(selected)} · {selected}
+            {selectedBox?.kind === "spare" ? `Data hall · ${selectedBox.label}` : `${roomName(selected)} · ${selected}`}
           </p>
+          {selectedBox?.kind === "spare" && (
+            <p className="facility-layout-note">Layout only. This cabinet has no simulator tags, readings, or alarms.</p>
+          )}
           {metrics.map(({ key, label, rows }) => {
             const current = rows[0],
               state = sampleState(rows, apiOnline, exercise.recorded);

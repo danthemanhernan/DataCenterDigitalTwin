@@ -20,9 +20,11 @@ and equipment inspector.
 | Electrical A/B zones | `ups-1`, `ups-2`; `pdu-1`, `pdu-2` | UPS load/battery (%) and PDU branch load (%) | Live redundancy, switching, breaker position or measured power paths |
 | Facility context, not floor objects | `utility-grid`, `gpu-cluster-a`, `chilled-water-loop`, `facility` | Grid price/capacity, cluster load/power/shedding, loop supply/return/cooling power, PUE/cost | An exact build-out, discrete pumps/chillers/CDUs, or circuit-level power balance |
 
-Any spare racks, building rooms, walls, containment and service clearances
-are **layout only**. IDs `rack-a02` and `rack-b01` appear in zone metadata but
-emit no tags. Real A/B routing, if visualized, must be marked schematic until
+The data hall has two six-cabinet rows: two racks with simulated telemetry
+and ten **layout-only** cabinets. The added cabinets are selectable in both
+views but show no readings or alarms. They're distinct from `rack-a02` and
+`rack-b01`, which appear in zone metadata but emit no tags. Building rooms,
+walls, containment, and clearance are also illustrative. Real A/B routing, if visualized, must be marked schematic until
 the simulator owns the one-line and its switching state.
 
 The current operator console polls a recent, shared telemetry window;
@@ -58,15 +60,15 @@ show building geometry whose reuse/redistribution rights are established.
 
 ## Try the spatial slice
 
-Open **Facility Twin** in the existing Operator Console. Select one of the
-eight units on the floor plan or in the equipment dropdown; the inspector
-shows the latest reported readings and a short trend from the currently
-available samples. Switch to **3D walkthrough** and use the location buttons
-or focus the view and use the arrow keys to walk and turn. **Find in
-walkthrough** points the camera at the selected unit. Gray, dashed spare slots
-are geometry only. The prior Operator Console and incident/event tabs remain
-available. The perspective view is rendered from the same geometry as the
-plan without a WebGL dependency, external 3D assets or a backend change.
+Open **Facility Twin** in the Operator Console. Select a unit on the floor plan
+or in the equipment dropdown. The inspector shows available readings and a
+short trend for simulated assets. Switch to **3D walkthrough**: drag left or
+right with the mouse (or swipe on touch) to turn, and use the arrow keys to
+move forward, back, or sideways. Shift + Left/Right turns without a mouse.
+The on-screen controls and location buttons remain available. A click selects
+a cabinet without moving the view, and **Find in walkthrough** faces it from
+the open aisle or service area. The 2D plan and 3D walkthrough share one geometry
+model, without a WebGL dependency, external 3D assets, or a backend change.
 
 For local development with the existing API on port 8000: run `npm ci` and
 `npm run dev` in `apps/operator-console`. Run `npm run build` and

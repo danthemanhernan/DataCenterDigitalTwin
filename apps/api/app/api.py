@@ -5,6 +5,7 @@ from typing import Any
 from uuid import UUID
 
 import clickhouse_connect
+from clickhouse_connect.driver.exceptions import DatabaseError
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -706,6 +707,9 @@ def recent_telemetry(limit: int = 50):
     return {"rows": list(result.named_results())}
 
 
+HISTORICAL_MAX_ROWS_TO_READ = 10_000_000
+
+
 def historical_telemetry(start_time, end_time, asset_id, asset_type, metric, limit, bucket=None):
     if start_time.utcoffset() is None or end_time.utcoffset() is None:
         raise HTTPException(400, "Timezone required")
@@ -714,8 +718,13 @@ def historical_telemetry(start_time, end_time, asset_id, asset_type, metric, lim
         raise HTTPException(400, "Time window must be positive and at most seven days")
     if bucket is not None and bucket not in (1, 10, 60, 300, 900, 3600):
         raise HTTPException(400, "Unsupported bucket interval")
-    conditions = ["ts >= %(start)s", "ts < %(end)s"]
-    params = {"start": start_time, "end": end_time, "limit": limit + 1}
+    # The pinned driver serializes plain datetime parameters to whole seconds.
+    conditions = ["ts >= toDateTime64(%(start)s, 6, 'UTC')", "ts < toDateTime64(%(end)s, 6, 'UTC')"]
+    params = {
+        "start": start_time.strftime("%Y-%m-%d %H:%M:%S.%f"),
+        "end": end_time.strftime("%Y-%m-%d %H:%M:%S.%f"),
+        "limit": limit + 1,
+    }
     for column, value in (("asset_id", asset_id), ("asset_type", asset_type), ("metric", metric)):
         if value is not None:
             conditions.append(f"{column} = %({column})s")
@@ -748,11 +757,18 @@ def historical_telemetry(start_time, end_time, asset_id, asset_type, metric, lim
                 parameters=params,
                 settings={
                     "max_execution_time": 10,
-                    "max_rows_to_read": 10000000,
+                    "timeout_before_checking_execution_speed": 0,
+                    "max_rows_to_read": HISTORICAL_MAX_ROWS_TO_READ,
                     "read_overflow_mode": "throw",
                 },
             ).named_results()
         )
+    except DatabaseError as exc:
+        if "TOO_MANY_ROWS" in str(exc):
+            raise HTTPException(
+                422, "History scan limit exceeded. Narrow the time range or filter by asset type, asset ID, and metric."
+            ) from exc
+        raise
     finally:
         client.close()
     return {"rows": rows[:limit], "truncated": len(rows) > limit}

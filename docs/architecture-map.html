@@ -522,6 +522,7 @@
             batched ingestion, ClickHouse storage, API and alerting services, Prometheus metrics, Grafana
             dashboards, and the React operator console.
           </p>
+          <p><a href="architecture.md">Topology, request sequence, ports, and trust boundaries</a></p>
         </div>
         <aside class="legend" aria-label="Legend">
           <div class="legend-row"><span class="swatch" style="background: var(--flow)"></span> Owned service</div>
@@ -548,7 +549,7 @@
                 <h3>Simulator Worker</h3>
               </div>
               <p>Publishes normal and scenario-driven telemetry for racks, HVAC, UPS, and PDU assets.</p>
-              <span class="badge">python -m app.simulator</span>
+              <span class="badge">Go · cmd/simulator</span>
             </article>
 
             <div class="flowline">MQTT publish</div>
@@ -594,7 +595,7 @@
                 <h3>Ingest Worker</h3>
               </div>
               <p>Subscribes to MQTT, normalizes payloads, enriches alarm fields, and batches ClickHouse inserts.</p>
-              <span class="badge">python -m app.ingest</span>
+              <span class="badge">Go · cmd/ingester</span>
             </article>
 
             <div class="flowline">batched rows</div>
@@ -659,6 +660,24 @@
               <p>Serves health, telemetry, alert, scenario-control, and Prometheus metrics endpoints.</p>
               <span class="badge">app.api:app</span>
             </article>
+            <article class="node api">
+              <div class="node-title"><h3>MCP adapter</h3></div>
+              <p>Optional Go service. Local clients discover and call tools over Streamable HTTP.
+                 The adapter reads historical telemetry from FastAPI at api:8000.</p>
+              <span class="badge">127.0.0.1:8093 → mcp:8093</span>
+            </article>
+            <article class="node storage">
+              <div class="node-title"><h3>PostgreSQL event store</h3></div>
+              <p>Stores domain events from FastAPI and workers. Grafana reads events for annotations.</p>
+              <span class="badge">postgres:5432</span>
+            </article>
+            <article class="node observe">
+              <div class="node-title"><h3>OpenTelemetry Collector</h3></div>
+              <p>Optional local OTLP/HTTP receiver. The API tracing override sends sampled spans to it;
+                 the development trace pipeline counts receipt without storing span contents.</p>
+              <span class="badge">otel-collector:4318 · internal</span>
+            </article>
+
 
             <article class="node observe">
               <div class="node-title">
@@ -668,7 +687,7 @@
                 </div>
                 <h3>Prometheus</h3>
               </div>
-              <p>Scrapes FastAPI metrics from `/metrics` and feeds API monitoring dashboards.</p>
+              <p>Scrapes FastAPI at api:8000 and the Go ingester at ingest:8091.</p>
               <span class="badge">deploy/prometheus/prometheus.yml</span>
             </article>
 
@@ -680,7 +699,7 @@
                 </div>
                 <h3>Grafana</h3>
               </div>
-              <p>Provides ClickHouse and Prometheus-backed dashboards for facility and API observability.</p>
+              <p>Queries ClickHouse, Prometheus, and PostgreSQL for dashboards and event annotations.</p>
               <span class="badge">deploy/grafana/</span>
             </article>
           </div>

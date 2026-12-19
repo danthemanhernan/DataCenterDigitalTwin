@@ -4,7 +4,7 @@
 
 DataCenterDigitalTwin is a local AI data center digital twin for practicing supervisory controls, industrial telemetry, observability, alerting, and operator workflow design.
 
-It simulates rack, HVAC, UPS, and PDU telemetry; publishes points through MQTT; normalizes and stores telemetry in ClickHouse; exposes a FastAPI surface; evaluates alert rules; runs a lightweight maintenance-risk model; and presents the system through Grafana dashboards and a React operator console.
+It simulates rack, HVAC, UPS, and PDU telemetry; publishes points through Core NATS; normalizes and stores telemetry in ClickHouse; exposes a FastAPI surface; evaluates alert rules; runs a lightweight maintenance-risk model; and presents the system through Grafana dashboards and a React operator console.
 
 ## Quick Start
 
@@ -23,13 +23,17 @@ Open:
 - FastAPI docs: `http://localhost:8000/docs`
 - Grafana: `http://localhost:3000`
 - Prometheus: `http://localhost:9090`
-- MQTT broker: `localhost:1883`
+- Core NATS broker inside Compose: `nats:4222`
 
 The deployment collector is Go (`apps/telemetry/cmd/ingester`), writing the existing
 telemetry contract to ClickHouse. Python remains available through the explicit
 [rollback override](deploy/compose/ingest-python.rollback.yml). The simulator is also Go, with a separate [Python simulator rollback](deploy/compose/simulator-python.rollback.yml). The API,
 alarm worker and maintenance model remain Python. Existing `.env` files retain
 their configured batch/flush values; new examples use 1,000 rows / 0.2 seconds.
+
+For transport validation and switching both workers together, see the
+[Core NATS runbook](docs/telemetry-transport.md). For the visual service map,
+start with the [draw.io diagrams](docs/architecture.md#container-map).
 
 ## Test the operator workspace
 
@@ -156,7 +160,7 @@ The repo is organized as a deployable monorepo:
 
 ## CI/CD
 
-GitHub Actions validates pull requests and pushes to `main` with the same gates used locally: uv lock/sync, pytest, Ruff formatting and linting, Python package build, frontend install/build, Docker Compose configuration rendering, and Go race tests, vet, build, and an MQTT/ClickHouse recovery smoke test.
+GitHub Actions validates pull requests and pushes to `main` with the same gates used locally: uv lock/sync, pytest, Ruff formatting and linting, Python package build, frontend install/build, Docker Compose configuration rendering, and Go race tests, vet, build, and Core NATS parity, reconnect and MQTT rollback smoke tests.
 
 Docker Compose currently builds local images named `mini-dc-app:latest`, `mini-dc-go-ingest:latest`, `mini-dc-go-simulator:latest` and `mini-dc-frontend:latest` from this checkout. Those images live in the local Docker image store on the machine that ran the build. The next deployment step is publishing versioned images to an artifact registry such as GitHub Container Registry, then updating Compose or a deployment manifest to pull those immutable tags.
 

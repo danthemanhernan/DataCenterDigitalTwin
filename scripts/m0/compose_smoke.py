@@ -86,6 +86,8 @@ def main():
         str(ROOT / "deploy/compose/.env.example"),
         "-f",
         str(ROOT / "deploy/compose/docker-compose.yml"),
+        "-f",
+        str(ROOT / "deploy/compose/mqtt.rollback.yml"),
     ]
     if args.collector == "python":
         base += ["-f", str(ROOT / "deploy/compose/ingest-python.rollback.yml")]

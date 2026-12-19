@@ -11,6 +11,18 @@ The collector target and staged migration rationale are recorded in [ADR 0001](a
 Use the topology below to see where each service fits, the sequence diagram to
 follow one request, or the [browser map](architecture-map.html) for a visual tour.
 The [service inventory](#runtime-services) doubles as a port and dependency reference.
+Open the [editable draw.io diagram](diagrams/container-architecture.drawio) for
+separate canvases covering ingestion and operator/MCP access. On macOS, open
+this Markdown file in VS Code and press **⌘K**, then **V** for a side preview.
+Use **Markdown: Open Preview to the Side** from the Command Palette if the
+shortcut has been remapped.
+
+Compare the rendered [draw.io telemetry](diagrams/previews/drawio-telemetry.png),
+[draw.io access](diagrams/previews/drawio-access.png),
+[Mermaid topology](diagrams/previews/mermaid-topology.png),
+[Mermaid request sequence](diagrams/previews/mermaid-sequence.png), and
+[browser map](diagrams/previews/browser-map.png) side by side.
+See the [transport runbook](telemetry-transport.md) for rollback and validation.
 
 ```mermaid
 flowchart LR
@@ -21,7 +33,7 @@ flowchart LR
         MCP["mcp · Go · optional"]
         API["api · FastAPI"]
         Sim["simulator · Go"]
-        MQ["mqtt · Mosquitto"]
+        NATS["nats · Core NATS"]
         Ing["ingest · Go"]
         CH[("clickhouse · telemetry")]
         PG[("postgres · domain events")]
@@ -32,8 +44,8 @@ flowchart LR
         OTel["otel-collector · optional"]
         Control[("simulator_runtime")]
         Archive[("simulator_recordings")]
-        Sim -->|MQTT publish| MQ
-        MQ -->|MQTT messages| Ing
+        Sim -->|NATS publish| NATS
+        NATS -->|NATS messages| Ing
         Ing -->|HTTP batch inserts| CH
         API -->|HTTP queries and writes| CH
         API -->|SQL reads and appends| PG
@@ -60,8 +72,23 @@ flowchart LR
     Client -.->|127.0.0.1:8093 · Streamable HTTP| MCP
 ```
 
+### Choose a diagram editor
+
+| Format | When it fits |
+| --- | --- |
+| Mermaid | Review architecture changes with the code. The diagram source stays in Markdown and GitHub and current VS Code render it inline. |
+| Browser map | Give someone a quick visual tour using the existing HTML page and service cards. |
+| draw.io | Move individual nodes and connectors. Open the two-page `.drawio` file in Draw.io Desktop or with the Draw.io Integration extension in VS Code. |
+| FigJam | Sketch alternatives together on a shared whiteboard during architecture reviews. |
+| Lucidchart | Collaborate on formal diagrams in a shared workspace. Lucid documents Draw.io import and requires a paid plan to edit imported diagrams. |
+
+See the [VS Code preview guide](https://code.visualstudio.com/docs/languages/markdown),
+[draw.io editor integration](https://www.drawio.com/docs/integrations/embed-diagrams-vscode/),
+[FigJam diagramming guide](https://www.figma.com/figjam/diagramming-tool/), and
+[Lucidchart import guide](https://help.lucid.co/hc/en-us/articles/16389149809428-Import-files-into-Lucidchart).
+
 In this diagram, arrows label either a request or a data handoff. The
-Mosquitto-to-ingest arrow shows message delivery over a subscription opened by
+NATS-to-ingest arrow shows message delivery over a subscription opened by
 ingest. Dashed lines show optional features. The MCP service is defined by
 the [optional override](../deploy/compose/mcp.override.yml).
 
@@ -96,13 +123,13 @@ Phase 2 introduces two persistence paths with different responsibilities:
 
 - **ClickHouse** is the analytical system of record for high-volume numeric telemetry, derived features, rollups, and time-window queries.
 - **PostgreSQL event store** is the initial append-only system of record for lower-volume operational facts such as state changes, commands, alerts, maintenance actions, scenario transitions, and model inferences.
-- **MQTT** remains the device-facing transport for simulated equipment telemetry.
+- **Core NATS** carries simulated equipment telemetry on the internal Compose network. MQTT is available through the explicit rollback overlay.
 - **NATS JetStream** is a later option for durable internal event delivery, consumer replay, retries, and decoupled projectors. The broker is not the authoritative event history.
 
 ```mermaid
 flowchart LR
-    Simulator["Simulator and equipment models"] -->|high-volume MQTT telemetry| Mosquitto["Mosquitto"]
-    Mosquitto --> Ingest["Telemetry ingest worker"]
+    Simulator["Simulator and equipment models"] -->|Core NATS telemetry| NATS["Core NATS"]
+    NATS --> Ingest["Telemetry ingest worker"]
     Ingest -->|raw and normalized process values| ClickHouse["ClickHouse telemetry store"]
 
     ClickHouse --> Detectors["Stateful detectors and feature workers"]
@@ -146,9 +173,9 @@ FastAPI requests.
 | --- | --- | --- |
 | `frontend` | Nginx serves the React operator console. Vite embeds the browser's API and Grafana base URLs at build time. | HTTP 80 → 5173 |
 | `api` | FastAPI serves telemetry, alarms, scenarios, events and maintenance. Queries ClickHouse, reads and appends PostgreSQL events, writes simulator controls, and optionally reads finalized run files. | HTTP 8000 → 8000 |
-| `simulator` | Go generates fixed-step telemetry and publishes it to Mosquitto. Reads the shared control file, saves run data and appends scenario facts to PostgreSQL when enabled. | HTTP control/state 8092, internal |
-| `mqtt` | Mosquitto brokers the `dc/telemetry/#` topic tree between simulator and collectors. | MQTT 1883 → 1883 |
-| `ingest` | Go subscribes to MQTT, normalizes and batches samples, and writes `telemetry_raw` over ClickHouse HTTP. | HTTP metrics 8091, internal |
+| `simulator` | Go generates fixed-step telemetry and publishes it to Core NATS. Reads the shared control file, saves run data and appends scenario facts to PostgreSQL when enabled. | HTTP control/state 8092, internal |
+| `nats` | Core NATS carries telemetry on `dc.telemetry.*.*`. | NATS 4222 and HTTP health 8222, internal |
+| `ingest` | Go subscribes to Core NATS, normalizes and batches samples, and writes `telemetry_raw` over ClickHouse HTTP. | HTTP metrics 8091, internal |
 | `clickhouse` | Stores sampled telemetry and analytical results, including existing alert records and actions. FastAPI and workers use HTTP. Grafana's configured datasource uses the native protocol. | HTTP 8123 → 8123, native TCP 9000 → 9000 |
 | `postgres` | Stores append-only operational facts, including scenario transitions, operator actions, and model inference events. API, workers and Grafana connect over SQL. | PostgreSQL TCP 5432 → 5432 |
 | `alerting` | Python evaluates telemetry windows and writes alert records in ClickHouse. Emits operational events to PostgreSQL when enabled. | Worker |
@@ -189,8 +216,8 @@ container still uses the Python worker. [Base Compose](../deploy/compose/docker-
 ### Current Telemetry Flow
 
 1. The simulator chooses a normal profile or a temporary scenario profile.
-2. It publishes metric payloads to Mosquitto topics such as `dc/telemetry/rack/rack-a01`.
-3. The ingest worker parses each payload, adds site, zone, asset class, severity, alarm text, UTC ingestion time, and MQTT source metadata, then writes batched rows into `dc_twin.telemetry_raw`.
+2. It publishes metric payloads to NATS subjects such as `dc.telemetry.rack.rack-a01`.
+3. The ingest worker parses each payload, adds site, zone, asset class, severity, alarm text, UTC ingestion time, and transport provenance and the canonical slash-delimited source topic, then writes batched rows into `dc_twin.telemetry_raw`.
 4. FastAPI reads ClickHouse for summaries, recent telemetry, bounded history, active alarms, and alert lifecycle views.
 5. The alerting worker evaluates ClickHouse queries on a schedule and writes alert events. FastAPI writes operator actions.
 6. The maintenance worker builds metric baselines from recent telemetry and writes risk scores.
@@ -199,7 +226,7 @@ container still uses the Python worker. [Base Compose](../deploy/compose/docker-
 
 ### Phase 2 Hybrid Flow
 
-1. Raw process values continue through MQTT and are batch-written to ClickHouse.
+1. Raw process values continue through Core NATS and are batch-written to ClickHouse.
 2. Scenario control, operator actions, alerting, equipment state transitions, anomaly detectors, and maintenance models create canonical domain events.
 3. The event writer appends those events to a PostgreSQL event stream using unique event IDs and stream-version constraints.
 4. Events contain correlation and causation identifiers plus references to relevant ClickHouse telemetry windows.
@@ -315,4 +342,4 @@ The demand-response scenario now emits the first API-side event sequence into Po
 - CI runs isolated Compose smoke checks. Deployment to external hosts is a separate operation.
 - ClickHouse currently stores operational records that will be separated into telemetry and event-specific persistence during Phase 2.
 
-The [M1B simulator contract](../apps/telemetry/SIMULATOR.md) defines fixed process ticks, seeded inputs, additive identities, recordings and single-producer rollback. MQTT/collector delivery remains best effort; recorded runs do not imply durable telemetry acceptance.
+The [M1B simulator contract](../apps/telemetry/SIMULATOR.md) defines fixed process ticks, seeded inputs, additive identities, recordings and single-producer rollback. Core NATS delivery remains best effort; recorded runs do not imply durable telemetry acceptance.

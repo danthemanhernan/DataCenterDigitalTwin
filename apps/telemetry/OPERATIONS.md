@@ -10,7 +10,7 @@ legacy wire/storage path does not gain stronger delivery guarantees.
 
 ## Current delivery policy: best effort, process-lifetime recovery
 
-For M1's legacy wire contract, MQTT QoS 0 and clean sessions remain selected.
+Compose uses Core NATS with best-effort delivery. The legacy MQTT rollback uses QoS 0 and clean sessions.
 `emit` success means a valid message entered the bounded in-memory queue; it is
 not an acknowledgement sent to the publisher and not a durable acceptance
 promise. Once queued, rows are retained for insert retries while the process
@@ -63,7 +63,7 @@ Prometheus text at `/metrics` exposes process-local counters:
 
 All names have the `dc_ingest_` prefix, including the abbreviated names above.
 Retries count scheduled waits. Pending rows include records in batching/settlement;
-queue depth counts only the application channel, not MQTT SDK/kernel buffers.
+queue depth counts only the application channel, not broker client or kernel buffers.
 Flush duration measures each sink attempt, including failed attempts. Receive lag
 is source-to-normalization age, not commit lag; negative clock skew is clamped to
 zero. Replaying old source timestamps increases age. Do not combine those
@@ -148,15 +148,16 @@ With the normal `.env` configured, the replacement command is:
 docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml up -d --build --no-deps ingest prometheus
 ```
 
-Confirm only one ingest service writes telemetry_raw, MQTT subscribes, metrics
+Confirm only one ingest service writes telemetry_raw, the collector subscribes, metrics
 advance, and a new probe reaches storage. Resume the simulator only after that
 check. Check receipt lag and alarms/trends independently; historical alarm-view
 limitations from M0 are not fixed by this collector.
 
-Rollback uses the original Python implementation explicitly:
+For an MQTT or Python rollback, first switch both ends using the
+[transport runbook](../../docs/telemetry-transport.md). To select the Python collector after that:
 
 ```sh
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml -f deploy/compose/ingest-python.rollback.yml up -d --build --no-deps ingest prometheus
+docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml -f deploy/compose/mqtt.rollback.yml -f deploy/compose/ingest-python.rollback.yml up -d --build --no-deps ingest prometheus
 ```
 
 Apply the same producer pause/drain/probe checks, verify the Python command and
@@ -165,7 +166,7 @@ values still override them. Python rollback tuning is separate:
 PYTHON_INGEST_BATCH_SIZE (100) and PYTHON_INGEST_FLUSH_SECONDS (5.0). The rollback
 override switches Prometheus to API-only scraping; recreate prometheus with the
 ingest service as shown. Go deployment restores the base Prometheus config and
-scrapes ingest:8091. `rollback.py` verifies the base Go file without a Go override,
-then Python rollback, then base Go, using fresh isolated resources and probes.
-The default full-stack test separately verifies Go idle flush and actual
+scrapes ingest:8091. `rollback.py` verifies the Go collector with the MQTT rollback overlay,
+then Python rollback, then Go again, using fresh isolated resources and probes.
+The MQTT compatibility full-stack test separately verifies Go idle flush and actual
 Prometheus scrape health. No existing local data volume is altered by those tests.

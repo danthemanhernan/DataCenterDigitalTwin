@@ -1,0 +1,30 @@
+# Select MQTT for both ends of the telemetry pipeline.
+services:
+  mqtt:
+    profiles: !reset []
+  simulator:
+    environment:
+      NATS_URL: ""
+    depends_on: !override
+      api:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+  ingest:
+    environment:
+      INGEST_PROTOCOL: mqtt
+    depends_on: !override
+      api:
+        condition: service_started
+      clickhouse:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+  ingest-go-shadow:
+    environment:
+      INGEST_PROTOCOL: mqtt
+    depends_on: !override
+      clickhouse:
+        condition: service_healthy
+      mqtt:
+        condition: service_started

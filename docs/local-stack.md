@@ -2,7 +2,7 @@
 
 A small portfolio project inspired by Niagara-style supervisory control for data centers.
 
-It simulates telemetry from racks, HVAC units, and power equipment, publishes those points to MQTT, normalizes and enriches them in Go, stores them in ClickHouse, and exposes a small FastAPI surface for health and alarm views. Grafana sits on top for trends and alarm dashboards.
+It simulates telemetry from racks, HVAC units, and power equipment, publishes those points to Core NATS, normalizes and enriches them in Go, stores them in ClickHouse, and exposes a small FastAPI surface for health and alarm views. Grafana sits on top for trends and alarm dashboards.
 
 The simulated topology assumes a simple 2N redundant layout with two representative racks, two matching HVAC units, two UPS units, and two PDUs.
 
@@ -11,9 +11,9 @@ The simulated topology assumes a simple 2N redundant layout with two representat
 - Go collector
 - Python services
 - FastAPI
-- paho-mqtt
+- nats.go (Go deployment), paho-mqtt (Python rollback)
 - clickhouse-connect
-- Mosquitto MQTT
+- Core NATS (default), Mosquitto MQTT (rollback)
 - ClickHouse
 - PostgreSQL event store
 - Grafana
@@ -23,7 +23,7 @@ The simulated topology assumes a simple 2N redundant layout with two representat
 
 ## Project Flow
 
-1. `apps/telemetry/cmd/simulator` publishes sample telemetry to MQTT topics like `dc/telemetry/rack/rack-a01`.
+1. `apps/telemetry/cmd/simulator` publishes sample telemetry to NATS subjects like `dc.telemetry.rack.rack-a01`.
 2. `apps/telemetry/cmd/ingester` subscribes to those topics, normalizes the payload, derives health signals and alarm state, and inserts records into ClickHouse.
 3. `apps/api/app/api.py` reads recent telemetry and active alarms from ClickHouse through FastAPI.
 4. Grafana queries ClickHouse to show trends, alarm counts, and recent events.
@@ -44,7 +44,7 @@ cp .env.example .env
 ```
 
 3. Adjust `FRONTEND_PORT`, `VITE_API_BASE_URL`, or `VITE_GRAFANA_BASE_URL` in `.env` if you want different browser-facing URLs for the React console.
-4. Start the containerized stack. Docker Compose will build one Python app image for the API, alerting worker and maintenance-model worker, separate Go collector/simulator images, plus a frontend image that builds the React app and serves it from nginx. MQTT, ClickHouse, Prometheus, and Grafana run alongside them:
+4. Start the containerized stack. Docker Compose will build one Python app image for the API, alerting worker and maintenance-model worker, separate Go collector/simulator images, plus a frontend image that builds the React app and serves it from nginx. Core NATS, ClickHouse, Prometheus, and Grafana run alongside them:
 
 ```bash
 docker compose build api ingest simulator frontend
@@ -158,7 +158,7 @@ uv run --package dc-digital-twin python -m app.maintenance_model --once --fixtur
 - React console: `http://localhost:5173` by default, or `http://localhost:${FRONTEND_PORT}`
 - Grafana: `http://localhost:3000`
 - Prometheus: `http://localhost:9090`
-- MQTT broker: `localhost:1883`
+- Core NATS: `nats:4222` on the Compose network. See the [transport runbook](telemetry-transport.md) for MQTT rollback.
 - ClickHouse HTTP: `http://localhost:8123/play`
 
 ## CI/CD and Images

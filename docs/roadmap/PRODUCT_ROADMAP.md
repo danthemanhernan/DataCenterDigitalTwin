@@ -10,8 +10,8 @@ A browser-based training and commissioning sandbox for data-center controls engi
 
 ## What is already there
 
-- [Compose](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/deploy/compose/docker-compose.yml) runs the Python simulator, ingest, alarm worker and FastAPI with Mosquitto, ClickHouse, PostgreSQL, React, Grafana, and Prometheus. Preserve the working stack while migrating.
-- The [Python simulator](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/api/app/simulator.py) publishes rack/HVAC/UPS/PDU points via MQTT on a wall-clock loop. FastAPI and the simulator share a scenario control file. The [ingester](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/api/app/ingest.py) normalizes and batches ClickHouse rows; its time threshold is checked on new samples, and it removes a batch from the buffer before inserting. Fix idle flushing and failed batches rather than porting those behaviors.
+- [Compose](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/deploy/compose/docker-compose.yml) runs the Go simulator and collector with Core NATS, alongside the Python alarm worker and FastAPI, ClickHouse, PostgreSQL, React, Grafana, and Prometheus.
+- The legacy [Python simulator](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/api/app/simulator.py) publishes rack/HVAC/UPS/PDU points via MQTT on a wall-clock loop. FastAPI and the simulator share a scenario control file. The [ingester](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/api/app/ingest.py) normalizes and batches ClickHouse rows; its time threshold is checked on new samples, and it removes a batch from the buffer before inserting. The Go collector implements idle flushing and failed-batch retries.
 - The [alarm worker](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/api/app/alerting.py#L322-L453) polls ClickHouse, can treat an acknowledged but still-active alarm as eligible to open again, and skips shelved sources. [FastAPI](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/api/app/api.py#L420-L480) reconstructs clear state from latest telemetry. This is a lifecycle problem, not just a UI problem.
 - [Operator Console](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/operator-console/src/App.jsx#L749-L805) already has a facility view, alarms, history and polling. The separate [Control Lab](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/apps/control-lab/README.md) already offers fault exercises, config snapshots and run history, but runs its own browser model with a separate packet contract. Reuse the best concepts from both; don't maintain two authoritative models.
 - The [Phase 2 roadmap](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/docs/roadmap/phase-2-grid-aware-simulation.md) and [Postgres event schema](https://github.com/danthemanhernan/DataCenterDigitalTwin/blob/main/deploy/postgres/sql/init.sql) already establish the telemetry/event split. This roadmap sequences product work on top of it rather than replacing it.
@@ -30,7 +30,7 @@ A browser-based training and commissioning sandbox for data-center controls engi
 ## Runtime decisions
 
 - **Go owns simulation and ingest; keep Python where it helps.** Retain FastAPI, the maintenance baseline and API compatibility. A Go alarm engine can live in the same module without requiring a larger API rewrite. Keep transport adapters separate from pure model/evaluator logic.
-- **MQTT stays at the device boundary.** Keep existing topics and shape during cutover; design a versioned additive sample contract with site, asset/tag path, value, unit, quality, source time, run ID and per-source sequence or stable sample ID. Define the persist/ack boundary and retry behavior explicitly. QoS 1 with durable sessions and idempotent consumers is an option for accepted-sample durability, not an exactly-once guarantee. Don't claim recovery for telemetry lost on the current QoS 0 path.
+- **Keep transport separate from the telemetry contract.** Preserve canonical routes and payload shape; design a versioned additive sample contract with site, asset/tag path, value, unit, quality, source time, run ID and per-source sequence or stable sample ID. Define the persist/ack boundary and retry behavior explicitly. QoS 1 with durable sessions and idempotent consumers is an option for accepted-sample durability, not an exactly-once guarantee. Don't claim recovery for telemetry lost on the current QoS 0 path.
 - **ClickHouse for sampled values; PostgreSQL for operational facts.** Link them with run/correlation IDs and telemetry windows. Use separate IDs for alarm definition, occurrence and individual transition. Serialize competing actions per source or occurrence and journal them idempotently. Define the late/duplicate sample policy; do not let late data silently rewrite live history. Use one active producer per simulated run.
 - **Add JetStream only when durable fan-out or independent replay earns it.** If added, publish committed domain events through a transactional outbox and design for redelivery. Don't bundle broker migration or Kubernetes into the first demo.
 - **Make simulation time explicit.** Fixed model steps; pause, step, accelerate, save and replay. Define which clocks drive delay timers versus human audit timestamps. Process-time delay timers should not drift with UI polling or continue ticking during a paused run. Use reproducible seeds and version model inputs; keep a recorded run independent of a fresh rerun.
@@ -48,12 +48,11 @@ coverage forward as M2/M3 services and flows are added; M4 revalidates it before
 release. Existing Prometheus counters and structured Go logs are useful baseline
 signals, not evidence that this milestone is implemented.
 
-## Core NATS transport trial
+## Core NATS transport
 
-Compare a native Core NATS simulator and collector against the existing MQTT
-path. The gate is identical stored telemetry apart from transport provenance
-and receive time, verified reconnect behavior with the same processes, and a
-working Compose rollback. Keep JetStream and durable delivery separate.
+The Go simulator and collector use Core NATS by default in Compose. The trial
+verified ClickHouse parity, reconnect, and MQTT rollback. Keep durable delivery
+and JetStream separate. See the [transport runbook](../telemetry-transport.md).
 
 ## Ignition parity: what to implement and prove
 

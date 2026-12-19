@@ -12,7 +12,7 @@ DataCenterDigitalTwin is organized as a deployable monorepo. Keep runtime code, 
 | `deploy/compose/` | Local Docker Compose entrypoint and environment template. This is the primary local stack launcher. |
 | `deploy/clickhouse/` | ClickHouse schema and view initialization SQL mounted by Compose. |
 | `deploy/grafana/` | Grafana dashboard JSON and datasource/dashboard provisioning. |
-| `deploy/mosquitto/` | Mosquitto broker configuration. |
+| `deploy/mosquitto/` | Mosquitto broker configuration for rollback. |
 | `deploy/prometheus/` | Prometheus scrape configuration. |
 | `docs/` | Long-lived project documentation, roadmap files, and local operation notes. |
 | `examples/` | Copyable sample inputs for API calls and local stack configuration. |

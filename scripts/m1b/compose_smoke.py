@@ -37,6 +37,8 @@ def config(rollback=False):
         str(base / ".env.example"),
         "-f",
         str(base / "docker-compose.yml"),
+        "-f",
+        str(base / "mqtt.rollback.yml"),
     ]
     if rollback:
         command += ["-f", str(base / "simulator-python.rollback.yml")]
@@ -131,7 +133,7 @@ with tempfile.TemporaryDirectory(prefix=project) as directory:
     evidence = {
         "project": project,
         "status": "FAIL",
-        "scope": "fresh resources only; base Go simulator/collector, same-service Python simulator rollback",
+        "scope": "fresh resources only; Go simulator/collector with MQTT rollback transport, same-service Python simulator rollback",
     }
     try:
         compose("go", "build", "api", "ingest", timeout=600)

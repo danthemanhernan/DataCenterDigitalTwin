@@ -1,7 +1,18 @@
 name: mini-dc-digital-twin
 
 services:
+  nats:
+    image: nats:2.15.4-alpine
+    restart: unless-stopped
+    command: ["-m", "8222"]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8222/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
   mqtt:
+    profiles: [mqtt-rollback]
     image: eclipse-mosquitto:2
     container_name: mini-dc-mqtt
     restart: unless-stopped
@@ -94,8 +105,6 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
-      mqtt:
-        condition: service_started
     healthcheck:
       test:
         - CMD-SHELL
@@ -131,7 +140,8 @@ services:
     stop_grace_period: 30s
     environment: &go_ingest_environment
       <<: *app_environment
-      INGEST_PROTOCOL: mqtt
+      INGEST_PROTOCOL: nats
+      NATS_URL: nats://nats:4222
       CLICKHOUSE_TABLE: telemetry_raw
       MQTT_CLIENT_ID: dc-ingest-go
       INGEST_METRICS_ADDR: :8091
@@ -145,8 +155,8 @@ services:
         condition: service_started
       clickhouse:
         condition: service_healthy
-      mqtt:
-        condition: service_started
+      nats:
+        condition: service_healthy
 
   ingest-go-shadow:
     profiles: [go-shadow]
@@ -162,8 +172,8 @@ services:
     depends_on:
       clickhouse:
         condition: service_healthy
-      mqtt:
-        condition: service_started
+      nats:
+        condition: service_healthy
 
   simulator:
     build:
@@ -177,6 +187,7 @@ services:
     stop_grace_period: 30s
     environment:
       <<: *app_environment
+      NATS_URL: nats://nats:4222
       SIMULATOR_RUNTIME_DIR: /recordings
       SIMULATOR_LISTEN: 0.0.0.0:8092
       SIM_SEED: ${SIM_SEED:-1}
@@ -189,8 +200,8 @@ services:
     depends_on:
       api:
         condition: service_healthy
-      mqtt:
-        condition: service_started
+      nats:
+        condition: service_healthy
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8092/state]
       interval: 5s

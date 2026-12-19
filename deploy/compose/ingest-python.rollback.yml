@@ -1,4 +1,4 @@
-# Explicit rollback of the SAME ingest service. Use with the base file only.
+# Explicit rollback of the SAME ingest service. Layer after mqtt.rollback.yml.
 services:
   ingest:
     build:

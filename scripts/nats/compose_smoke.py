@@ -43,7 +43,7 @@ def main():
     ]
     with tempfile.TemporaryDirectory(prefix=project) as tmp:
         paths = {}
-        for name, files in {"mqtt": [], "nats": ["nats.override.yml"]}.items():
+        for name, files in {"mqtt": ["mqtt.rollback.yml"], "nats": []}.items():
             cmd = base + [arg for f in files for arg in ("-f", str(deploy / f))]
             config = isolate_config(
                 json.loads(run(*cmd, "config", "--format", "json")), project

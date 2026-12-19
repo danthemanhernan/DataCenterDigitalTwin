@@ -518,7 +518,7 @@
         <div>
           <h1>DataCenterDigitalTwin Architecture Map</h1>
           <p class="subtitle">
-            A visual map of the local digital-twin stack: simulated facility telemetry moves through MQTT,
+            A visual map of the local digital-twin stack: simulated facility telemetry moves through Core NATS,
             batched ingestion, ClickHouse storage, API and alerting services, Prometheus metrics, Grafana
             dashboards, and the React operator console.
           </p>
@@ -552,18 +552,18 @@
               <span class="badge">Go · cmd/simulator</span>
             </article>
 
-            <div class="flowline">MQTT publish</div>
+            <div class="flowline">NATS publish</div>
 
             <article class="node">
               <div class="node-title">
                 <div class="icon">
                   <span class="fallback">MQ</span>
-                  <img src="https://cdn.simpleicons.org/mqtt/660066" alt="MQTT logo" />
+                  <span aria-hidden="true">NATS</span>
                 </div>
-                <h3>MQTT Broker</h3>
+                <h3>Core NATS</h3>
               </div>
-              <p>Mosquitto carries telemetry on the topic tree used by ingest and external tools.</p>
-              <span class="badge">dc/telemetry/#</span>
+              <p>Brokers telemetry inside Compose on port 4222.</p>
+              <span class="badge">dc.telemetry.*.*</span>
             </article>
 
             <article class="node">
@@ -594,7 +594,7 @@
                 </div>
                 <h3>Ingest Worker</h3>
               </div>
-              <p>Subscribes to MQTT, normalizes payloads, enriches alarm fields, and batches ClickHouse inserts.</p>
+              <p>Subscribes to Core NATS, normalizes payloads, enriches alarm fields, and batches ClickHouse inserts.</p>
               <span class="badge">Go · cmd/ingester</span>
             </article>
 
@@ -750,7 +750,7 @@
           <h2>End-To-End Flow</h2>
           <div class="flow-grid">
             <div class="step"><strong>1. Simulate</strong><span>Generate facility metrics and scenario profiles.</span></div>
-            <div class="step"><strong>2. Publish</strong><span>Send metric payloads to MQTT topics.</span></div>
+            <div class="step"><strong>2. Publish</strong><span>Send metric payloads to NATS subjects.</span></div>
             <div class="step"><strong>3. Ingest</strong><span>Normalize and enrich telemetry rows.</span></div>
             <div class="step"><strong>4. Store</strong><span>Persist time-series data in ClickHouse.</span></div>
             <div class="step"><strong>5. Analyze</strong><span>Evaluate alert rules and maintenance risk.</span></div>
@@ -783,11 +783,11 @@
               <div class="pipe-card platform">
                 <div class="pipe-top">
                   <div class="pipe-icon">
-                    <img src="https://cdn.simpleicons.org/mqtt/660066" alt="MQTT logo" />
+                    <span aria-hidden="true">NATS</span>
                   </div>
-                  <strong>MQTT</strong>
+                  <strong>Core NATS</strong>
                 </div>
-                <p>Transports telemetry on `dc/telemetry/#` through Mosquitto.</p>
+                <p>Transports telemetry on dc.telemetry.*.* inside Compose.</p>
               </div>
               <div class="pipe-arrow">→</div>
               <div class="pipe-card owned">

@@ -2,7 +2,8 @@
 
 DataCenterDigitalTwin models a small 2N data center supervisory-control environment. It is intentionally compact, but the service boundaries mirror a production monitoring stack: telemetry generation, message transport, ingestion, storage, API access, alerting, dashboards, and an operator console.
 
-For a visual version of this map with platform icons, open `docs/architecture-map.html` in a browser.
+Start with the [editable draw.io diagram](diagrams/container-architecture.drawio),
+the default architecture diagram for this repository.
 
 The collector target and staged migration rationale are recorded in [ADR 0001](adr/0001-go-telemetry-collector.md), with a [testing summary](testing/collector-migration-2026-12-06.md). Go is now the default deployment collector, with an explicit Python rollback override.
 
@@ -16,6 +17,11 @@ separate canvases covering ingestion and operator/MCP access. On macOS, open
 this Markdown file in VS Code and press **⌘K**, then **V** for a side preview.
 Use **Markdown: Open Preview to the Side** from the Command Palette if the
 shortcut has been remapped.
+
+When a change affects service boundaries, ports, or communication paths, update
+the relevant draw.io canvas in the same PR and refresh its PNG preview. Keep
+telemetry and storage on the first canvas and operator and MCP access on the
+second. Check the exported preview for readable labels and connectors.
 
 Compare the rendered [draw.io telemetry](diagrams/previews/drawio-telemetry.png),
 [draw.io access](diagrams/previews/drawio-access.png),
@@ -76,9 +82,10 @@ flowchart LR
 
 | Format | When it fits |
 | --- | --- |
+| draw.io | Default for maintaining the architecture map. Open the two-page `.drawio` file in Draw.io Desktop or with the Draw.io Integration extension in VS Code. |
+| C4 | Optional views for explaining system boundaries and container responsibilities. |
 | Mermaid | Review architecture changes with the code. The diagram source stays in Markdown and GitHub and current VS Code render it inline. |
 | Browser map | Give someone a quick visual tour using the existing HTML page and service cards. |
-| draw.io | Move individual nodes and connectors. Open the two-page `.drawio` file in Draw.io Desktop or with the Draw.io Integration extension in VS Code. |
 | FigJam | Sketch alternatives together on a shared whiteboard during architecture reviews. |
 | Lucidchart | Collaborate on formal diagrams in a shared workspace. Lucid documents Draw.io import and requires a paid plan to edit imported diagrams. |
 

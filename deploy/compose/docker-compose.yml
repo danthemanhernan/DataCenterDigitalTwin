@@ -17,7 +17,7 @@ services:
     container_name: mini-dc-mqtt
     restart: unless-stopped
     ports:
-      - "${MQTT_PORT}:1883"
+      - "127.0.0.1:${MQTT_PORT}:1883"
     volumes:
       - ../mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
 
@@ -26,8 +26,8 @@ services:
     container_name: mini-dc-clickhouse
     restart: unless-stopped
     ports:
-      - "8123:8123"
-      - "9000:9000"
+      - "127.0.0.1:8123:8123"
+      - "127.0.0.1:9000:9000"
     environment:
       CLICKHOUSE_DB: ${CLICKHOUSE_DATABASE}
       CLICKHOUSE_USER: ${CLICKHOUSE_USER}
@@ -53,7 +53,7 @@ services:
     container_name: mini-dc-event-store
     restart: unless-stopped
     ports:
-      - "${EVENT_STORE_PORT:-5432}:5432"
+      - "127.0.0.1:${EVENT_STORE_PORT:-5432}:5432"
     environment:
       POSTGRES_USER: ${EVENT_STORE_USER}
       POSTGRES_PASSWORD: ${EVENT_STORE_PASSWORD}
@@ -77,7 +77,7 @@ services:
     restart: unless-stopped
     command: uvicorn app.api:app --host 0.0.0.0 --port 8000
     ports:
-      - "${API_PORT}:8000"
+      - "127.0.0.1:${API_PORT}:8000"
     environment: &app_environment
       MQTT_HOST: mqtt
       MQTT_PORT: 1883
@@ -123,7 +123,7 @@ services:
     container_name: mini-dc-frontend
     restart: unless-stopped
     ports:
-      - "${FRONTEND_PORT:-5173}:80"
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
     depends_on:
       - api
       - grafana
@@ -225,7 +225,7 @@ services:
     container_name: mini-dc-prometheus
     restart: unless-stopped
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     command:
       - --config.file=/etc/prometheus/prometheus.yml
     volumes:
@@ -275,7 +275,7 @@ services:
     container_name: mini-dc-grafana
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}

@@ -17,8 +17,10 @@ This project is a local digital-twin lab, not a production control system. These
 ## Security
 
 - Local credentials are development defaults in `.env.example`.
+- Published Compose ports bind to `127.0.0.1`. Remote access requires
+  a deployment configuration with authentication and appropriate network controls.
 - Grafana anonymous viewer access is enabled for local demo convenience.
-- The default Core NATS broker has no published host ports. Core NATS delivery is best effort. The opt-in MQTT rollback publishes its legacy development port without TLS or authentication.
+- The default Core NATS broker has no published host ports. Core NATS delivery is best effort. The opt-in MQTT rollback publishes its legacy development port on loopback without TLS or authentication.
 - Secrets are not managed through a vault, cloud secret manager, or encrypted repository workflow.
 
 ## Simulation Fidelity

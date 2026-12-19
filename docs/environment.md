@@ -4,13 +4,15 @@ The main local stack environment file is `deploy/compose/.env`. Start from `depl
 
 Frontend-only development can also use `apps/operator-console/.env`, starting from `apps/operator-console/.env.example`.
 
-## MQTT And Simulator
+## Telemetry Transport And Simulator
 
 | Variable | Default | Used by | Purpose |
 | --- | --- | --- | --- |
+| `NATS_URL` | `nats://nats:4222` in Compose | Go simulator, Go ingest | Core NATS connection URL. Blank on the simulator selects MQTT or offline mode using its broker setting. |
+| `INGEST_PROTOCOL` | `nats` in Compose | Go ingest | Selects `nats`, `mqtt` or `replay`. |
 | `MQTT_HOST` | `localhost` locally, `mqtt` in Compose app containers | simulator, ingest, API env anchor | MQTT broker hostname. |
 | `MQTT_PORT` | `1883` | simulator, ingest, Compose port mapping | MQTT broker port. |
-| `MQTT_TOPIC_ROOT` | `dc/telemetry` | simulator, ingest | Root topic for telemetry publish/subscribe. |
+| `MQTT_TOPIC_ROOT` | `dc/telemetry` | simulator, ingest | Canonical slash-delimited route prefix. NATS maps slashes to dots for broker subjects. |
 | `SIM_INTERVAL_SECONDS` | `0.1` in code, `2.0` in env example | Python simulator rollback | Legacy wall-clock publish delay. |
 | `SIM_STEP` | `100ms` | Go simulator | Fixed process-time step. |
 | `SIM_SEED` | `1` | Go simulator | Versioned SplitMix64 seed. |

@@ -23,7 +23,7 @@ go run ./cmd/ingester
 Local execution reads process environment variables (it does not load `.env`).
 It reuses `../api/app/config/{alarm_rules,zone_by_asset}.json`; set
 `TELEMETRY_CONFIG_DIR` for another location. The Docker image includes these files.
-MQTT_HOST/PORT/TOPIC_ROOT, CLICKHOUSE_HOST/PORT/USER/PASSWORD/DATABASE,
+NATS_URL (Core NATS), MQTT_HOST/PORT/TOPIC_ROOT (legacy route and rollback), CLICKHOUSE_HOST/PORT/USER/PASSWORD/DATABASE,
 SITE_NAME, INGEST_BATCH_SIZE and INGEST_FLUSH_SECONDS match the Python settings.
 Defaults: localhost:1883, dc/telemetry, localhost:8123, default user, empty password,
 dc_twin, DC-SJC-LAB, 1,000 rows, 0.2 seconds.
@@ -38,7 +38,7 @@ From the repository root, with the existing stack configured:
 docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml --profile go-shadow up -d --build ingest-go-shadow
 ```
 
-The profile consumes the same packets with its own MQTT client ID and writes
+The profile consumes the same NATS messages through its own subscription and writes
 `telemetry_go_shadow`. It creates this table from the existing `telemetry_raw`
 schema, without copying data or attaching production materialized views. The
 base table and database must already exist. Override `CLICKHOUSE_TABLE` only
@@ -72,7 +72,7 @@ normalization fixtures, not recorded Ignition lifecycle reference traces.
 
 The timer flushes even when no more samples arrive. Failed batches remain in
 memory and retry with capped exponential backoff; later rows cannot overtake them. The input queue
-is bounded by INGEST_QUEUE_SIZE (default 1000), plus in-flight batch/acknowledgement state and MQTT client
+is bounded by INGEST_QUEUE_SIZE (default 1000), plus in-flight batch/acknowledgement state and transport client
 buffers. A full queue blocks the callback. A database outage does not grow the
 application queue indefinitely, but QoS 0 publishers may lose packets under
 backpressure or disconnect. Broker reconnect re-subscribes with a clean session.

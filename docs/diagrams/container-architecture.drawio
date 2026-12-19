@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" compressed="false">
+  <diagram id="telemetry" name="Telemetry and storage">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1380" pageHeight="760">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Telemetry and storage" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#0f172a;fontSize=30;">
+          <mxGeometry x="40" y="24" width="900" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" vertex="1" value="Compose service names and internal ports · dashed nodes and connections are optional" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#334155;fontSize=14;">
+          <mxGeometry x="40" y="80" width="1060" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="simulator" parent="1" vertex="1" value="&lt;b&gt;Go simulator&lt;/b&gt;&lt;br&gt;Fixed-step telemetry" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="40" y="160" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="mqtt" parent="1" vertex="1" value="&lt;b&gt;Core NATS&lt;/b&gt;&lt;br&gt;nats:4222 · internal broker" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="340" y="160" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" parent="1" vertex="1" value="&lt;b&gt;Go ingester&lt;/b&gt;&lt;br&gt;Normalize, batch and retry" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="640" y="160" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="clickhouse" parent="1" vertex="1" value="&lt;b&gt;ClickHouse&lt;/b&gt;&lt;br&gt;HTTP 8123 · native 9000" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#fef3c7;strokeColor=#a16207;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="940" y="160" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="publish" value="NATS publish" parent="1" edge="1" source="simulator" target="mqtt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="subscribe" value="NATS delivery" parent="1" edge="1" source="mqtt" target="ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="insert" value="HTTP inserts" parent="1" edge="1" source="ingest" target="clickhouse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="control" parent="1" vertex="1" value="&lt;b&gt;simulator_runtime&lt;/b&gt;&lt;br&gt;Shared control file" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#fef3c7;strokeColor=#a16207;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="40" y="343" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="recordings" parent="1" vertex="1" value="&lt;b&gt;simulator_recordings&lt;/b&gt;&lt;br&gt;Finalized run files" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#fef3c7;strokeColor=#a16207;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="340" y="343" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" vertex="1" value="&lt;b&gt;FastAPI&lt;/b&gt;&lt;br&gt;api:8000 · REST" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0369a1;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="640" y="343" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" parent="1" vertex="1" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;postgres:5432 · event store" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#fef3c7;strokeColor=#a16207;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="940" y="343" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="control-read" value="Read controls" parent="1" edge="1" source="control" target="simulator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="record" value="Write run files" parent="1" edge="1" source="simulator" target="recordings" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;exitX=0.75;exitY=1;entryX=0.3;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="archive" value="Read-only archive" parent="1" edge="1" source="recordings" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="query" value="HTTP history queries" parent="1" edge="1" source="api" target="clickhouse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;exitX=0.82;exitY=0;entryX=0.28;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="SQL read / append" parent="1" edge="1" source="api" target="postgres" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alerting" parent="1" vertex="1" value="&lt;b&gt;Alerting worker&lt;/b&gt;&lt;br&gt;Python · rule evaluation" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="640" y="545" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="maintenance" parent="1" vertex="1" value="&lt;b&gt;Maintenance worker&lt;/b&gt;&lt;br&gt;Python · baseline scoring" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="940" y="545" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="workers-note" parent="1" vertex="1" value="Both workers query ClickHouse and append domain events to PostgreSQL when enabled." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#334155;fontSize=14;">
+          <mxGeometry x="640" y="621" width="540" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="controls-note" parent="1" vertex="1" value="FastAPI writes scenario commands to simulator_runtime.&lt;br&gt;The simulator also appends scenario facts to PostgreSQL when enabled." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#334155;fontSize=14;">
+          <mxGeometry x="40" y="435" width="450" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" vertex="1" value="Blue · API/clients     Green · runtime services     Amber · storage     Violet · observability" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#334155;fontSize=14;">
+          <mxGeometry x="40" y="689" width="1100" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="access" name="Operator and MCP access">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1380" pageHeight="760">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Operator and MCP access" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#0f172a;fontSize=30;">
+          <mxGeometry x="40" y="24" width="900" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" vertex="1" value="Host clients on the left · Compose services and dependencies on the right" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#334155;fontSize=14;">
+          <mxGeometry x="40" y="80" width="1060" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" vertex="1" value="&lt;b&gt;Operator browser&lt;/b&gt;&lt;br&gt;Facility Twin and Run Lab" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0369a1;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="40" y="150" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="frontend" parent="1" vertex="1" value="&lt;b&gt;Frontend&lt;/b&gt;&lt;br&gt;nginx:80 · host 5173" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0369a1;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="350" y="150" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" vertex="1" value="&lt;b&gt;FastAPI&lt;/b&gt;&lt;br&gt;api:8000" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0369a1;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="660" y="305" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="mcpclient" parent="1" vertex="1" value="&lt;b&gt;Local MCP client&lt;/b&gt;&lt;br&gt;Discovers and invokes tools" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0369a1;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="40" y="305" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp" parent="1" vertex="1" value="&lt;b&gt;Go MCP adapter&lt;/b&gt;&lt;br&gt;Loopback port 8093" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0369a1;fontColor=#0f172a;fontSize=14;dashed=1;">
+          <mxGeometry x="350" y="305" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="clickhouse" parent="1" vertex="1" value="&lt;b&gt;ClickHouse&lt;/b&gt;&lt;br&gt;Telemetry queries" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#fef3c7;strokeColor=#a16207;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="970" y="305" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="grafana" parent="1" vertex="1" value="&lt;b&gt;Grafana&lt;/b&gt;&lt;br&gt;grafana:3000" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#ede9fe;strokeColor=#6d28d9;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="350" y="500" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="prom" parent="1" vertex="1" value="&lt;b&gt;Prometheus&lt;/b&gt;&lt;br&gt;prometheus:9090" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#ede9fe;strokeColor=#6d28d9;fontColor=#0f172a;fontSize=14;dashed=0;">
+          <mxGeometry x="660" y="500" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="otel" parent="1" vertex="1" value="&lt;b&gt;OpenTelemetry Collector&lt;/b&gt;&lt;br&gt;OTLP/HTTP 4318 · internal" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#ede9fe;strokeColor=#6d28d9;fontColor=#0f172a;fontSize=14;dashed=1;">
+          <mxGeometry x="970" y="500" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="assets" value="HTTP · static bundle" parent="1" edge="1" source="browser" target="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rest" value="REST · host port 8000" parent="1" edge="1" source="browser" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;exitX=0.74;exitY=1;entryX=0.38;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="toolcall" value="MCP · Streamable HTTP" parent="1" edge="1" source="mcpclient" target="mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="forward" value="HTTP GET" parent="1" edge="1" source="mcp" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="records" value="Telemetry history" parent="1" edge="1" source="api" target="clickhouse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics" value="HTTP queries" parent="1" edge="1" source="grafana" target="prom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="scrape" value="Scrape /metrics" parent="1" edge="1" source="prom" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="traces" value="OTLP/HTTP" parent="1" edge="1" source="api" target="otel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;html=1;labelBackgroundColor=#ffffff;fontColor=#0f172a;strokeColor=#475569;dashed=1;exitX=0.9;exitY=1;entryX=0.45;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="support" parent="1" vertex="1" value="Grafana also reads ClickHouse and PostgreSQL.&lt;br&gt;Prometheus also scrapes ingest:8091." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#334155;fontSize=14;">
+          <mxGeometry x="350" y="586" width="650" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" vertex="1" value="MCP access is local-only in this override. The base Compose stack publishes API and dashboard ports separately." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontColor=#334155;fontSize=14;">
+          <mxGeometry x="40" y="682" width="1250" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

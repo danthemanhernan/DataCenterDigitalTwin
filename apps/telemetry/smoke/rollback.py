@@ -1,4 +1,4 @@
-"""Test the actual default Go deployment and Python rollback override against fresh namespaced resources.
+"""Test the Go and Python collectors over the MQTT rollback transport against fresh namespaced resources.
 
 Starts only ingest dependencies, not the normal stack or simulator. Checks a
 fresh probe through Go -> Python -> Go, waiting for the old container to stop.
@@ -27,6 +27,8 @@ common = [
     str(base / ".env.example"),
     "-f",
     str(base / "docker-compose.yml"),
+    "-f",
+    str(base / "mqtt.rollback.yml"),
 ]
 
 

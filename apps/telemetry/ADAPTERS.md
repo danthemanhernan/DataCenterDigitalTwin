@@ -4,7 +4,7 @@ The executable is a composition root. Protocol SDKs and HTTP storage code live
 under `internal/adapters`, outside `internal/ingest`:
 
 ```text
-MQTT / replay / future Kafka or NATS
+Core NATS / MQTT / replay / future Kafka
                   |
              Source.Run
                   |
@@ -30,13 +30,14 @@ binary device payload without changing transport, buffering or storage logic.
 
 ## Available adapters
 
+- `adapters/natsbus`: Core NATS publisher and source with bounded subscription buffers, reconnect, and best-effort delivery.
 - `adapters/mqtt`: existing QoS 0 stream, automatic reconnect and subscription,
   callback backpressure, explicit log-and-drop policy for invalid packets.
 - `adapters/replay`: finite NDJSON file, fail on invalid data, drain on EOF.
 - `adapters/clickhouse`: HTTP JSONEachRow batches; optional async writes, always
   waiting for persistence acknowledgement when async is enabled.
 
-Set `INGEST_PROTOCOL=mqtt` (default) or `replay`. Replay also requires
+Compose defaults to `INGEST_PROTOCOL=nats`. Standalone Go also accepts `mqtt` (its legacy default) and `replay`. Replay also requires
 `INGEST_REPLAY_PATH=/path/to/input.ndjson`. Each line looks like:
 
 ```json
@@ -83,4 +84,4 @@ The tests exercise alternate sources and decoders, replay EOF, failed database
 inserts, acknowledgement retries, cancellation during settlement, explicit
 reject policy and closing connections only after acknowledgement.
 
-The simulator follows the same separation: `internal/simulation` is pure model/time/RNG logic; `internal/adapters/simruntime` owns MQTT publication, HTTP/control-file inputs, recordings, producer locks and PostgreSQL operational events. See [SIMULATOR.md](SIMULATOR.md).
+The simulator follows the same separation: `internal/simulation` is pure model/time/RNG logic; `internal/adapters/simruntime` and `internal/adapters/natsbus` own transport publication, HTTP/control-file inputs, recordings, producer locks and PostgreSQL operational events. See [SIMULATOR.md](SIMULATOR.md).

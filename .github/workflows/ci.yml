@@ -54,10 +54,10 @@ jobs:
         run: uv run --package dc-digital-twin pytest apps/api/tests
 
       - name: Check Python formatting
-        run: uv run --package dc-digital-twin ruff format --check apps/api/app apps/api/tests scripts/m0 scripts/m1b
+        run: uv run --package dc-digital-twin ruff format --check apps/api/app apps/api/tests scripts/m0 scripts/m1b scripts/nats
 
       - name: Lint Python
-        run: uv run --package dc-digital-twin ruff check apps/api/app apps/api/tests scripts/m0 scripts/m1b
+        run: uv run --package dc-digital-twin ruff check apps/api/app apps/api/tests scripts/m0 scripts/m1b scripts/nats
 
       - name: Verify fixed Python contract fixtures
         run: PYTHONPATH=apps/api uv run --package dc-digital-twin python scripts/m0/generate_fixtures.py --check
@@ -177,12 +177,12 @@ jobs:
           path: /tmp/m0-evidence
 
   default-collector-smoke:
-    name: Default Go deployment smoke
+    name: Go MQTT compatibility smoke
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Verify base Go collector and Prometheus in full stack
+      - name: Verify MQTT rollback collector and Prometheus in full stack
         run: python3 scripts/m0/compose_smoke.py --collector default --output /tmp/default-go-evidence
       - name: Attach default deployment evidence
         if: always()
@@ -190,6 +190,14 @@ jobs:
         with:
           name: default-go-deployment
           path: /tmp/default-go-evidence
+
+  nats-transport-smoke:
+    name: Core NATS parity, reconnect and rollback
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/nats/compose_smoke.py
 
   simulator-smoke:
     name: Go simulator lifecycle and rollback

@@ -8,7 +8,7 @@ existing local stack or migrate its volumes.
 
 ## Model and time contract
 
-`internal/simulation` owns the model without MQTT, PostgreSQL, filesystem, HTTP,
+`internal/simulation` owns the model without broker clients, PostgreSQL, filesystem, HTTP,
 or wall-clock calls. Each frame advances an integer tick by one fixed `SIM_STEP`
 (default 100 ms). Source time is `source_start + tick * step`. SplitMix64-v1 and
 rejection sampling select from the original weighted baseline lists, in the
@@ -43,7 +43,9 @@ From `apps/telemetry`:
 
 ```sh
 go run ./cmd/simulator --broker= --ticks=20 --seed=42 --start=2026-01-01T00:00:00Z
-# Live MQTT plus legacy API control file:
+# Live Core NATS plus legacy API control file:
+# Use --nats-url nats://localhost:4222 when running a local broker.
+# The example below uses the legacy MQTT flag:
 go run ./cmd/simulator --control=../api/runtime/simulator-control.json
 # Deterministic scheduled inputs:
 go run ./cmd/simulator --broker= --ticks=100 --schedule=/tmp/faults.json
@@ -107,7 +109,7 @@ model commands are recorded in the run, but do not fabricate API scenario events
   source epoch/step, site/topic root and human creation timestamp.
 - `commands.ndjson`: accepted command, effective tick, origin and wall audit time.
 - `frames.ndjson`: original samples including identity and source time, flushed
-  and fsynced before attempting MQTT publication.
+  and fsynced before attempting broker publication.
 - `end.json`: normal-stop/failure marker. Disk errors fail visibly.
 
 Run directories are exclusive; restarting cannot overwrite a prior run. A saved
@@ -133,18 +135,10 @@ entrypoints outside the wrapper do not participate in locking.
 
 ## Cutover and rollback
 
-Use the usual project/env arguments and keep the same named volumes. Build shared
-Python once, build Go images, stop the old producer, then recreate just simulator:
-
-```sh
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml build api ingest simulator
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml stop simulator
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml up -d --no-deps simulator
-# Python rollback (collector stays Go):
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml -f deploy/compose/simulator-python.rollback.yml up -d --no-deps simulator
-# Return to Go, using the base config again:
-docker compose --env-file deploy/compose/.env -f deploy/compose/docker-compose.yml up -d --no-deps simulator
-```
+Follow the [transport runbook](../../docs/telemetry-transport.md) to switch both
+workers together. To run the Python simulator alongside the Go collector,
+switch to MQTT first and layer `simulator-python.rollback.yml` after
+`mqtt.rollback.yml` when recreating the simulator. Keep the same named volumes.
 
 Python retains `SIM_INTERVAL_SECONDS` wall pacing and lacks Go run recording and
 controls; this is an explicit compatibility rollback. Do not run both workers or

@@ -15,6 +15,7 @@ import (
 
 	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/clickhouse"
 	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/mqtt"
+	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/natsbus"
 	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/replay"
 	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/ingest"
 )
@@ -95,10 +96,12 @@ func run() error {
 	switch protocol := env("INGEST_PROTOCOL", "mqtt"); protocol {
 	case "mqtt":
 		source = mqtt.Source{Broker: fmt.Sprintf("tcp://%s:%s", env("MQTT_HOST", "localhost"), env("MQTT_PORT", "1883")), ClientID: env("MQTT_CLIENT_ID", "dc-ingest-go-shadow"), Topic: env("MQTT_TOPIC_ROOT", "dc/telemetry") + "/#"}
+	case "nats":
+		source = natsbus.Source{Broker: env("NATS_URL", "nats://localhost:4222"), Root: env("MQTT_TOPIC_ROOT", "dc/telemetry")}
 	case "replay":
 		source = replay.Source{Path: env("INGEST_REPLAY_PATH", "")}
 	default:
-		return fmt.Errorf("unsupported INGEST_PROTOCOL %q (supported: mqtt, replay)", protocol)
+		return fmt.Errorf("unsupported INGEST_PROTOCOL %q (supported: mqtt, nats, replay)", protocol)
 	}
 	w := ingest.Worker{Sink: sink, BatchSize: count("INGEST_BATCH_SIZE", "1000"), FlushInterval: time.Duration(positive("INGEST_FLUSH_SECONDS", "0.2") * float64(time.Second)), Stats: stats, RetryInterval: time.Duration(positive("INGEST_RETRY_INITIAL_SECONDS", "1") * float64(time.Second)), RetryMaxInterval: time.Duration(positive("INGEST_RETRY_MAX_SECONDS", "30") * float64(time.Second)), RetryMaxAttempts: nonnegative("INGEST_RETRY_MAX_ATTEMPTS", "0"), ShutdownTimeout: 20 * time.Second}
 	err = (ingest.Pipeline{Source: source, Decoder: ingest.TelemetryJSONDecoder{Normalizer: n}, Worker: w, QueueSize: count("INGEST_QUEUE_SIZE", "1000")}).Run(ctx)

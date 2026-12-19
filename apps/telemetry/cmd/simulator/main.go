@@ -18,6 +18,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/natsbus"
 	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/adapters/simruntime"
 	"github.com/danthemanhernan/DataCenterDigitalTwin/apps/telemetry/internal/simulation"
 )
@@ -49,6 +50,7 @@ func run() (result error) {
 	}
 	config := flag.String("config", env("TELEMETRY_CONFIG_DIR", "../api/app/config"), "model config directory")
 	root := flag.String("runtime", env("SIMULATOR_RUNTIME_DIR", "./runtime"), "shared producer lock and recordings")
+	natsURL := flag.String("nats-url", env("NATS_URL", ""), "Core NATS URL")
 	broker := flag.String("broker", env("MQTT_BROKER", "tcp://"+env("MQTT_HOST", "localhost")+":"+env("MQTT_PORT", "1883")), "MQTT URL; empty disables publication")
 	listen := flag.String("listen", env("SIMULATOR_LISTEN", "127.0.0.1:8092"), "run-control HTTP address; empty disables")
 	control := flag.String("control", env("SIMULATOR_CONTROL_PATH", ""), "legacy API control file")
@@ -137,7 +139,14 @@ func run() (result error) {
 		}
 	}
 	r := &simruntime.Runner{Engine: engine, Record: record, ControlPath: *control, MaxTicks: *ticks}
-	if *broker != "" {
+	if *natsURL != "" {
+		pub, err := natsbus.NewPublisher(*natsURL, *topic)
+		if err != nil {
+			return err
+		}
+		defer pub.Close()
+		r.Publisher = pub
+	} else if *broker != "" {
 		mqtt, e := simruntime.Connect(ctx, *broker, id)
 		if e != nil {
 			return e

@@ -18,7 +18,7 @@ This project is a local digital-twin lab, not a production control system. These
 
 - Local credentials are development defaults in `.env.example`.
 - Grafana anonymous viewer access is enabled for local demo convenience.
-- MQTT is exposed without TLS or authentication in the local stack.
+- The default Core NATS broker has no published host ports. Core NATS delivery is best effort. The opt-in MQTT rollback publishes its legacy development port without TLS or authentication.
 - Secrets are not managed through a vault, cloud secret manager, or encrypted repository workflow.
 
 ## Simulation Fidelity

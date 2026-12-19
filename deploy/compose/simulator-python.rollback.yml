@@ -1,4 +1,4 @@
-# Replace the single simulator service; never start a second producer alongside it.
+# Replace the single simulator service; layer after mqtt.rollback.yml.
 services:
   simulator:
     image: mini-dc-app:latest

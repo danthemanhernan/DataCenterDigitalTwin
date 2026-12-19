@@ -33,7 +33,7 @@ new vendor, broker, Kubernetes deployment or database schema.
 | Alarm and maintenance workers | Work duration/rate/errors, scheduling lag, dependency/runtime signals | Meaningful evaluation/model jobs and dependency work | Structured job, lifecycle and error logs |
 | Operator Console and retained Control Lab | Appropriate browser performance/error signals | Navigation/user actions and fetch/XHR → API flows | Appropriate browser errors/diagnostics, sampled and redacted |
 | Frontend nginx | Requests, latency/status, process/container resources | Request correlation/proxy context where supported | Access/error logs with available request/trace correlation |
-| Mosquitto, ClickHouse, PostgreSQL | Native/exporter health, workload, errors and resources | Trace client calls; server tracing only where supported and useful | Native operational/error logs, parsed consistently |
+| Core NATS, Mosquitto (rollback), ClickHouse, PostgreSQL | Native/exporter health, workload, errors and resources | Trace client calls; server tracing only where supported and useful | Native operational/error logs, parsed consistently |
 | Prometheus, Grafana and OTel Collector | Self-health, ingestion/export/scrape failures, resource and pipeline signals | Relevant HTTP/client work where supported; document exceptions | Native service/startup/error logs |
 | Exporters, one-shot jobs and future containers | Inventory-appropriate health/work/resource signals | Meaningful owned work where applicable | Startup/completion/failure diagnostics |
 
@@ -64,7 +64,7 @@ server-side export boundary without browser-embedded backend credentials.
 - [ ] M1C-06 — Instrument Python rollback workers, alarm evaluation and maintenance jobs with work/runtime metrics, appropriate spans and structured logs
 - [ ] M1C-07 — Instrument Operator Console and retained Control Lab browser flows, API calls, performance/errors and appropriate redacted diagnostics
 - [ ] M1C-08 — Verify trusted-origin browser/API/downstream trace-context propagation, CORS handling and supported asynchronous links without breaking MQTT/event contracts
-- [ ] M1C-09 — Collect infrastructure/container metrics for nginx, Mosquitto, ClickHouse, PostgreSQL, Prometheus, Grafana, Collector, exporters and one-shot jobs
+- [ ] M1C-09 — Collect infrastructure/container metrics for nginx, Core NATS, Mosquitto (rollback), ClickHouse, PostgreSQL, Prometheus, Grafana, Collector, exporters and one-shot jobs
 - [ ] M1C-10 — Collect application/container stdout/stderr and native infrastructure logs; normalize severity/resources and preserve available trace/span correlation
 - [ ] M1C-11 — Add Collector Compose configuration, health/self-observability, bounded queues/retries/memory and visible export/drop/backpressure signals
 - [ ] M1C-12 — Build dashboards linking service health, traffic/errors/latency, worker queues/lag, resources, traces and logs

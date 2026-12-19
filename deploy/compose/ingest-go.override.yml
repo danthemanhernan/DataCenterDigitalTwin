@@ -10,7 +10,6 @@ services:
     command: []
     stop_grace_period: 30s
     environment:
-      INGEST_PROTOCOL: mqtt
       CLICKHOUSE_TABLE: telemetry_raw
       MQTT_CLIENT_ID: dc-ingest-go
       INGEST_BATCH_SIZE: ${INGEST_BATCH_SIZE:-1000}

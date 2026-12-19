@@ -48,6 +48,13 @@ coverage forward as M2/M3 services and flows are added; M4 revalidates it before
 release. Existing Prometheus counters and structured Go logs are useful baseline
 signals, not evidence that this milestone is implemented.
 
+## Core NATS transport trial
+
+Compare a native Core NATS simulator and collector against the existing MQTT
+path. The gate is identical stored telemetry apart from transport provenance
+and receive time, verified reconnect behavior with the same processes, and a
+working Compose rollback. Keep JetStream and durable delivery separate.
+
 ## Ignition parity: what to implement and prove
 
 Use **Ignition 8.3 as the draft reference**. Pin the exact reference build before recording traces; use 8.1 instead if that is the actual target. “Exact” means matching observable behavior for a documented feature matrix, not already matching the whole Ignition ecosystem. Use a local reference Gateway with synthetic tags to capture input, status and journal for each fixture; normalize generated IDs and wall timestamps before comparing.

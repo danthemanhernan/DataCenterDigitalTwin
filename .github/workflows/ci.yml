@@ -258,6 +258,9 @@ jobs:
       - run: go test -race ./...
       - run: go vet ./...
       - run: go build ./...
+      - name: Exercise the seeded read-only MCP cooling investigation
+        working-directory: .
+        run: python3 scripts/mcp04/cooling_demo.py
       - name: Validate the optional MCP Compose service
         working-directory: deploy/compose
         run: docker compose --env-file .env.example -f docker-compose.yml -f mcp.override.yml config --quiet

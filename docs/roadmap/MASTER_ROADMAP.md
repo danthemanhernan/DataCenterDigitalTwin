@@ -48,7 +48,7 @@ MCP-01 is available on main. MCP-02 adds a local read-only adapter over those hi
 | --- | --- | --- |
 | MCP-01: bounded FastAPI raw and aggregate telemetry | Verified ([PR #22](https://github.com/danthemanhernan/DataCenterDigitalTwin/pull/22)) | Timezone-aware time windows, asset/metric filters, parameterized ClickHouse queries, allowlisted bucket sizes, row/time limits, truncation metadata; deterministic pytest fixtures and ClickHouse integration tests. Preserve existing live endpoint. |
 | MCP-02: Go Streamable HTTP MCP adapter | Verified locally ([implementation and tests](../../apps/mcp-server/README.md)) | Separate apps/mcp-server service wrapping FastAPI; typed tools, cancellation/timeouts, schema discovery, httptest and MCP Inspector validation. |
-| MCP-03: deployment and CI | Planned | Compose localhost-only exposure, health checks, Go race/vet/build checks, backend failure isolation; authentication and authorization before remote exposure. |
+| MCP-03: deployment and CI | Local Compose verified. Remote authentication planned. | Compose localhost-only exposure, health checks, Go race/vet/build checks, backend failure isolation; authentication and authorization before remote exposure. |
 | MCP-04: agent analytics demo | Planned | Read-only alarm and telemetry investigation; coarse-to-fine fault analysis with evidence, uncertainty and reproducible simulator fixtures. |
 | MCP-05: isolated simulation and supervisory workflows | Planned — future | Explicit simulation boundaries, audited commands and human approval before any real control; no unrestricted SQL or live writes. |
 
@@ -60,4 +60,4 @@ MCP-06 — Add a chat panel to the existing React operator console, with a serve
 
 Build a portfolio-grade platform demonstrating controls engineering, electrical and cooling simulation, data engineering, event-driven architecture, Kubernetes, CI/CD, observability, distributed systems, and AI-assisted data center operations.
 
-MCP-02 evidence: Go race tests, vet and build passed. A real SDK client exercised both tools over HTTP, including validation, upstream failure and cancellation. MCP Inspector discovered both schemas with zero errors and 14 portability warnings. The adapter currently runs on loopback. Compose packaging and remote authentication remain MCP-03 work.
+MCP-02 evidence: Go race tests, vet and build passed. A real SDK client exercised both tools over HTTP, including validation, upstream failure and cancellation. With Go MCP SDK v1.9.1, Inspector strict discovery reported zero errors and warnings. Both tools matched direct FastAPI responses against live simulator telemetry, first with a host adapter and then through separate Compose MCP and API containers. The local Compose health endpoint stayed available after the test API was stopped. Remote authentication remains open.

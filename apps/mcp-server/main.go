@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -100,18 +101,38 @@ func readHistory(ctx context.Context, client *http.Client, base *url.URL, path s
 	return result, nil
 }
 
+// The encoder omits nil numeric pointers, and readHistory rejects nil rows.
+// Advertise the resulting wire format without nullable type unions.
+func historyOutputSchema() *jsonschema.Schema {
+	schema, err := jsonschema.For[historyResult](nil)
+	if err != nil {
+		panic(err)
+	}
+	rows := schema.Properties["rows"]
+	rows.Type = "array"
+	rows.Types = nil
+	for _, field := range []string{"value", "average", "minimum", "maximum", "stddev"} {
+		rows.Items.Properties[field].Type = "number"
+		rows.Items.Properties[field].Types = nil
+	}
+	samples := rows.Items.Properties["samples"]
+	samples.Type = "integer"
+	samples.Types = nil
+	return schema
+}
+
 func handler(base *url.URL) http.Handler {
 	client := &http.Client{
 		Timeout:       15 * time.Second,
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}
 	server := mcp.NewServer(&mcp.Implementation{Name: "datacenter-telemetry", Version: "0.1.0"}, nil)
-	mcp.AddTool(server, &mcp.Tool{Name: "query_telemetry", Description: "Read historical samples from ClickHouse through FastAPI. Returns newest first and indicates truncation.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
+	mcp.AddTool(server, &mcp.Tool{Name: "query_telemetry", Description: "Read historical samples from ClickHouse through FastAPI. Returns newest first and indicates truncation.", OutputSchema: historyOutputSchema(), Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
 		func(ctx context.Context, _ *mcp.CallToolRequest, input historyInput) (*mcp.CallToolResult, historyResult, error) {
 			out, err := readHistory(ctx, client, base, "telemetry/query", input, 0)
 			return nil, out, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: "aggregate_telemetry", Description: "Read bucketed averages, minima, maxima, standard deviation and sample counts. Includes truncation status.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
+	mcp.AddTool(server, &mcp.Tool{Name: "aggregate_telemetry", Description: "Read bucketed averages, minima, maxima, standard deviation and sample counts. Includes truncation status.", OutputSchema: historyOutputSchema(), Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
 		func(ctx context.Context, _ *mcp.CallToolRequest, input aggregateInput) (*mcp.CallToolResult, historyResult, error) {
 			if input.Bucket == 0 {
 				input.Bucket = 300
@@ -125,6 +146,9 @@ func handler(base *url.URL) http.Handler {
 			return nil, out, err
 		})
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	})
 	mux.Handle("/mcp", mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server { return server }, &mcp.StreamableHTTPOptions{Stateless: true, JSONResponse: true}))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		host := r.Host
@@ -148,7 +172,11 @@ func main() {
 	if err != nil || base.Hostname() == "" || (base.Scheme != "http" && base.Scheme != "https") || base.User != nil || base.RawQuery != "" || base.Fragment != "" {
 		log.Fatal("MCP_API_URL must be an HTTP(S) base URL without credentials, query or fragment")
 	}
-	srv := &http.Server{Addr: "127.0.0.1:8093", Handler: handler(base), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 20 * time.Second, IdleTimeout: 30 * time.Second}
-	log.Print("Local telemetry MCP server listening on http://127.0.0.1:8093/mcp")
+	addr := os.Getenv("MCP_LISTEN_ADDR")
+	if addr == "" {
+		addr = "127.0.0.1:8093"
+	}
+	srv := &http.Server{Addr: addr, Handler: handler(base), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 20 * time.Second, IdleTimeout: 30 * time.Second}
+	log.Printf("Telemetry MCP server listening on %s", addr)
 	log.Fatal(srv.ListenAndServe())
 }

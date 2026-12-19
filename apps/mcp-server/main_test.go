@@ -82,3 +82,34 @@ func TestCanceledContext(t *testing.T) {
 		t.Fatal("canceled query succeeded")
 	}
 }
+
+func TestLocalExposure(t *testing.T) {
+	base, err := url.Parse("http://api:8000")
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := handler(base)
+	for _, test := range []struct {
+		name   string
+		host   string
+		origin string
+		status int
+	}{
+		{"local health", "127.0.0.1:8093", "", http.StatusNoContent},
+		{"nonlocal host", "example.test:8093", "", http.StatusForbidden},
+		{"browser origin", "127.0.0.1:8093", "https://example.test", http.StatusForbidden},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, "/health", nil)
+			req.Host = test.host
+			if test.origin != "" {
+				req.Header.Set("Origin", test.origin)
+			}
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, req)
+			if rec.Code != test.status {
+				t.Errorf("HTTP %d, want %d", rec.Code, test.status)
+			}
+		})
+	}
+}

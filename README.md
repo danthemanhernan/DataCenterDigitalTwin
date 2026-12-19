@@ -8,6 +8,11 @@ It simulates rack, HVAC, UPS, and PDU telemetry; publishes points through Core N
 
 ## Quick Start
 
+This is a local development stack. Published Compose ports bind to
+`127.0.0.1`, and the example credentials are for local use. See
+[security limitations](docs/known-limitations.md#security) before exposing
+any service to other machines.
+
 From the repository root, with Docker running:
 
 ```bash

@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.14, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/danielhernandez/Documents/GitHub/DataCenterDigitalTwin/apps/api
+rootdir: /Users/local-user/Documents/GitHub/DataCenterDigitalTwin/apps/api
 configfile: pyproject.toml
 plugins: anyio-4.12.1
 collected 172 items

@@ -1,0 +1,17 @@
+services:
+  mcp:
+    build:
+      context: ../../apps/mcp-server
+    environment:
+      MCP_API_URL: http://api:8000
+      MCP_LISTEN_ADDR: 0.0.0.0:8093
+    ports:
+      - "127.0.0.1:8093:8093"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8093/health]
+      interval: 5s
+      timeout: 2s
+      retries: 5
